@@ -59,3 +59,10 @@
 
 - Web screens use unique hash URLs so refresh, bookmarks, and browser Back/Forward work on static GitHub Pages hosting. Keep native navigation independent of browser globals.
 - Beginner topics change between ten-question games: whole units, minor coins, then mixed amounts; sparse catalogs use a viable visible-money fallback. Keep progression in the background without stage banners; postpone the suggested difficulty increase until both first blocks are complete.
+
+- Shopping and Give change share a measured adaptive cash drawer: small sets use the whole width, with larger money photos; three notes use two upper compartments and a full-width lower compartment. Dense mixed sets retain two note columns on the left and a dynamically sized coin bank on the right. Keep all denominations accessible on phones through scrolling.
+- Product cards show a shop-window picture with the price and its audio control integrated into the frame; omit visible product names in every activity.
+
+- In Give change at viewport widths of 820px and above, place the product display beside the customer and change trays in three columns, preserving more height for money. At smaller widths, keep the product above the two trays.
+
+- Shopping and Give change have a fixed bottom action bar below the scrollable cash drawer: Reset, Show me, and Pay/Give change. Direction hints appear inside the change tray only after a wrong answer, never as an always-visible full-width bar. Coin compartments shrink with their 25% smaller photos, allocating spare width to bills.

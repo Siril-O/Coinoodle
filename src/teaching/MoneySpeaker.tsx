@@ -30,7 +30,7 @@ export function moneySpeechPieces(amount: number, catalog: readonly MoneyItem[])
 let stopCurrentSpeaker: (() => void) | null = null;
 
 /** Explicit listening stays available when celebration sound effects are disabled. */
-export function MoneySpeaker({ amount, currency, secondaryAmount }: { amount: number; currency: Currency; secondaryAmount?: number }) {
+export function MoneySpeaker({ amount, currency, secondaryAmount, compact = false }: { amount: number; currency: Currency; secondaryAmount?: number; compact?: boolean }) {
   const { language, money, t } = useI18n();
   const player = useAudioPlayer(null);
   const remaining = useRef<number[]>([]);
@@ -80,14 +80,15 @@ export function MoneySpeaker({ amount, currency, secondaryAmount }: { amount: nu
     try { player.replace(clips[0]); player.play(); } catch { stop(); setUnavailable(true); }
   }
 
-  if (!exact || (secondaryAmount !== undefined && !secondary)) return null;
-  return <Pressable accessibilityRole="button" accessibilityLabel={label} accessibilityState={{ disabled: !clips.length, selected: playing }} disabled={!clips.length} onPress={listen} style={[s.button, playing && s.active, !clips.length && s.disabled]}>
-    <Text accessible={false} style={s.icon}>{playing ? '■' : '🔊'}</Text>
+  const available = !!exact && (secondaryAmount === undefined || !!secondary);
+  return <Pressable accessibilityRole="button" accessibilityLabel={label} accessibilityState={{ disabled: !available, selected: playing }} disabled={!available} hitSlop={compact ? 8 : undefined} onPress={listen} style={[s.button, compact && s.compact, playing && s.active, !available && s.disabled]}>
+    <Text accessible={false} style={[s.icon, compact && { fontSize: 17 }]}>{playing ? '■' : '🔊'}</Text>
     {unavailable && <Text accessibilityRole="alert" style={s.error}>{t('Sound is unavailable. You can still play.')}</Text>}
   </Pressable>;
 }
 
 const s = StyleSheet.create({
   button: { minWidth: 48, minHeight: 44, paddingHorizontal: 10, borderRadius: 14, backgroundColor: '#EAF1E5', justifyContent: 'center', alignItems: 'center' },
+  compact: { minWidth: 28, width: 28, minHeight: 32, paddingHorizontal: 0, borderRadius: 8, backgroundColor: 'transparent', flexShrink: 0 },
   active: { backgroundColor: '#D5EDC7' }, disabled: { opacity: 0.4 }, icon: { fontSize: 23, color: '#26715A' }, error: { maxWidth: 130, fontSize: 11, color: '#A33424' },
 });

@@ -1,3 +1,4 @@
+import { pilePictureSize } from './drawerLayout';
 import { useI18n } from '../i18n/I18n';
 import { MoneyPicture } from '../money/MoneyPicture';
 import { useRef } from 'react';
@@ -6,7 +7,7 @@ import type { MoneyItem } from '../money/usd';
 
 export type DragPoint = { x: number; y: number };
 type Props = {
-  item: MoneyItem; label: string;
+  item: MoneyItem; label: string; size?: { width: number; height: number; pictureWidth?: number };
   onStart: (item: MoneyItem, point: DragPoint) => void;
   onMove: (point: DragPoint) => void;
   onEnd: (item: MoneyItem, point: DragPoint, wasTap: boolean) => void;
@@ -28,18 +29,21 @@ export function MoneyPile(props: Props) {
     onShouldBlockNativeResponder: () => true,
   })).current;
   const coin = props.item.kind === 'coin';
-  return <View {...pan.panHandlers} accessibilityRole="button" accessibilityLabel={t('Drag {amount} to the payment tray, or tap to add one', { amount: props.label })} accessibilityActions={[{name: 'activate', label: t("Add one to payment")}]} onAccessibilityAction={() => props.onAdd(props.item)} onAccessibilityTap={() => props.onAdd(props.item)} style={[s.pile, coin ? s.coinPile : s.billPile]}>
-    <View pointerEvents="none" accessible={false} style={coin ? s.coinStack : s.billStack}>
-      {[3, 2, 1, 0].map(layer => <MoneyPicture key={layer} item={props.item} style={coin ? [s.coin, { top: layer * 4 }] : [s.bill, { top: layer * 5, left: layer * 3 }]} />)}
+  const size = props.size;
+  const availablePicture = size ? coin ? Math.min(260, size.width - 16, size.height - 57.6) : pilePictureSize('bill', size.width, size.height) : coin ? 116 : 130;
+  const picture = Math.min(availablePicture, size?.pictureWidth ?? availablePicture * (coin ? .675 : 1));
+  const pictureHeight = coin ? picture : picture / 2.15;
+  return <View {...pan.panHandlers} accessibilityRole="button" accessibilityLabel={t('Drag {amount} to the payment tray, or tap to add one', { amount: props.label })} accessibilityActions={[{name: 'activate', label: t("Add one to payment")}]} onAccessibilityAction={() => props.onAdd(props.item)} onAccessibilityTap={() => props.onAdd(props.item)} style={[s.pile, coin ? s.coinPile : s.billPile, size && { width: size.width, height: size.height, minHeight: size.height }]}>
+    <View pointerEvents="none" accessible={false} style={{ width: picture + (coin ? 0 : 9), height: pictureHeight + (coin ? 8.1 : 15) }}>
+      {[3, 2, 1, 0].map(layer => <MoneyPicture key={layer} item={props.item} style={[coin ? s.coin : s.bill, { width: picture, height: pictureHeight, top: layer * (coin ? 2.7 : 5), left: coin ? 0 : layer * 3 }]} />)}
+      {!coin && <View pointerEvents="none" style={[s.noteClip, { height: Math.min(68, Math.max(36, picture * .25)) }]}><View style={s.clipTip} /></View>}
     </View>
-    {!coin && <View pointerEvents="none" style={s.noteClip}><View style={s.clipTip} /></View>}
-    <View pointerEvents="none" style={s.labelPlate}><Text style={s.hint}>{props.label}</Text></View>
+    <View pointerEvents="none" style={[s.labelPlate, coin && { marginTop: 5, marginBottom: 2 }]}><Text style={[s.hint, availablePicture > 200 && { fontSize: 12 }]}>{props.label}</Text></View>
   </View>;
 }
 const s = StyleSheet.create({
-  pile: { alignItems: 'center', justifyContent: 'center', padding: 5, paddingTop: 10, borderRadius: 10, backgroundColor: '#213B32', borderWidth: 2, borderTopColor: '#142C24', borderLeftColor: '#172F27', borderRightColor: '#688074', borderBottomColor: '#6E8577', minHeight: 150 },
-  coinPile: { width: 130 }, billPile: { width: 154 },
-  coinStack: { width: 116, height: 128 }, billStack: { width: 140, height: 110 },
+  pile: { alignItems: 'center', justifyContent: 'center', padding: 5, paddingTop: 10, borderRadius: 10, backgroundColor: '#466A56', borderWidth: 2, borderTopColor: '#304E3C', borderLeftColor: '#345441', borderRightColor: '#91AA94', borderBottomColor: '#99B19C', minHeight: 150 },
+  coinPile: { width: 130, paddingTop: 7, paddingBottom: 4 }, billPile: { width: 154 },
   coin: { position: 'absolute', left: 0, width: 116, height: 116 }, bill: { position: 'absolute', width: 130, height: 90 },
-  labelPlate: { marginTop: 7, marginBottom: 3, backgroundColor: '#EEE8CC', borderRadius: 4, paddingHorizontal: 8, paddingVertical: 4 }, hint: { fontSize: 10, fontWeight: '700', color: '#354B3D' }, noteClip: { position: 'absolute', top: 0, right: 22, width: 12, height: 42, borderRadius: 3, backgroundColor: '#9BA99C', borderLeftWidth: 2, borderLeftColor: '#D2D9CB', borderRightWidth: 2, borderRightColor: '#596E61', transform: [{rotate: '-4deg'}] }, clipTip: { position: 'absolute', bottom: 0, left: -3, width: 14, height: 7, borderRadius: 3, backgroundColor: '#B9C4B3' },
+  labelPlate: { marginTop: 7, marginBottom: 3, backgroundColor: '#EEE8CC', borderRadius: 4, paddingHorizontal: 8, paddingVertical: 4 }, hint: { fontSize: 10, fontWeight: '700', color: '#354B3D' }, noteClip: { position: 'absolute', top: -20, right: 22, width: 12, height: 42, borderRadius: 3, backgroundColor: '#9BA99C', borderLeftWidth: 2, borderLeftColor: '#D2D9CB', borderRightWidth: 2, borderRightColor: '#596E61', transform: [{rotate: '-4deg'}] }, clipTip: { position: 'absolute', bottom: 0, left: -3, width: 14, height: 7, borderRadius: 3, backgroundColor: '#B9C4B3' },
 });

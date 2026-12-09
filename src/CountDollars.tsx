@@ -159,7 +159,7 @@ export function CountDollars({ currency, initialDifficulty, onDifficultyChange, 
       <Text accessibilityLabel={t('Round {number} of {total}', { number: Math.min(game.solved + 1, GAME_LENGTH), total: GAME_LENGTH })} style={s.progress}>{Math.min(game.solved + 1, GAME_LENGTH)}/{GAME_LENGTH}</Text>
     </View>
     {!round ? generationError ? <Pressable accessibilityRole="button" onPress={() => startGame(difficulty)} style={s.retry}><Text style={s.link}>{helpLabels.roundError} ↻</Text></Pressable> : <ActivityIndicator color="#26715A" style={{ padding: 40 }} /> : <>
-      <ProductCard round={round} currency={currency.code} compact={narrow} showRound={false} priceAccessory={!showHelp && <MoneySpeaker amount={round.price} currency={currency} />} />
+      <ProductCard round={round} currency={currency.code} compact={narrow} showRound={false} priceAccessory={!showHelp && <MoneySpeaker compact amount={round.price} currency={currency} />} />
       <View style={s.helpRow}><Pressable accessibilityRole="button" onPress={() => setShowHelp(true)} style={s.help}><Text style={s.link}>☞ {helpLabels.showMe}</Text></Pressable></View>
       <PaymentChoices options={round.options} catalog={catalog} currency={currency.code} onChoose={choose} disabled={finished || !!wrongHint || showHelp} />
       {generationError && <Text accessibilityRole="alert" style={s.feedbackBody}>{helpLabels.roundError}</Text>}

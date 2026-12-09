@@ -1,6 +1,7 @@
 import type { Language } from './language';
 
 export const en = {
+  "Reset": "Reset",
   "A has less": "A has less",
   "A has the same": "A has the same",
   "A has more": "A has more",
@@ -137,6 +138,7 @@ export const en = {
   "Try saving again": "Try saving again"
 } as const;
 export const pl = {
+  "Reset": "Wyczyść",
   "A has less": "W A jest mniej",
   "A has the same": "W A jest tyle samo",
   "A has more": "W A jest więcej",
@@ -273,6 +275,7 @@ export const pl = {
   "Try saving again": "Spróbuj zapisać ponownie"
 };
 export const uk = {
+  "Reset": "Скинути",
   "A has less": "В A менше",
   "A has the same": "В A стільки ж",
   "A has more": "В A більше",
