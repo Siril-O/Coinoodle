@@ -30,7 +30,7 @@ export function MeetMoney({ currency, onBack }: { currency: Currency; onBack: ()
       <Text accessibilityRole="header" style={s.sectionTitle}>{kind === 'coin' ? t("Coins") : currency.code === 'USD' ? t("Dollar bills") : currency.code === 'EUR' ? t("Euro notes") : currency.code === 'UAH' ? t("Hryvnia notes") : t("Złoty notes")}</Text>
       <View style={s.grid}>{currency.money.filter(item => item.kind === kind).map(item => <Pressable key={item.id} accessibilityRole="button" accessibilityLabel={t('Hear {amount}', { amount: money(item.cents, currency.code) })} onPress={() => hear(item)} style={({ pressed }) => [s.tile, kind === 'bill' && s.billTile, speaking === item.id && status.playing && s.speaking, pressed && s.pressed]}>
         <MoneyPicture item={item} style={kind === 'coin' ? s.coin : s.bill} />
-        <View style={s.caption}><Text style={s.value}>{money(item.cents, currency.code, 'symbols')}</Text><Text accessible={false} style={s.sound}>♪</Text></View>
+        <View style={s.caption}><Text style={s.value}>{money(item.cents, currency.code, 'symbols')}</Text><Text accessible={false} style={s.sound}>🔊</Text></View>
       </Pressable>)}</View>
     </View>)}
   </>;
