@@ -54,3 +54,5 @@
 
 - One global Easy/Medium/Hard choice in Settings applies to counting, shopping, and change. All three are 10-question games using shared results and progression rules. No per-game difficulty selectors or redundant instruction/round/footer text. Meet the money is a uniform tappable coin and note catalog with the same back/header pattern.
 - PLN is supported with nine circulation coins and six banknotes, bundled pictures and Polish Zosia recordings. Show values as 1 zł + 5 gr; keep independent per-currency progress. USD notes use clean Commons photos without added specimen overlays.
+
+- Support independent English, Polish, and Ukrainian language selection with every currency. Detect browser/device preferences on first launch and retain saved choices locally. Currency changes select PLN→Polish, UAH→Ukrainian, USD/EUR→English; language can then be overridden. Never reset learning progress for a language change. Localize UI, accessibility labels, goods names, money words, and bundled offline pronunciations.

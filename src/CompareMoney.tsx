@@ -1,3 +1,4 @@
+import { useI18n } from './i18n/I18n';
 import { useGamePreferences } from './GamePreferences';
 import { currencyStorageCode } from './money/currencies';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -9,12 +10,12 @@ import { TryAgainDialog } from './TryAgainDialog';
 import { compareAmounts, createComparison, validComparison, type Comparison, type Relation } from './comparing/rounds';
 import type { Difficulty } from './counting/rounds';
 import type { Currency } from './money/currencies';
-import { formatMoney } from './money/format';
 import { MoneyPicture } from './money/MoneyPicture';
 import { GAME_LENGTH, newGame, recordTry, restoreGame, type Game } from './shopping/game';
 
 const sounds = { correct: require('../assets/audio/success-tune.wav'), wrong: require('../assets/audio/wrong.wav') };
 export function CompareMoney({ currency, initialDifficulty, onDifficultyChange, onBack, onSuccess, onRoundChange }: { currency: Currency; initialDifficulty: Difficulty; onDifficultyChange: (level: Difficulty) => void; onBack: () => void; onSuccess: () => void; onRoundChange: () => void }) {
+  const { t, money } = useI18n();
   const { soundEffects, visualHints } = useGamePreferences();
   const selectedLevel = useRef(initialDifficulty).current;
   const [difficulty, setDifficulty] = useState(selectedLevel);
@@ -42,7 +43,7 @@ export function CompareMoney({ currency, initialDifficulty, onDifficultyChange, 
             if (saved.difficulty === selectedLevel && validComparison(saved.question, currency.money, selectedLevel)) { progress = restoreGame(saved.game); restored = saved.question; }
           }
         }
-      } catch { if (active) setError('Saved progress couldn’t load. You can still play.'); }
+      } catch { if (active) setError(t("Saved progress couldn’t load. You can still play.")); }
       if (active) { setCompleted(count); setGame(progress); setQuestion(restored ?? createComparison(selectedLevel, count, currency.money)); }
     })();
     return () => { active = false; };
@@ -54,7 +55,7 @@ export function CompareMoney({ currency, initialDifficulty, onDifficultyChange, 
   }, [player]);
   useEffect(() => { locked.current = false; }, [question]);
   function save(level: Difficulty, count: number, progress: Game, next: Comparison | null) {
-    queue.current = queue.current.then(() => AsyncStorage.setItem(key, JSON.stringify({ version: 1, difficulty: level, completed: count, game: progress, question: next }))).catch(() => setError('Progress couldn’t be saved on this device.'));
+    queue.current = queue.current.then(() => AsyncStorage.setItem(key, JSON.stringify({ version: 1, difficulty: level, completed: count, game: progress, question: next }))).catch(() => setError(t("Progress couldn’t be saved on this device.")));
   }
   function choose(relation: Relation) {
     if (!question || locked.current || game.solved === GAME_LENGTH) return;
@@ -63,7 +64,7 @@ export function CompareMoney({ currency, initialDifficulty, onDifficultyChange, 
     const progress = recordTry(game, correct), count = completed + Number(correct);
     setGame(progress); setCompleted(count);
     try { player.pause(); player.replace(correct ? sounds.correct : sounds.wrong); if (soundEffects) player.play(); } catch { /* Continue without sound. */ }
-    if (!correct) { setHint('Count the money on both sides once more.'); save(difficulty, count, progress, question); return; }
+    if (!correct) { setHint(t("Count the money on both sides once more.")); save(difficulty, count, progress, question); return; }
     onSuccess();
     const next = progress.solved === GAME_LENGTH ? question : createComparison(difficulty, count, currency.money);
     setQuestion(next); save(difficulty, count, progress, next); onRoundChange();
@@ -76,14 +77,14 @@ export function CompareMoney({ currency, initialDifficulty, onDifficultyChange, 
   return <>
     <GameResults game={game} difficulty={difficulty} onPlay={play} onLeave={() => { save(difficulty, completed, newGame(), question); onBack(); }} />
     <TryAgainDialog hint={hint} onClose={() => { setHint(''); locked.current = false; }} />
-    <View style={s.navigation}><Pressable accessibilityRole="button" accessibilityLabel="Back to activities" onPress={onBack} style={s.back}><Text style={s.backText}>←</Text></Pressable><Text accessibilityRole="header" style={s.title}>Compare money</Text><Text accessibilityLabel={`Round ${Math.min(game.solved + 1, GAME_LENGTH)} of ${GAME_LENGTH}`} style={s.progress}>{Math.min(game.solved + 1, GAME_LENGTH)}/{GAME_LENGTH}</Text></View>
-    <Text accessibilityRole="header" style={s.prompt}>Less, equal, or more?</Text>
+    <View style={s.navigation}><Pressable accessibilityRole="button" accessibilityLabel={t("Back to activities")} onPress={onBack} style={s.back}><Text style={s.backText}>←</Text></Pressable><Text accessibilityRole="header" style={s.title}>{t("Compare money")}</Text><Text accessibilityLabel={t('Round {number} of {total}', { number: Math.min(game.solved + 1, GAME_LENGTH), total: GAME_LENGTH })} style={s.progress}>{Math.min(game.solved + 1, GAME_LENGTH)}/{GAME_LENGTH}</Text></View>
+    <Text accessibilityRole="header" style={s.prompt}>{t("Less, equal, or more?")}</Text>
     {!question ? <ActivityIndicator color="#26715A" style={{ padding: 40 }} /> : <>
-      <View style={s.trays}>{([question.left, question.right] as const).map((group, side) => <View key={side} accessibilityLabel={`${side === 0 ? 'Left' : 'Right'} money: ${group.pieces.map(id => formatMoney(byId[id].cents, currency.code)).join(', ')}`} style={[s.tray, side === 1 && s.rightTray]}>
+      <View style={s.trays}>{([question.left, question.right] as const).map((group, side) => <View key={side} accessibilityLabel={t(side === 0 ? 'Left money: {amount}' : 'Right money: {amount}', { amount: group.pieces.map(id => money(byId[id].cents, currency.code)).join(', ') })} style={[s.tray, side === 1 && s.rightTray]}>
         <View style={s.badge}><Text style={s.badgeText}>{side === 0 ? 'A' : 'B'}</Text></View>
         <View style={s.money}>{group.pieces.map((id, i) => <MoneyPicture key={i} item={byId[id]} style={byId[id].kind === 'coin' ? narrow ? s.phoneCoin : s.coin : narrow ? s.phoneBill : s.bill} />)}</View>
       </View>)}</View>
-      <View style={s.answers}>{([{ symbol: '<', label: 'Less' }, { symbol: '=', label: 'Equal' }, { symbol: '>', label: 'More' }] as const).map(answer => <Pressable key={answer.symbol} accessibilityRole="button" accessibilityLabel={`Left amount is ${answer.label.toLowerCase()} ${answer.symbol === '=' ? 'to' : 'than'} right amount`} onPress={() => choose(answer.symbol)} style={({ pressed }) => [s.answer, pressed && { opacity: 0.75 }]}><Text accessible={false} style={s.symbol}>{answer.symbol}</Text><Text style={s.answerLabel}>{answer.label}</Text></Pressable>)}</View>
+      <View style={s.answers}>{([{ symbol: '<', label: t("Less") }, { symbol: '=', label: t("Equal") }, { symbol: '>', label: t("More") }] as const).map(answer => <Pressable key={answer.symbol} accessibilityRole="button" accessibilityLabel={t(answer.symbol === '<' ? 'Left amount is less than right amount' : answer.symbol === '=' ? 'Left amount is equal to right amount' : 'Left amount is more than right amount')} onPress={() => choose(answer.symbol)} style={({ pressed }) => [s.answer, pressed && { opacity: 0.75 }]}><Text accessible={false} style={s.symbol}>{answer.symbol}</Text><Text style={s.answerLabel}>{answer.label}</Text></Pressable>)}</View>
     </>}
     {!!error && <Text accessibilityRole="alert" style={s.error}>{error}</Text>}
   </>;

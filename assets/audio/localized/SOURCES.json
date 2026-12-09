@@ -1,0 +1,1258 @@
+{
+  "voices": {
+    "en": "Samantha",
+    "pl": "Zosia",
+    "uk": "Lesya"
+  },
+  "purpose": "Offline localized denomination pronunciation. Existing native-language recordings are reused; the other 104 clips were recorded with installed system voices.",
+  "phrases": [
+    {
+      "id": "penny",
+      "cents": 1,
+      "currency": "USD",
+      "audio": "../../assets/audio/penny.wav",
+      "language": "en",
+      "text": "one cent"
+    },
+    {
+      "id": "penny",
+      "cents": 1,
+      "currency": "USD",
+      "audio": "../../assets/audio/penny.wav",
+      "language": "pl",
+      "text": "jeden cent"
+    },
+    {
+      "id": "penny",
+      "cents": 1,
+      "currency": "USD",
+      "audio": "../../assets/audio/penny.wav",
+      "language": "uk",
+      "text": "один цент"
+    },
+    {
+      "id": "nickel",
+      "cents": 5,
+      "currency": "USD",
+      "audio": "../../assets/audio/nickel.wav",
+      "language": "en",
+      "text": "five cents"
+    },
+    {
+      "id": "nickel",
+      "cents": 5,
+      "currency": "USD",
+      "audio": "../../assets/audio/nickel.wav",
+      "language": "pl",
+      "text": "pięć centów"
+    },
+    {
+      "id": "nickel",
+      "cents": 5,
+      "currency": "USD",
+      "audio": "../../assets/audio/nickel.wav",
+      "language": "uk",
+      "text": "п’ять центів"
+    },
+    {
+      "id": "dime",
+      "cents": 10,
+      "currency": "USD",
+      "audio": "../../assets/audio/dime.wav",
+      "language": "en",
+      "text": "ten cents"
+    },
+    {
+      "id": "dime",
+      "cents": 10,
+      "currency": "USD",
+      "audio": "../../assets/audio/dime.wav",
+      "language": "pl",
+      "text": "dziesięć centów"
+    },
+    {
+      "id": "dime",
+      "cents": 10,
+      "currency": "USD",
+      "audio": "../../assets/audio/dime.wav",
+      "language": "uk",
+      "text": "десять центів"
+    },
+    {
+      "id": "quarter",
+      "cents": 25,
+      "currency": "USD",
+      "audio": "../../assets/audio/quarter.wav",
+      "language": "en",
+      "text": "twenty-five cents"
+    },
+    {
+      "id": "quarter",
+      "cents": 25,
+      "currency": "USD",
+      "audio": "../../assets/audio/quarter.wav",
+      "language": "pl",
+      "text": "dwadzieścia pięć centów"
+    },
+    {
+      "id": "quarter",
+      "cents": 25,
+      "currency": "USD",
+      "audio": "../../assets/audio/quarter.wav",
+      "language": "uk",
+      "text": "двадцять п’ять центів"
+    },
+    {
+      "id": "dollar-1",
+      "cents": 100,
+      "currency": "USD",
+      "audio": "../../assets/audio/dollar-1.wav",
+      "language": "en",
+      "text": "one dollar"
+    },
+    {
+      "id": "dollar-1",
+      "cents": 100,
+      "currency": "USD",
+      "audio": "../../assets/audio/dollar-1.wav",
+      "language": "pl",
+      "text": "jeden dolar"
+    },
+    {
+      "id": "dollar-1",
+      "cents": 100,
+      "currency": "USD",
+      "audio": "../../assets/audio/dollar-1.wav",
+      "language": "uk",
+      "text": "один долар"
+    },
+    {
+      "id": "dollar-2",
+      "cents": 200,
+      "currency": "USD",
+      "audio": "../../assets/audio/dollar-2.wav",
+      "language": "en",
+      "text": "two dollars"
+    },
+    {
+      "id": "dollar-2",
+      "cents": 200,
+      "currency": "USD",
+      "audio": "../../assets/audio/dollar-2.wav",
+      "language": "pl",
+      "text": "dwa dolary"
+    },
+    {
+      "id": "dollar-2",
+      "cents": 200,
+      "currency": "USD",
+      "audio": "../../assets/audio/dollar-2.wav",
+      "language": "uk",
+      "text": "два долари"
+    },
+    {
+      "id": "dollar-5",
+      "cents": 500,
+      "currency": "USD",
+      "audio": "../../assets/audio/dollar-5.wav",
+      "language": "en",
+      "text": "five dollars"
+    },
+    {
+      "id": "dollar-5",
+      "cents": 500,
+      "currency": "USD",
+      "audio": "../../assets/audio/dollar-5.wav",
+      "language": "pl",
+      "text": "pięć dolarów"
+    },
+    {
+      "id": "dollar-5",
+      "cents": 500,
+      "currency": "USD",
+      "audio": "../../assets/audio/dollar-5.wav",
+      "language": "uk",
+      "text": "п’ять доларів"
+    },
+    {
+      "id": "dollar-10",
+      "cents": 1000,
+      "currency": "USD",
+      "audio": "../../assets/audio/dollar-10.wav",
+      "language": "en",
+      "text": "ten dollars"
+    },
+    {
+      "id": "dollar-10",
+      "cents": 1000,
+      "currency": "USD",
+      "audio": "../../assets/audio/dollar-10.wav",
+      "language": "pl",
+      "text": "dziesięć dolarów"
+    },
+    {
+      "id": "dollar-10",
+      "cents": 1000,
+      "currency": "USD",
+      "audio": "../../assets/audio/dollar-10.wav",
+      "language": "uk",
+      "text": "десять доларів"
+    },
+    {
+      "id": "dollar-20",
+      "cents": 2000,
+      "currency": "USD",
+      "audio": "../../assets/audio/dollar-20.wav",
+      "language": "en",
+      "text": "twenty dollars"
+    },
+    {
+      "id": "dollar-20",
+      "cents": 2000,
+      "currency": "USD",
+      "audio": "../../assets/audio/dollar-20.wav",
+      "language": "pl",
+      "text": "dwadzieścia dolarów"
+    },
+    {
+      "id": "dollar-20",
+      "cents": 2000,
+      "currency": "USD",
+      "audio": "../../assets/audio/dollar-20.wav",
+      "language": "uk",
+      "text": "двадцять доларів"
+    },
+    {
+      "id": "dollar-50",
+      "cents": 5000,
+      "currency": "USD",
+      "audio": "../../assets/audio/dollar-50.wav",
+      "language": "en",
+      "text": "fifty dollars"
+    },
+    {
+      "id": "dollar-50",
+      "cents": 5000,
+      "currency": "USD",
+      "audio": "../../assets/audio/dollar-50.wav",
+      "language": "pl",
+      "text": "pięćdziesiąt dolarów"
+    },
+    {
+      "id": "dollar-50",
+      "cents": 5000,
+      "currency": "USD",
+      "audio": "../../assets/audio/dollar-50.wav",
+      "language": "uk",
+      "text": "п’ятдесят доларів"
+    },
+    {
+      "id": "dollar-100",
+      "cents": 10000,
+      "currency": "USD",
+      "audio": "../../assets/audio/dollar-100.wav",
+      "language": "en",
+      "text": "one hundred dollars"
+    },
+    {
+      "id": "dollar-100",
+      "cents": 10000,
+      "currency": "USD",
+      "audio": "../../assets/audio/dollar-100.wav",
+      "language": "pl",
+      "text": "sto dolarów"
+    },
+    {
+      "id": "dollar-100",
+      "cents": 10000,
+      "currency": "USD",
+      "audio": "../../assets/audio/dollar-100.wav",
+      "language": "uk",
+      "text": "сто доларів"
+    },
+    {
+      "id": "eur-cent-1",
+      "cents": 1,
+      "currency": "EUR",
+      "audio": "../../assets/audio/eur/cent-1.wav",
+      "language": "en",
+      "text": "one cent"
+    },
+    {
+      "id": "eur-cent-1",
+      "cents": 1,
+      "currency": "EUR",
+      "audio": "../../assets/audio/eur/cent-1.wav",
+      "language": "pl",
+      "text": "jeden cent"
+    },
+    {
+      "id": "eur-cent-1",
+      "cents": 1,
+      "currency": "EUR",
+      "audio": "../../assets/audio/eur/cent-1.wav",
+      "language": "uk",
+      "text": "один цент"
+    },
+    {
+      "id": "eur-cent-2",
+      "cents": 2,
+      "currency": "EUR",
+      "audio": "../../assets/audio/eur/cent-2.wav",
+      "language": "en",
+      "text": "two cents"
+    },
+    {
+      "id": "eur-cent-2",
+      "cents": 2,
+      "currency": "EUR",
+      "audio": "../../assets/audio/eur/cent-2.wav",
+      "language": "pl",
+      "text": "dwa centy"
+    },
+    {
+      "id": "eur-cent-2",
+      "cents": 2,
+      "currency": "EUR",
+      "audio": "../../assets/audio/eur/cent-2.wav",
+      "language": "uk",
+      "text": "два центи"
+    },
+    {
+      "id": "eur-cent-5",
+      "cents": 5,
+      "currency": "EUR",
+      "audio": "../../assets/audio/eur/cent-5.wav",
+      "language": "en",
+      "text": "five cents"
+    },
+    {
+      "id": "eur-cent-5",
+      "cents": 5,
+      "currency": "EUR",
+      "audio": "../../assets/audio/eur/cent-5.wav",
+      "language": "pl",
+      "text": "pięć centów"
+    },
+    {
+      "id": "eur-cent-5",
+      "cents": 5,
+      "currency": "EUR",
+      "audio": "../../assets/audio/eur/cent-5.wav",
+      "language": "uk",
+      "text": "п’ять центів"
+    },
+    {
+      "id": "eur-cent-10",
+      "cents": 10,
+      "currency": "EUR",
+      "audio": "../../assets/audio/eur/cent-10.wav",
+      "language": "en",
+      "text": "ten cents"
+    },
+    {
+      "id": "eur-cent-10",
+      "cents": 10,
+      "currency": "EUR",
+      "audio": "../../assets/audio/eur/cent-10.wav",
+      "language": "pl",
+      "text": "dziesięć centów"
+    },
+    {
+      "id": "eur-cent-10",
+      "cents": 10,
+      "currency": "EUR",
+      "audio": "../../assets/audio/eur/cent-10.wav",
+      "language": "uk",
+      "text": "десять центів"
+    },
+    {
+      "id": "eur-cent-20",
+      "cents": 20,
+      "currency": "EUR",
+      "audio": "../../assets/audio/eur/cent-20.wav",
+      "language": "en",
+      "text": "twenty cents"
+    },
+    {
+      "id": "eur-cent-20",
+      "cents": 20,
+      "currency": "EUR",
+      "audio": "../../assets/audio/eur/cent-20.wav",
+      "language": "pl",
+      "text": "dwadzieścia centów"
+    },
+    {
+      "id": "eur-cent-20",
+      "cents": 20,
+      "currency": "EUR",
+      "audio": "../../assets/audio/eur/cent-20.wav",
+      "language": "uk",
+      "text": "двадцять центів"
+    },
+    {
+      "id": "eur-cent-50",
+      "cents": 50,
+      "currency": "EUR",
+      "audio": "../../assets/audio/eur/cent-50.wav",
+      "language": "en",
+      "text": "fifty cents"
+    },
+    {
+      "id": "eur-cent-50",
+      "cents": 50,
+      "currency": "EUR",
+      "audio": "../../assets/audio/eur/cent-50.wav",
+      "language": "pl",
+      "text": "pięćdziesiąt centów"
+    },
+    {
+      "id": "eur-cent-50",
+      "cents": 50,
+      "currency": "EUR",
+      "audio": "../../assets/audio/eur/cent-50.wav",
+      "language": "uk",
+      "text": "п’ятдесят центів"
+    },
+    {
+      "id": "eur-coin-1",
+      "cents": 100,
+      "currency": "EUR",
+      "audio": "../../assets/audio/eur/euro-1.wav",
+      "language": "en",
+      "text": "one euro"
+    },
+    {
+      "id": "eur-coin-1",
+      "cents": 100,
+      "currency": "EUR",
+      "audio": "../../assets/audio/eur/euro-1.wav",
+      "language": "pl",
+      "text": "jeden euro"
+    },
+    {
+      "id": "eur-coin-1",
+      "cents": 100,
+      "currency": "EUR",
+      "audio": "../../assets/audio/eur/euro-1.wav",
+      "language": "uk",
+      "text": "один євро"
+    },
+    {
+      "id": "eur-coin-2",
+      "cents": 200,
+      "currency": "EUR",
+      "audio": "../../assets/audio/eur/euro-2.wav",
+      "language": "en",
+      "text": "two euros"
+    },
+    {
+      "id": "eur-coin-2",
+      "cents": 200,
+      "currency": "EUR",
+      "audio": "../../assets/audio/eur/euro-2.wav",
+      "language": "pl",
+      "text": "dwa euro"
+    },
+    {
+      "id": "eur-coin-2",
+      "cents": 200,
+      "currency": "EUR",
+      "audio": "../../assets/audio/eur/euro-2.wav",
+      "language": "uk",
+      "text": "два євро"
+    },
+    {
+      "id": "eur-note-5",
+      "cents": 500,
+      "currency": "EUR",
+      "audio": "../../assets/audio/eur/euro-5.wav",
+      "language": "en",
+      "text": "five euros"
+    },
+    {
+      "id": "eur-note-5",
+      "cents": 500,
+      "currency": "EUR",
+      "audio": "../../assets/audio/eur/euro-5.wav",
+      "language": "pl",
+      "text": "pięć euro"
+    },
+    {
+      "id": "eur-note-5",
+      "cents": 500,
+      "currency": "EUR",
+      "audio": "../../assets/audio/eur/euro-5.wav",
+      "language": "uk",
+      "text": "п’ять євро"
+    },
+    {
+      "id": "eur-note-10",
+      "cents": 1000,
+      "currency": "EUR",
+      "audio": "../../assets/audio/eur/euro-10.wav",
+      "language": "en",
+      "text": "ten euros"
+    },
+    {
+      "id": "eur-note-10",
+      "cents": 1000,
+      "currency": "EUR",
+      "audio": "../../assets/audio/eur/euro-10.wav",
+      "language": "pl",
+      "text": "dziesięć euro"
+    },
+    {
+      "id": "eur-note-10",
+      "cents": 1000,
+      "currency": "EUR",
+      "audio": "../../assets/audio/eur/euro-10.wav",
+      "language": "uk",
+      "text": "десять євро"
+    },
+    {
+      "id": "eur-note-20",
+      "cents": 2000,
+      "currency": "EUR",
+      "audio": "../../assets/audio/eur/euro-20.wav",
+      "language": "en",
+      "text": "twenty euros"
+    },
+    {
+      "id": "eur-note-20",
+      "cents": 2000,
+      "currency": "EUR",
+      "audio": "../../assets/audio/eur/euro-20.wav",
+      "language": "pl",
+      "text": "dwadzieścia euro"
+    },
+    {
+      "id": "eur-note-20",
+      "cents": 2000,
+      "currency": "EUR",
+      "audio": "../../assets/audio/eur/euro-20.wav",
+      "language": "uk",
+      "text": "двадцять євро"
+    },
+    {
+      "id": "eur-note-50",
+      "cents": 5000,
+      "currency": "EUR",
+      "audio": "../../assets/audio/eur/euro-50.wav",
+      "language": "en",
+      "text": "fifty euros"
+    },
+    {
+      "id": "eur-note-50",
+      "cents": 5000,
+      "currency": "EUR",
+      "audio": "../../assets/audio/eur/euro-50.wav",
+      "language": "pl",
+      "text": "pięćdziesiąt euro"
+    },
+    {
+      "id": "eur-note-50",
+      "cents": 5000,
+      "currency": "EUR",
+      "audio": "../../assets/audio/eur/euro-50.wav",
+      "language": "uk",
+      "text": "п’ятдесят євро"
+    },
+    {
+      "id": "eur-note-100",
+      "cents": 10000,
+      "currency": "EUR",
+      "audio": "../../assets/audio/eur/euro-100.wav",
+      "language": "en",
+      "text": "one hundred euros"
+    },
+    {
+      "id": "eur-note-100",
+      "cents": 10000,
+      "currency": "EUR",
+      "audio": "../../assets/audio/eur/euro-100.wav",
+      "language": "pl",
+      "text": "sto euro"
+    },
+    {
+      "id": "eur-note-100",
+      "cents": 10000,
+      "currency": "EUR",
+      "audio": "../../assets/audio/eur/euro-100.wav",
+      "language": "uk",
+      "text": "сто євро"
+    },
+    {
+      "id": "eur-note-200",
+      "cents": 20000,
+      "currency": "EUR",
+      "audio": "../../assets/audio/eur/euro-200.wav",
+      "language": "en",
+      "text": "two hundred euros"
+    },
+    {
+      "id": "eur-note-200",
+      "cents": 20000,
+      "currency": "EUR",
+      "audio": "../../assets/audio/eur/euro-200.wav",
+      "language": "pl",
+      "text": "dwieście euro"
+    },
+    {
+      "id": "eur-note-200",
+      "cents": 20000,
+      "currency": "EUR",
+      "audio": "../../assets/audio/eur/euro-200.wav",
+      "language": "uk",
+      "text": "двісті євро"
+    },
+    {
+      "id": "pln-grosz-1",
+      "cents": 1,
+      "currency": "PLN",
+      "audio": "../../assets/audio/pln/grosz-1.wav",
+      "language": "en",
+      "text": "one grosz"
+    },
+    {
+      "id": "pln-grosz-1",
+      "cents": 1,
+      "currency": "PLN",
+      "audio": "../../assets/audio/pln/grosz-1.wav",
+      "language": "pl",
+      "text": "jeden grosz"
+    },
+    {
+      "id": "pln-grosz-1",
+      "cents": 1,
+      "currency": "PLN",
+      "audio": "../../assets/audio/pln/grosz-1.wav",
+      "language": "uk",
+      "text": "один грош"
+    },
+    {
+      "id": "pln-grosz-2",
+      "cents": 2,
+      "currency": "PLN",
+      "audio": "../../assets/audio/pln/grosz-2.wav",
+      "language": "en",
+      "text": "two groszy"
+    },
+    {
+      "id": "pln-grosz-2",
+      "cents": 2,
+      "currency": "PLN",
+      "audio": "../../assets/audio/pln/grosz-2.wav",
+      "language": "pl",
+      "text": "dwa grosze"
+    },
+    {
+      "id": "pln-grosz-2",
+      "cents": 2,
+      "currency": "PLN",
+      "audio": "../../assets/audio/pln/grosz-2.wav",
+      "language": "uk",
+      "text": "два гроші"
+    },
+    {
+      "id": "pln-grosz-5",
+      "cents": 5,
+      "currency": "PLN",
+      "audio": "../../assets/audio/pln/grosz-5.wav",
+      "language": "en",
+      "text": "five groszy"
+    },
+    {
+      "id": "pln-grosz-5",
+      "cents": 5,
+      "currency": "PLN",
+      "audio": "../../assets/audio/pln/grosz-5.wav",
+      "language": "pl",
+      "text": "pięć groszy"
+    },
+    {
+      "id": "pln-grosz-5",
+      "cents": 5,
+      "currency": "PLN",
+      "audio": "../../assets/audio/pln/grosz-5.wav",
+      "language": "uk",
+      "text": "п’ять грошів"
+    },
+    {
+      "id": "pln-grosz-10",
+      "cents": 10,
+      "currency": "PLN",
+      "audio": "../../assets/audio/pln/grosz-10.wav",
+      "language": "en",
+      "text": "ten groszy"
+    },
+    {
+      "id": "pln-grosz-10",
+      "cents": 10,
+      "currency": "PLN",
+      "audio": "../../assets/audio/pln/grosz-10.wav",
+      "language": "pl",
+      "text": "dziesięć groszy"
+    },
+    {
+      "id": "pln-grosz-10",
+      "cents": 10,
+      "currency": "PLN",
+      "audio": "../../assets/audio/pln/grosz-10.wav",
+      "language": "uk",
+      "text": "десять грошів"
+    },
+    {
+      "id": "pln-grosz-20",
+      "cents": 20,
+      "currency": "PLN",
+      "audio": "../../assets/audio/pln/grosz-20.wav",
+      "language": "en",
+      "text": "twenty groszy"
+    },
+    {
+      "id": "pln-grosz-20",
+      "cents": 20,
+      "currency": "PLN",
+      "audio": "../../assets/audio/pln/grosz-20.wav",
+      "language": "pl",
+      "text": "dwadzieścia groszy"
+    },
+    {
+      "id": "pln-grosz-20",
+      "cents": 20,
+      "currency": "PLN",
+      "audio": "../../assets/audio/pln/grosz-20.wav",
+      "language": "uk",
+      "text": "двадцять грошів"
+    },
+    {
+      "id": "pln-grosz-50",
+      "cents": 50,
+      "currency": "PLN",
+      "audio": "../../assets/audio/pln/grosz-50.wav",
+      "language": "en",
+      "text": "fifty groszy"
+    },
+    {
+      "id": "pln-grosz-50",
+      "cents": 50,
+      "currency": "PLN",
+      "audio": "../../assets/audio/pln/grosz-50.wav",
+      "language": "pl",
+      "text": "pięćdziesiąt groszy"
+    },
+    {
+      "id": "pln-grosz-50",
+      "cents": 50,
+      "currency": "PLN",
+      "audio": "../../assets/audio/pln/grosz-50.wav",
+      "language": "uk",
+      "text": "п’ятдесят грошів"
+    },
+    {
+      "id": "pln-coin-1",
+      "cents": 100,
+      "currency": "PLN",
+      "audio": "../../assets/audio/pln/coin-1.wav",
+      "language": "en",
+      "text": "one zloty"
+    },
+    {
+      "id": "pln-coin-1",
+      "cents": 100,
+      "currency": "PLN",
+      "audio": "../../assets/audio/pln/coin-1.wav",
+      "language": "pl",
+      "text": "jeden złoty"
+    },
+    {
+      "id": "pln-coin-1",
+      "cents": 100,
+      "currency": "PLN",
+      "audio": "../../assets/audio/pln/coin-1.wav",
+      "language": "uk",
+      "text": "один злотий"
+    },
+    {
+      "id": "pln-coin-2",
+      "cents": 200,
+      "currency": "PLN",
+      "audio": "../../assets/audio/pln/coin-2.wav",
+      "language": "en",
+      "text": "two zlotys"
+    },
+    {
+      "id": "pln-coin-2",
+      "cents": 200,
+      "currency": "PLN",
+      "audio": "../../assets/audio/pln/coin-2.wav",
+      "language": "pl",
+      "text": "dwa złote"
+    },
+    {
+      "id": "pln-coin-2",
+      "cents": 200,
+      "currency": "PLN",
+      "audio": "../../assets/audio/pln/coin-2.wav",
+      "language": "uk",
+      "text": "два злотих"
+    },
+    {
+      "id": "pln-coin-5",
+      "cents": 500,
+      "currency": "PLN",
+      "audio": "../../assets/audio/pln/coin-5.wav",
+      "language": "en",
+      "text": "five zlotys"
+    },
+    {
+      "id": "pln-coin-5",
+      "cents": 500,
+      "currency": "PLN",
+      "audio": "../../assets/audio/pln/coin-5.wav",
+      "language": "pl",
+      "text": "pięć złotych"
+    },
+    {
+      "id": "pln-coin-5",
+      "cents": 500,
+      "currency": "PLN",
+      "audio": "../../assets/audio/pln/coin-5.wav",
+      "language": "uk",
+      "text": "п’ять злотих"
+    },
+    {
+      "id": "pln-note-10",
+      "cents": 1000,
+      "currency": "PLN",
+      "audio": "../../assets/audio/pln/note-10.wav",
+      "language": "en",
+      "text": "ten zlotys"
+    },
+    {
+      "id": "pln-note-10",
+      "cents": 1000,
+      "currency": "PLN",
+      "audio": "../../assets/audio/pln/note-10.wav",
+      "language": "pl",
+      "text": "dziesięć złotych"
+    },
+    {
+      "id": "pln-note-10",
+      "cents": 1000,
+      "currency": "PLN",
+      "audio": "../../assets/audio/pln/note-10.wav",
+      "language": "uk",
+      "text": "десять злотих"
+    },
+    {
+      "id": "pln-note-20",
+      "cents": 2000,
+      "currency": "PLN",
+      "audio": "../../assets/audio/pln/note-20.wav",
+      "language": "en",
+      "text": "twenty zlotys"
+    },
+    {
+      "id": "pln-note-20",
+      "cents": 2000,
+      "currency": "PLN",
+      "audio": "../../assets/audio/pln/note-20.wav",
+      "language": "pl",
+      "text": "dwadzieścia złotych"
+    },
+    {
+      "id": "pln-note-20",
+      "cents": 2000,
+      "currency": "PLN",
+      "audio": "../../assets/audio/pln/note-20.wav",
+      "language": "uk",
+      "text": "двадцять злотих"
+    },
+    {
+      "id": "pln-note-50",
+      "cents": 5000,
+      "currency": "PLN",
+      "audio": "../../assets/audio/pln/note-50.wav",
+      "language": "en",
+      "text": "fifty zlotys"
+    },
+    {
+      "id": "pln-note-50",
+      "cents": 5000,
+      "currency": "PLN",
+      "audio": "../../assets/audio/pln/note-50.wav",
+      "language": "pl",
+      "text": "pięćdziesiąt złotych"
+    },
+    {
+      "id": "pln-note-50",
+      "cents": 5000,
+      "currency": "PLN",
+      "audio": "../../assets/audio/pln/note-50.wav",
+      "language": "uk",
+      "text": "п’ятдесят злотих"
+    },
+    {
+      "id": "pln-note-100",
+      "cents": 10000,
+      "currency": "PLN",
+      "audio": "../../assets/audio/pln/note-100.wav",
+      "language": "en",
+      "text": "one hundred zlotys"
+    },
+    {
+      "id": "pln-note-100",
+      "cents": 10000,
+      "currency": "PLN",
+      "audio": "../../assets/audio/pln/note-100.wav",
+      "language": "pl",
+      "text": "sto złotych"
+    },
+    {
+      "id": "pln-note-100",
+      "cents": 10000,
+      "currency": "PLN",
+      "audio": "../../assets/audio/pln/note-100.wav",
+      "language": "uk",
+      "text": "сто злотих"
+    },
+    {
+      "id": "pln-note-200",
+      "cents": 20000,
+      "currency": "PLN",
+      "audio": "../../assets/audio/pln/note-200.wav",
+      "language": "en",
+      "text": "two hundred zlotys"
+    },
+    {
+      "id": "pln-note-200",
+      "cents": 20000,
+      "currency": "PLN",
+      "audio": "../../assets/audio/pln/note-200.wav",
+      "language": "pl",
+      "text": "dwieście złotych"
+    },
+    {
+      "id": "pln-note-200",
+      "cents": 20000,
+      "currency": "PLN",
+      "audio": "../../assets/audio/pln/note-200.wav",
+      "language": "uk",
+      "text": "двісті злотих"
+    },
+    {
+      "id": "pln-note-500",
+      "cents": 50000,
+      "currency": "PLN",
+      "audio": "../../assets/audio/pln/note-500.wav",
+      "language": "en",
+      "text": "five hundred zlotys"
+    },
+    {
+      "id": "pln-note-500",
+      "cents": 50000,
+      "currency": "PLN",
+      "audio": "../../assets/audio/pln/note-500.wav",
+      "language": "pl",
+      "text": "pięćset złotych"
+    },
+    {
+      "id": "pln-note-500",
+      "cents": 50000,
+      "currency": "PLN",
+      "audio": "../../assets/audio/pln/note-500.wav",
+      "language": "uk",
+      "text": "п’ятсот злотих"
+    },
+    {
+      "id": "uah-kopiika-50",
+      "cents": 50,
+      "currency": "UAH",
+      "audio": "../../assets/audio/uah/kopiika-50.wav",
+      "language": "en",
+      "text": "fifty kopiikas"
+    },
+    {
+      "id": "uah-kopiika-50",
+      "cents": 50,
+      "currency": "UAH",
+      "audio": "../../assets/audio/uah/kopiika-50.wav",
+      "language": "pl",
+      "text": "pięćdziesiąt kopiejek"
+    },
+    {
+      "id": "uah-kopiika-50",
+      "cents": 50,
+      "currency": "UAH",
+      "audio": "../../assets/audio/uah/kopiika-50.wav",
+      "language": "uk",
+      "text": "п’ятдесят копійок"
+    },
+    {
+      "id": "uah-coin-1",
+      "cents": 100,
+      "currency": "UAH",
+      "audio": "../../assets/audio/uah/coin-1.wav",
+      "language": "en",
+      "text": "one hryvnia"
+    },
+    {
+      "id": "uah-coin-1",
+      "cents": 100,
+      "currency": "UAH",
+      "audio": "../../assets/audio/uah/coin-1.wav",
+      "language": "pl",
+      "text": "jedna hrywna"
+    },
+    {
+      "id": "uah-coin-1",
+      "cents": 100,
+      "currency": "UAH",
+      "audio": "../../assets/audio/uah/coin-1.wav",
+      "language": "uk",
+      "text": "одна гривня"
+    },
+    {
+      "id": "uah-coin-2",
+      "cents": 200,
+      "currency": "UAH",
+      "audio": "../../assets/audio/uah/coin-2.wav",
+      "language": "en",
+      "text": "two hryvnias"
+    },
+    {
+      "id": "uah-coin-2",
+      "cents": 200,
+      "currency": "UAH",
+      "audio": "../../assets/audio/uah/coin-2.wav",
+      "language": "pl",
+      "text": "dwie hrywny"
+    },
+    {
+      "id": "uah-coin-2",
+      "cents": 200,
+      "currency": "UAH",
+      "audio": "../../assets/audio/uah/coin-2.wav",
+      "language": "uk",
+      "text": "дві гривні"
+    },
+    {
+      "id": "uah-coin-5",
+      "cents": 500,
+      "currency": "UAH",
+      "audio": "../../assets/audio/uah/coin-5.wav",
+      "language": "en",
+      "text": "five hryvnias"
+    },
+    {
+      "id": "uah-coin-5",
+      "cents": 500,
+      "currency": "UAH",
+      "audio": "../../assets/audio/uah/coin-5.wav",
+      "language": "pl",
+      "text": "pięć hrywien"
+    },
+    {
+      "id": "uah-coin-5",
+      "cents": 500,
+      "currency": "UAH",
+      "audio": "../../assets/audio/uah/coin-5.wav",
+      "language": "uk",
+      "text": "п’ять гривень"
+    },
+    {
+      "id": "uah-coin-10",
+      "cents": 1000,
+      "currency": "UAH",
+      "audio": "../../assets/audio/uah/coin-10.wav",
+      "language": "en",
+      "text": "ten hryvnias"
+    },
+    {
+      "id": "uah-coin-10",
+      "cents": 1000,
+      "currency": "UAH",
+      "audio": "../../assets/audio/uah/coin-10.wav",
+      "language": "pl",
+      "text": "dziesięć hrywien"
+    },
+    {
+      "id": "uah-coin-10",
+      "cents": 1000,
+      "currency": "UAH",
+      "audio": "../../assets/audio/uah/coin-10.wav",
+      "language": "uk",
+      "text": "десять гривень"
+    },
+    {
+      "id": "uah-note-20",
+      "cents": 2000,
+      "currency": "UAH",
+      "audio": "../../assets/audio/uah/note-20.wav",
+      "language": "en",
+      "text": "twenty hryvnias"
+    },
+    {
+      "id": "uah-note-20",
+      "cents": 2000,
+      "currency": "UAH",
+      "audio": "../../assets/audio/uah/note-20.wav",
+      "language": "pl",
+      "text": "dwadzieścia hrywien"
+    },
+    {
+      "id": "uah-note-20",
+      "cents": 2000,
+      "currency": "UAH",
+      "audio": "../../assets/audio/uah/note-20.wav",
+      "language": "uk",
+      "text": "двадцять гривень"
+    },
+    {
+      "id": "uah-note-50",
+      "cents": 5000,
+      "currency": "UAH",
+      "audio": "../../assets/audio/uah/note-50.wav",
+      "language": "en",
+      "text": "fifty hryvnias"
+    },
+    {
+      "id": "uah-note-50",
+      "cents": 5000,
+      "currency": "UAH",
+      "audio": "../../assets/audio/uah/note-50.wav",
+      "language": "pl",
+      "text": "pięćdziesiąt hrywien"
+    },
+    {
+      "id": "uah-note-50",
+      "cents": 5000,
+      "currency": "UAH",
+      "audio": "../../assets/audio/uah/note-50.wav",
+      "language": "uk",
+      "text": "п’ятдесят гривень"
+    },
+    {
+      "id": "uah-note-100",
+      "cents": 10000,
+      "currency": "UAH",
+      "audio": "../../assets/audio/uah/note-100.wav",
+      "language": "en",
+      "text": "one hundred hryvnias"
+    },
+    {
+      "id": "uah-note-100",
+      "cents": 10000,
+      "currency": "UAH",
+      "audio": "../../assets/audio/uah/note-100.wav",
+      "language": "pl",
+      "text": "sto hrywien"
+    },
+    {
+      "id": "uah-note-100",
+      "cents": 10000,
+      "currency": "UAH",
+      "audio": "../../assets/audio/uah/note-100.wav",
+      "language": "uk",
+      "text": "сто гривень"
+    },
+    {
+      "id": "uah-note-200",
+      "cents": 20000,
+      "currency": "UAH",
+      "audio": "../../assets/audio/uah/note-200.wav",
+      "language": "en",
+      "text": "two hundred hryvnias"
+    },
+    {
+      "id": "uah-note-200",
+      "cents": 20000,
+      "currency": "UAH",
+      "audio": "../../assets/audio/uah/note-200.wav",
+      "language": "pl",
+      "text": "dwieście hrywien"
+    },
+    {
+      "id": "uah-note-200",
+      "cents": 20000,
+      "currency": "UAH",
+      "audio": "../../assets/audio/uah/note-200.wav",
+      "language": "uk",
+      "text": "двісті гривень"
+    },
+    {
+      "id": "uah-note-500",
+      "cents": 50000,
+      "currency": "UAH",
+      "audio": "../../assets/audio/uah/note-500.wav",
+      "language": "en",
+      "text": "five hundred hryvnias"
+    },
+    {
+      "id": "uah-note-500",
+      "cents": 50000,
+      "currency": "UAH",
+      "audio": "../../assets/audio/uah/note-500.wav",
+      "language": "pl",
+      "text": "pięćset hrywien"
+    },
+    {
+      "id": "uah-note-500",
+      "cents": 50000,
+      "currency": "UAH",
+      "audio": "../../assets/audio/uah/note-500.wav",
+      "language": "uk",
+      "text": "п’ятсот гривень"
+    },
+    {
+      "id": "uah-note-1000",
+      "cents": 100000,
+      "currency": "UAH",
+      "audio": "../../assets/audio/uah/note-1000.wav",
+      "language": "en",
+      "text": "one thousand hryvnias"
+    },
+    {
+      "id": "uah-note-1000",
+      "cents": 100000,
+      "currency": "UAH",
+      "audio": "../../assets/audio/uah/note-1000.wav",
+      "language": "pl",
+      "text": "tysiąc hrywien"
+    },
+    {
+      "id": "uah-note-1000",
+      "cents": 100000,
+      "currency": "UAH",
+      "audio": "../../assets/audio/uah/note-1000.wav",
+      "language": "uk",
+      "text": "тисяча гривень"
+    },
+    {
+      "id": "uah-note-2000",
+      "cents": 200000,
+      "currency": "UAH",
+      "audio": "../../assets/audio/uah/note-2000.wav",
+      "language": "en",
+      "text": "two thousand hryvnias"
+    },
+    {
+      "id": "uah-note-2000",
+      "cents": 200000,
+      "currency": "UAH",
+      "audio": "../../assets/audio/uah/note-2000.wav",
+      "language": "pl",
+      "text": "dwa tysiące hrywien"
+    },
+    {
+      "id": "uah-note-2000",
+      "cents": 200000,
+      "currency": "UAH",
+      "audio": "../../assets/audio/uah/note-2000.wav",
+      "language": "uk",
+      "text": "дві тисячі гривень"
+    }
+  ]
+}

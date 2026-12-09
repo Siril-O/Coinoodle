@@ -9,7 +9,12 @@
     "ios": {
       "supportsTablet": true,
       "infoPlist": {
-        "RCTAsyncStorageExcludeFromBackup": true
+        "RCTAsyncStorageExcludeFromBackup": true,
+        "CFBundleLocalizations": [
+          "en",
+          "pl",
+          "uk"
+        ]
       }
     },
     "android": {

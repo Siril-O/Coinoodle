@@ -1,34 +1,36 @@
+import { pronunciations } from './i18n/audio';
+import { useI18n } from './i18n/I18n';
 import { MoneyPicture } from './money/MoneyPicture';
 import { setAudioModeAsync, useAudioPlayer, useAudioPlayerStatus } from 'expo-audio';
 import { useEffect, useState } from 'react';
 import { AppState, Pressable, StyleSheet, Text, View } from 'react-native';
-import { formatMoney } from './money/format';
 import type { Currency } from './money/currencies';
 import type { MoneyItem } from './money/usd';
 
 export function MeetMoney({ currency, onBack }: { currency: Currency; onBack: () => void }) {
+  const { t, money, language } = useI18n();
   const [speaking, setSpeaking] = useState('');
   const [error, setError] = useState('');
   const player = useAudioPlayer(null, { updateInterval: 100 });
   const status = useAudioPlayerStatus(player);
   useEffect(() => {
-    void setAudioModeAsync({ playsInSilentMode: true, shouldPlayInBackground: false }).catch(() => setError('Sound is unavailable right now.'));
+    void setAudioModeAsync({ playsInSilentMode: true, shouldPlayInBackground: false }).catch(() => setError(t("Sound is unavailable right now.")));
     const sub = AppState.addEventListener('change', state => { if (state !== 'active') player.pause(); });
     return () => sub.remove();
   }, [player]);
   function hear(item: MoneyItem) {
     setError(''); setSpeaking(item.id);
-    try { player.pause(); player.replace(item.audio); player.play(); }
-    catch { setError('Sound couldn’t play. Tap the picture to try again.'); }
+    try { player.pause(); player.replace(pronunciations[language][item.id]); player.play(); }
+    catch { setError(t("Sound couldn’t play. Tap the picture to try again.")); }
   }
   return <>
-    <View style={s.navigation}><Pressable accessibilityRole="button" accessibilityLabel="Back to activities" onPress={onBack} style={s.back}><Text style={s.link}>←</Text></Pressable><Text accessibilityRole="header" style={s.title}>Meet the money</Text></View>
-    {!!(error || status.error) && <Text accessibilityRole="alert" style={s.error}>{error || 'Sound couldn’t play. Tap a picture to try again.'}</Text>}
+    <View style={s.navigation}><Pressable accessibilityRole="button" accessibilityLabel={t("Back to activities")} onPress={onBack} style={s.back}><Text style={s.link}>←</Text></Pressable><Text accessibilityRole="header" style={s.title}>{t("Meet the money")}</Text></View>
+    {!!(error || status.error) && <Text accessibilityRole="alert" style={s.error}>{error || t("Sound couldn’t play. Tap a picture to try again.")}</Text>}
     {(['coin', 'bill'] as const).filter(kind => currency.money.some(item => item.kind === kind)).map(kind => <View key={kind}>
-      <Text accessibilityRole="header" style={s.sectionTitle}>{kind === 'coin' ? 'Coins' : currency.code === 'USD' ? 'Dollar bills' : currency.code === 'EUR' ? 'Euro notes' : currency.code === 'UAH' ? 'Hryvnia notes' : 'Złoty notes'}</Text>
-      <View style={s.grid}>{currency.money.filter(item => item.kind === kind).map(item => <Pressable key={item.id} accessibilityRole="button" accessibilityLabel={`Hear ${formatMoney(item.cents, currency.code)}`} onPress={() => hear(item)} style={({ pressed }) => [s.tile, kind === 'bill' && s.billTile, speaking === item.id && status.playing && s.speaking, pressed && s.pressed]}>
+      <Text accessibilityRole="header" style={s.sectionTitle}>{kind === 'coin' ? t("Coins") : currency.code === 'USD' ? t("Dollar bills") : currency.code === 'EUR' ? t("Euro notes") : currency.code === 'UAH' ? t("Hryvnia notes") : t("Złoty notes")}</Text>
+      <View style={s.grid}>{currency.money.filter(item => item.kind === kind).map(item => <Pressable key={item.id} accessibilityRole="button" accessibilityLabel={t('Hear {amount}', { amount: money(item.cents, currency.code) })} onPress={() => hear(item)} style={({ pressed }) => [s.tile, kind === 'bill' && s.billTile, speaking === item.id && status.playing && s.speaking, pressed && s.pressed]}>
         <MoneyPicture item={item} style={kind === 'coin' ? s.coin : s.bill} />
-        <View style={s.caption}><Text style={s.value}>{formatMoney(item.cents, currency.code, 'symbols')}</Text><Text accessible={false} style={s.sound}>♪</Text></View>
+        <View style={s.caption}><Text style={s.value}>{money(item.cents, currency.code, 'symbols')}</Text><Text accessible={false} style={s.sound}>♪</Text></View>
       </Pressable>)}</View>
     </View>)}
   </>;

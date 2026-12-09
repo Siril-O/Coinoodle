@@ -23,7 +23,7 @@
     "ios": "expo start --ios",
     "web": "expo start --web",
     "typecheck": "tsc --noEmit",
-    "test": "node --experimental-strip-types --test src/money/format.test.cjs src/counting/rounds.test.cjs src/shopping/payment.test.cjs src/shopping/game.test.cjs src/comparing/rounds.test.cjs src/shopping/changeCue.test.cjs",
+    "test": "node --experimental-strip-types --test src/money/format.test.cjs src/counting/rounds.test.cjs src/shopping/payment.test.cjs src/shopping/game.test.cjs src/comparing/rounds.test.cjs src/shopping/changeCue.test.cjs src/i18n/language.test.cjs",
     "build:web": "expo export --platform web"
   },
   "private": true

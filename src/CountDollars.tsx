@@ -1,3 +1,4 @@
+import { countTitle, useI18n } from './i18n/I18n';
 import { useGamePreferences } from './GamePreferences';
 import { currencyStorageCode } from './money/currencies';
 import { GameResults } from './GameResults';
@@ -10,20 +11,20 @@ import { setAudioModeAsync, useAudioPlayer, useAudioPlayerStatus } from 'expo-au
 import { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, AppState, Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { createRound, difficulties, Difficulty, Payment, Round } from './counting/rounds';
-import { formatMoney } from './money/format';
 import type { Currency } from './money/currencies';
 
 const USD_KEY = 'little-shop.count-dollars.v1';
 const sounds = { correct: require('../assets/audio/success-tune.wav'), wrong: require('../assets/audio/wrong.wav') };
 
 export function CountDollars({ currency, initialDifficulty, onDifficultyChange, onBack, onRoundChange, onSuccess }: { currency: Currency; initialDifficulty: Difficulty; onDifficultyChange: (level: Difficulty) => void; onBack: () => void; onRoundChange: () => void; onSuccess: () => void }) {
+  const { t, money } = useI18n();
   const { soundEffects, visualHints } = useGamePreferences();
   const selectedLevel = useRef(initialDifficulty).current;
-  const money = currency.money;
+  const catalog = currency.money;
   const baseKey = currency.code === 'USD' ? USD_KEY : currency.code === 'EUR' ? 'little-shop.count-euros.v1' : `coinoodle.count-${currency.code.toLowerCase()}.v1`;
   const KEY = baseKey + (currency.moneyKind && currency.moneyKind !== 'all' ? `.${currency.moneyKind}` : '');
-  const moneyById = Object.fromEntries(money.map(item => [item.id, item]));
-  const formatAmount = (cents: number, style: 'words' | 'symbols' = 'words') => formatMoney(cents, currency.code, style);
+  const moneyById = Object.fromEntries(catalog.map(item => [item.id, item]));
+  const formatAmount = (cents: number, style: 'words' | 'symbols' = 'words') => money(cents, currency.code, style);
   const { width } = useWindowDimensions();
   const narrow = width < 600;
   const [difficulty, setDifficulty] = useState<Difficulty>(selectedLevel);
@@ -60,23 +61,23 @@ export function CountDollars({ currency, initialDifficulty, onDifficultyChange, 
           if (value.difficulty === selectedLevel) { progress = restoreGame(value.game); savedQuestion = value.question; }
         }
       } catch {
-        if (active) setSaveError('We couldn’t load your saved rounds. You can still play.');
+        if (active) setSaveError(t("We couldn’t load your saved rounds. You can still play."));
       }
-      const fallback = createRound(level, count, money);
-      const restored = validCountingQuestion(savedQuestion, fallback, money);
-      const question = validCountingQuestion(savedQuestion, fallback, money) ? savedQuestion : fallback;
+      const fallback = createRound(level, count, catalog);
+      const restored = validCountingQuestion(savedQuestion, fallback, catalog);
+      const question = validCountingQuestion(savedQuestion, fallback, catalog) ? savedQuestion : fallback;
       if (!restored && progress.solved < GAME_LENGTH) progress = newGame();
       if (active) { setGame(progress); setDifficulty(level); setCompleted(count); setAttempted(played); setRound(question); }
     }
     void load();
     return () => { active = false; };
-  }, [KEY, money, selectedLevel]);
+  }, [KEY, catalog, selectedLevel]);
 
   useEffect(() => { locked.current = false; }, [round]);
 
   useEffect(() => {
     void setAudioModeAsync({ playsInSilentMode: true, shouldPlayInBackground: false })
-      .catch(() => setAudioError('Sound is unavailable right now. You can still play.'));
+      .catch(() => setAudioError(t("Sound is unavailable right now. You can still play.")));
     const sub = AppState.addEventListener('change', state => { if (state !== 'active') player.pause(); });
     return () => sub.remove();
   }, [player]);
@@ -87,7 +88,7 @@ export function CountDollars({ currency, initialDifficulty, onDifficultyChange, 
     const pending = saveQueue.current.then(() => AsyncStorage.setItem(KEY,
       JSON.stringify({ version: 1, difficulty: level, completed: count, attempted: played, game: progress, question })));
     saveQueue.current = pending.catch(() => {
-      setSaveError('Your progress couldn’t be saved on this device. You can keep playing or try saving again.');
+      setSaveError(t("Your progress couldn’t be saved on this device. You can keep playing or try saving again."));
     });
     const handled = saveQueue.current;
     void handled.then(() => { if (saveQueue.current === handled) setSaving(false); });
@@ -100,18 +101,18 @@ export function CountDollars({ currency, initialDifficulty, onDifficultyChange, 
     if (correct) onSuccess();
     try {
       setAudioError(''); player.pause(); player.replace(correct ? sounds.correct : sounds.wrong); if (soundEffects) player.play();
-    } catch { setAudioError('Sound is unavailable right now. You can still play.'); }
+    } catch { setAudioError(t("Sound is unavailable right now. You can still play.")); }
     const count = completed + (correct ? 1 : 0);
     const played = attempted + 1;
     const progress = recordTry(game, correct);
     setGame(progress);
     setCompleted(count); setAttempted(played);
     if (!correct) {
-      setWrongHint(`The price is ${formatAmount(round.price, 'symbols')}. Count the money once more.`);
+      setWrongHint(t('The price is {amount}. Count the money once more.', { amount: formatAmount(round.price, 'symbols') }));
       save(difficulty, count, played, progress);
       return;
     }
-    const question = progress.solved < GAME_LENGTH ? createRound(difficulty, count, money) : round;
+    const question = progress.solved < GAME_LENGTH ? createRound(difficulty, count, catalog) : round;
     setRound(question);
     save(difficulty, count, played, progress, question);
     onRoundChange();
@@ -119,7 +120,7 @@ export function CountDollars({ currency, initialDifficulty, onDifficultyChange, 
   function startGame(level: Difficulty) {
     if (level !== difficulty) onDifficultyChange(level);
     const progress = newGame();
-    const question = createRound(level, completed, money);
+    const question = createRound(level, completed, catalog);
     locked.current = false; setWrongHint(''); setGame(progress); setDifficulty(level); setRound(question);
     save(level, completed, attempted, progress, question);
     onRoundChange();
@@ -133,9 +134,9 @@ export function CountDollars({ currency, initialDifficulty, onDifficultyChange, 
     <GameResults game={game} difficulty={difficulty} onPlay={startGame} onLeave={leaveResults} />
     <TryAgainDialog hint={wrongHint} onClose={() => { setWrongHint(''); locked.current = false; }} />
     <View style={s.navigation}>
-      <Pressable accessibilityRole="button" accessibilityLabel="Back to activities" onPress={onBack} style={s.back}><Text style={s.link}>←</Text></Pressable>
-      <Text accessibilityRole="header" style={s.title}>{currency.gameTitle}</Text>
-      <Text accessibilityLabel={`Round ${Math.min(game.solved + 1, GAME_LENGTH)} of ${GAME_LENGTH}`} style={s.progress}>{Math.min(game.solved + 1, GAME_LENGTH)}/{GAME_LENGTH}</Text>
+      <Pressable accessibilityRole="button" accessibilityLabel={t("Back to activities")} onPress={onBack} style={s.back}><Text style={s.link}>←</Text></Pressable>
+      <Text accessibilityRole="header" style={s.title}>{t(countTitle[currency.code])}</Text>
+      <Text accessibilityLabel={t('Round {number} of {total}', { number: Math.min(game.solved + 1, GAME_LENGTH), total: GAME_LENGTH })} style={s.progress}>{Math.min(game.solved + 1, GAME_LENGTH)}/{GAME_LENGTH}</Text>
     </View>
     {!round ? <ActivityIndicator color="#26715A" style={{ padding: 40 }} /> : <>
       <ProductCard round={round} currency={currency.code} showRound={false} />
@@ -143,15 +144,15 @@ export function CountDollars({ currency, initialDifficulty, onDifficultyChange, 
         const bills = option.pieces.filter(id => moneyById[id].kind === 'bill');
         const coins = option.pieces.filter(id => moneyById[id].kind === 'coin');
         const description = option.pieces.map(id => formatAmount(moneyById[id].cents)).join(', ');
-        return <Pressable key={`${round.number}-${difficulty}-${option.id}`} accessibilityRole="button" accessibilityLabel={`Option ${index + 1}: ${description}. Pay with this money.`} accessibilityState={{ disabled: false }} onPress={() => choose(option)} style={({ pressed }) => [s.option, narrow && s.phoneOption, pressed && { opacity: 0.75 }]}>
+        return <Pressable key={`${round.number}-${difficulty}-${option.id}`} accessibilityRole="button" accessibilityLabel={t('Option {number}: {amount}. Pay with this money.', { number: index + 1, amount: description })} accessibilityState={{ disabled: false }} onPress={() => choose(option)} style={({ pressed }) => [s.option, narrow && s.phoneOption, pressed && { opacity: 0.75 }]}>
           <View style={s.optionTop}><Text style={s.optionLetter}>{'ABCD'[index]}</Text></View>
           {!!bills.length && <View style={[s.bills]}>{bills.map((id, i) => <View key={`bill-${i}`} style={[s.billRow]}><MoneyPicture item={moneyById[id]} style={[s.billImage, narrow && s.phoneBillImage]} /><Text style={s.denomination}>{formatAmount(moneyById[id].cents, 'symbols')}</Text></View>)}</View>}
           {!!coins.length && <View style={s.coins}>{coins.map((id, i) => <View key={`coin-${i}`} style={s.coin}><MoneyPicture item={moneyById[id]} style={s.coinImage} /></View>)}</View>}
         </Pressable>;
       })}</View>
-      {!!saveError && <View style={s.saveWarning}><Text accessibilityRole="alert" style={s.feedbackBody}>{saveError}</Text><Pressable accessibilityRole="button" disabled={saving} onPress={() => void save(difficulty, completed, attempted)} style={s.retry}><Text style={s.link}>Try saving again</Text></Pressable></View>}
+      {!!saveError && <View style={s.saveWarning}><Text accessibilityRole="alert" style={s.feedbackBody}>{saveError}</Text><Pressable accessibilityRole="button" disabled={saving} onPress={() => void save(difficulty, completed, attempted)} style={s.retry}><Text style={s.link}>{t("Try saving again")}</Text></Pressable></View>}
     </>}
-    {(!!audioError || !!audioStatus.error) && <Text accessibilityRole="alert" style={s.feedbackBody}>{audioError || "Sound couldn’t play. You can still keep going."}</Text>}
+    {(!!audioError || !!audioStatus.error) && <Text accessibilityRole="alert" style={s.feedbackBody}>{audioError || t("Sound couldn’t play. You can still keep going.")}</Text>}
   </>;
 }
 

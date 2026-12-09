@@ -1,8 +1,10 @@
+import { useI18n } from './i18n/I18n';
 import { useEffect, useRef } from 'react';
 import { Modal, Pressable, StyleSheet, Text, View } from 'react-native';
 import { GoodsPicture } from './goods/GoodsPicture';
 
 export function TryAgainDialog({ hint, onClose }: { hint: string; onClose: () => void }) {
+  const { t } = useI18n();
   const close = useRef(onClose);
   close.current = onClose;
   useEffect(() => {
@@ -14,9 +16,9 @@ export function TryAgainDialog({ hint, onClose }: { hint: string; onClose: () =>
   return <Modal visible={!!hint} transparent animationType="fade" onRequestClose={onClose}>
     <View style={s.backdrop}><View accessibilityViewIsModal style={s.card}>
       <GoodsPicture id="teddy" style={s.picture} />
-      <Text accessibilityRole="header" style={s.title}>Try again!</Text>
+      <Text accessibilityRole="header" style={s.title}>{t("Try again!")}</Text>
       <Text style={s.hint}>{hint}</Text>
-      <Pressable accessibilityRole="button" onPress={onClose} style={s.button}><Text style={s.buttonText}>Try again →</Text></Pressable>
+      <Pressable accessibilityRole="button" onPress={onClose} style={s.button}><Text style={s.buttonText}>{t("Try again →")}</Text></Pressable>
     </View></View>
   </Modal>;
 }

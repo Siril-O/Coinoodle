@@ -1,3 +1,4 @@
+import { useI18n } from './i18n/I18n';
 import { useGamePreferences } from './GamePreferences';
 import { currencyStorageCode } from './money/currencies';
 import { changeCue } from './shopping/changeCue';
@@ -13,7 +14,6 @@ import { useEffect, useRef, useState, type ComponentRef } from 'react';
 import { ActivityIndicator, Animated, AppState, Image, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { createChangeRound, difficulties, practiceMoney, type ChangeRound, type Difficulty, type Round } from './counting/rounds';
 import type { Currency } from './money/currencies';
-import { formatMoney } from './money/format';
 import type { MoneyItem } from './money/usd';
 import { createShopRound } from './shopping/rounds';
 import { MoneyPile, type DragPoint } from './shopping/MoneyPile';
@@ -23,10 +23,11 @@ const emptyZone: DropZone = { x: 0, y: 0, width: 0, height: 0 };
 const sounds = { correct: require('../assets/audio/success-tune.wav'), wrong: require('../assets/audio/wrong.wav') };
 
 export function Shop({ currency, mode = 'pay', initialDifficulty, onDifficultyChange, onBack, onSuccess }: { currency: Currency; initialDifficulty: Difficulty; onDifficultyChange: (level: Difficulty) => void; mode?: 'pay' | 'change'; onBack: () => void; onSuccess: () => void }) {
+  const { t, money } = useI18n();
   const { soundEffects, visualHints } = useGamePreferences();
   const selectedLevel = useRef(initialDifficulty).current;
   const isChange = mode === 'change';
-  const actionLabel = isChange ? 'Give change' : 'Pay';
+  const actionLabel = isChange ? t("Give change") : t("Pay");
   const createActivityRound = isChange ? createChangeRound : createShopRound;
   const wide = useWindowDimensions().width >= 700;
   const board = useRef<ComponentRef<typeof View>>(null);
@@ -47,18 +48,18 @@ export function Shop({ currency, mode = 'pay', initialDifficulty, onDifficultyCh
   const [completed, setCompleted] = useState(0);
   const [attempted, setAttempted] = useState(0);
   const [round, setRound] = useState<(Round & Partial<Pick<ChangeRound, 'paid' | 'tender'>>) | null>(null);
-  const [feedback, setFeedback] = useState(isChange ? '' : 'Drag money into the tray. Tap money in the tray to take it back.');
+  const [feedback, setFeedback] = useState(isChange ? '' : t("Drag money into the tray. Tap money in the tray to take it back."));
   const [wrongHint, setWrongHint] = useState('');
   const [error, setError] = useState('');
   const player = useAudioPlayer(null);
   const audioStatus = useAudioPlayerStatus(player);
   const queue = useRef(Promise.resolve());
   const key = `little-shop.${isChange ? 'change' : 'shopping'}.${currencyStorageCode(currency)}.v1`;
-  const money = Object.fromEntries(currency.money.map(item => [item.id, item]));
+  const moneyById = Object.fromEntries(currency.money.map(item => [item.id, item]));
   const target = round ? isChange ? (round.paid ?? 0) - round.price : round.price : 0;
-  const total = paymentTotal(basket, money);
+  const total = paymentTotal(basket, moneyById);
   const cue = changeCue(total, target);
-  const format = (cents: number) => formatMoney(cents, currency.code, 'symbols');
+  const format = (cents: number) => money(cents, currency.code, 'symbols');
   const available = practiceMoney(difficulty, attempted, currency.money);
   const notes = available.filter(item => item.kind === 'bill');
   const coins = available.filter(item => item.kind === 'coin');
@@ -79,7 +80,7 @@ export function Shop({ currency, mode = 'pay', initialDifficulty, onDifficultyCh
           solved = value.completed; played = value.attempted;
           if (value.difficulty === selectedLevel) { savedGame = restoreGame(value.game); savedQuestion = value.question; }
         }
-      } catch { if (active) setError('Saved progress couldn’t be loaded. You can still play.'); }
+      } catch { if (active) setError(t("Saved progress couldn’t be loaded. You can still play.")); }
       const fallback = createActivityRound(level, played, currency.money);
       const restored = validQuestion(savedQuestion, fallback, currency.money, isChange);
       const question = validQuestion(savedQuestion, fallback, currency.money, isChange) ? { ...fallback, ...savedQuestion, item: fallback.item } : fallback;
@@ -94,12 +95,12 @@ export function Shop({ currency, mode = 'pay', initialDifficulty, onDifficultyCh
 
   function save(level: Difficulty, solved: number, played: number, progress: Game, question = round) {
     queue.current = queue.current.then(() => AsyncStorage.setItem(key, JSON.stringify({ version: 1, difficulty: level, completed: solved, attempted: played, game: progress, question })))
-      .catch(() => setError('Progress couldn’t be saved on this device. You can keep playing.'));
+      .catch(() => setError(t("Progress couldn’t be saved on this device. You can keep playing.")));
   }
   function add(item: MoneyItem) {
     if (!round || finished) return;
     setBasket(previous => [...previous, { id: nextId.current++, moneyId: item.id }]);
-    setFeedback(isChange ? '' : 'Tap Pay when your money matches the price.');
+    setFeedback(isChange ? '' : t("Tap Pay when your money matches the price."));
   }
   function dragStart(item: MoneyItem, point: DragPoint) {
     measure();
@@ -116,7 +117,7 @@ export function Shop({ currency, mode = 'pay', initialDifficulty, onDifficultyCh
   }
   function play(correct: boolean) {
     try { player.pause(); player.replace(correct ? sounds.correct : sounds.wrong); if (soundEffects) player.play(); }
-    catch { setError('Sound is unavailable. You can still play.'); }
+    catch { setError(t("Sound is unavailable. You can still play.")); }
   }
   function pay() {
     if (!round || !basket.length || paying.current || finished || wrongHint) return;
@@ -126,7 +127,7 @@ export function Shop({ currency, mode = 'pay', initialDifficulty, onDifficultyCh
       paying.current = true;
       play(false);
       save(difficulty, completed, attempted, progress);
-      setWrongHint(total < target ? `Add ${format(target - total)} more.` : `Take back ${format(total - target)}. You have too much.`);
+      setWrongHint(total < target ? t('Add {amount} more.', { amount: format(target - total) }) : t('Take back {amount}. You have too much.', { amount: format(total - target) }));
       setFeedback('');
       return;
     }
@@ -136,7 +137,7 @@ export function Shop({ currency, mode = 'pay', initialDifficulty, onDifficultyCh
     setCompleted(solved); setAttempted(played); setBasket([]);
     const question = progress.solved < GAME_LENGTH ? createActivityRound(difficulty, played, currency.money) : round;
     setRound(question);
-    setFeedback(isChange ? `✓ Correct! ${format(total)} change. Next customer!` : `✓ Paid exactly ${format(total)}! Here’s your next item.`);
+    setFeedback(isChange ? t('✓ Correct! {amount} change. Next customer!', { amount: format(total) }) : t('✓ Paid exactly {amount}! Here’s your next item.', { amount: format(total) }));
     save(difficulty, solved, played, progress, question);
     shelf.current?.scrollTo({ y: 0, animated: false });
   }
@@ -159,37 +160,37 @@ export function Shop({ currency, mode = 'pay', initialDifficulty, onDifficultyCh
   }
 
   return <View ref={board} onLayout={measure} style={s.board}>
-    <View style={s.navigation}><Pressable accessibilityRole="button" accessibilityLabel="Back to activities" onPress={onBack} style={s.back}><Text style={s.link}>←</Text></Pressable><Text accessibilityRole="header" style={s.title}>{isChange ? 'Give change' : 'Let’s go shopping'}</Text><Text accessibilityLabel={`Round ${Math.min(game.solved + 1, GAME_LENGTH)} of ${GAME_LENGTH}`} style={s.gameProgress}>{Math.min(game.solved + 1, GAME_LENGTH)}/{GAME_LENGTH}</Text></View>
+    <View style={s.navigation}><Pressable accessibilityRole="button" accessibilityLabel={t("Back to activities")} onPress={onBack} style={s.back}><Text style={s.link}>←</Text></Pressable><Text accessibilityRole="header" style={s.title}>{isChange ? t("Give change") : t("Let’s go shopping")}</Text><Text accessibilityLabel={t('Round {number} of {total}', { number: Math.min(game.solved + 1, GAME_LENGTH), total: GAME_LENGTH })} style={s.gameProgress}>{Math.min(game.solved + 1, GAME_LENGTH)}/{GAME_LENGTH}</Text></View>
     {!round ? <ActivityIndicator style={{padding: 40}} color="#26715A" /> : <>
       <View style={[s.counter, !isChange && wide && s.counterWide]}>
       <View style={!isChange && wide && s.productWide}><ProductCard round={round} currency={currency.code} compact={isChange} showRound={false} /></View>
       <View style={[!isChange && wide && s.paymentWide, isChange && s.trayPairRow]}>
-      {isChange && <View testID="customer-tray" accessibilityLabel={`Customer gives ${formatMoney(round.paid ?? 0, currency.code)}`} style={[s.tray, s.changeTray, !wide && s.changeTrayNarrow, s.customerTray]}>
-        <View style={[s.trayHeader, !wide && s.changeHeaderNarrow]}><View style={s.trayLabel}><Image accessible={false} source={require('../assets/tray-cues/customer-hand.png')} style={[s.trayHand, !wide && s.trayHandNarrow]} /><Text style={[s.trayTitle, !wide && s.trayTitleNarrow]}>Customer gives</Text></View><Text style={[s.total, s.customerTotal]}>{format(round.paid ?? 0)}</Text></View>
+      {isChange && <View testID="customer-tray" accessibilityLabel={t('Customer gives {amount}', { amount: money(round.paid ?? 0, currency.code) })} style={[s.tray, s.changeTray, !wide && s.changeTrayNarrow, s.customerTray]}>
+        <View style={[s.trayHeader, !wide && s.changeHeaderNarrow]}><View style={s.trayLabel}><Image accessible={false} source={require('../assets/tray-cues/customer-hand.png')} style={[s.trayHand, !wide && s.trayHandNarrow]} /><Text style={[s.trayTitle, !wide && s.trayTitleNarrow]}>{t("Customer gives")}</Text></View><Text style={[s.total, s.customerTotal]}>{format(round.paid ?? 0)}</Text></View>
         <ScrollView horizontal contentContainerStyle={s.payment}>
-          {round.tender?.map((id, index) => <View key={index} pointerEvents="none" style={s.placed}><MoneyPicture item={money[id]} style={money[id].kind === 'coin' ? s.changeCoin : s.changeBill} /></View>)}
+          {round.tender?.map((id, index) => <View key={index} pointerEvents="none" style={s.placed}><MoneyPicture item={moneyById[id]} style={moneyById[id].kind === 'coin' ? s.changeCoin : s.changeBill} /></View>)}
         </ScrollView>
       </View>}
       <View ref={tray} collapsable={false} onLayout={measure} testID="payment-tray" style={[s.tray, isChange && s.changeTray, isChange && !wide && s.changeTrayNarrow, isChange && !!dragged && s.changeTrayInviting, !!dragged && overTray && s.trayActive]}>
-        <View style={[s.trayHeader, isChange && !wide && s.changeHeaderNarrow]}><View style={s.trayLabel}>{isChange && <Image accessible={false} source={require('../assets/tray-cues/change-hand.png')} style={[s.trayHand, !wide && s.trayHandNarrow]} />}<Text style={[s.trayTitle, isChange && !wide && s.trayTitleNarrow]}>{overTray ? 'Let go to add it!' : isChange ? dragged ? 'Drop here!' : 'You give back' : 'Your payment'}</Text></View><Text style={s.total}>{format(total)}</Text></View>
+        <View style={[s.trayHeader, isChange && !wide && s.changeHeaderNarrow]}><View style={s.trayLabel}>{isChange && <Image accessible={false} source={require('../assets/tray-cues/change-hand.png')} style={[s.trayHand, !wide && s.trayHandNarrow]} />}<Text style={[s.trayTitle, isChange && !wide && s.trayTitleNarrow]}>{overTray ? t("Let go to add it!") : isChange ? dragged ? t("Drop here!") : t("You give back") : t("Your payment")}</Text></View><Text style={s.total}>{format(total)}</Text></View>
         {basket.length ? <ScrollView ref={paymentScroll} horizontal contentContainerStyle={s.payment} onContentSizeChange={() => paymentScroll.current?.scrollToEnd({animated: false})}>
-          {basket.map(piece => <Pressable key={piece.id} accessibilityRole="button" accessibilityLabel={`Remove ${formatMoney(money[piece.moneyId].cents, currency.code)} from payment`} onPress={() => { setBasket(previous => previous.filter(x => x.id !== piece.id)); setFeedback(isChange ? '' : `Tap ${actionLabel} when you’re ready.`); }} style={s.placed}>
-            <MoneyPicture item={money[piece.moneyId]} style={money[piece.moneyId].kind === 'coin' ? isChange ? s.changeCoin : s.placedCoin : isChange ? s.changeBill : s.placedBill} />
+          {basket.map(piece => <Pressable key={piece.id} accessibilityRole="button" accessibilityLabel={t('Remove {amount} from payment', { amount: money(moneyById[piece.moneyId].cents, currency.code) })} onPress={() => { setBasket(previous => previous.filter(x => x.id !== piece.id)); setFeedback(isChange ? '' : t('Tap {action} when you’re ready.', { action: actionLabel })); }} style={s.placed}>
+            <MoneyPicture item={moneyById[piece.moneyId]} style={moneyById[piece.moneyId].kind === 'coin' ? isChange ? s.changeCoin : s.placedCoin : isChange ? s.changeBill : s.placedBill} />
             <Text style={s.remove}>×</Text>
           </Pressable>)}
-        </ScrollView> : <View style={s.emptyTray}><Text style={s.emptyText}>{isChange ? 'Drop change here' : 'Drop coins and bills here'}</Text>{!isChange && <Text style={s.meta}>Use as many as you need</Text>}</View>}
+        </ScrollView> : <View style={s.emptyTray}><Text style={s.emptyText}>{isChange ? t("Drop change here") : t("Drop coins and bills here")}</Text>{!isChange && <Text style={s.meta}>{t("Use as many as you need")}</Text>}</View>}
       </View>
       </View>
       </View>
-      {isChange && visualHints && <View accessibilityLiveRegion="polite" style={[s.changeCue, cue === 'less' && s.changeCueLess, cue === 'ready' && s.changeCueReady]}><Text accessible={false} style={s.cueArrow}>{cue === 'more' ? '↑' : cue === 'less' ? '↓' : '✓'}</Text><Text style={s.cueText}>{cue === 'more' ? 'Add more' : cue === 'less' ? 'Take some back' : 'Ready to give back!'}</Text></View>}
+      {isChange && visualHints && <View accessibilityLiveRegion="polite" style={[s.changeCue, cue === 'less' && s.changeCueLess, cue === 'ready' && s.changeCueReady]}><Text accessible={false} style={s.cueArrow}>{cue === 'more' ? '↑' : cue === 'less' ? '↓' : '✓'}</Text><Text style={s.cueText}>{cue === 'more' ? t("Add more") : cue === 'less' ? t("Take some back") : t("Ready to give back!")}</Text></View>}
       {!!feedback && <Text accessibilityLiveRegion="polite" style={s.feedback}>{feedback}</Text>}
-      <View style={s.actions}><Pressable accessibilityRole="button" accessibilityLabel="Clear tray" accessibilityHint="Remove all money from the tray" disabled={!basket.length || !!dragged} onPress={() => { setBasket([]); setFeedback(isChange ? '' : 'The tray is empty. Try a different combination.'); }} style={[s.clear, !basket.length && s.disabled]}><ActionIcon name="clear" color="#26715A" /></Pressable><Pressable accessibilityRole="button" disabled={!basket.length || !!dragged} accessibilityLabel={actionLabel} onPress={pay} style={[s.pay, (!basket.length || !!dragged) && s.disabled]}><ActionIcon name="pay" color="#FFFFFF" /><Text style={s.payText}>{actionLabel}</Text></Pressable></View>
-      {!!(error || audioStatus.error) && <Text accessibilityRole="alert" style={s.error}>{error || 'Sound couldn’t play. You can still keep going.'}</Text>}
+      <View style={s.actions}><Pressable accessibilityRole="button" accessibilityLabel={t("Clear tray")} accessibilityHint={t("Remove all money from the tray")} disabled={!basket.length || !!dragged} onPress={() => { setBasket([]); setFeedback(isChange ? '' : t("The tray is empty. Try a different combination.")); }} style={[s.clear, !basket.length && s.disabled]}><ActionIcon name="clear" color="#26715A" /></Pressable><Pressable accessibilityRole="button" disabled={!basket.length || !!dragged} accessibilityLabel={actionLabel} onPress={pay} style={[s.pay, (!basket.length || !!dragged) && s.disabled]}><ActionIcon name="pay" color="#FFFFFF" /><Text style={s.payText}>{actionLabel}</Text></Pressable></View>
+      {!!(error || audioStatus.error) && <Text accessibilityRole="alert" style={s.error}>{error || t("Sound couldn’t play. You can still keep going.")}</Text>}
       <View style={s.cashDrawer}>
       <ScrollView ref={shelf} scrollEnabled={!dragged} contentContainerStyle={s.shelf}>
         <View style={[s.drawerGroups, wide && s.drawerGroupsWide]}>
           {[notes, coins].map((items, index) => items.length > 0 && <View key={index} style={[s.piles, index === 0 ? s.noteColumns : wide && s.coinColumns]}>
-            {items.map(item => <MoneyPile key={item.id} item={item} label={formatMoney(item.cents, currency.code)} onStart={dragStart} onMove={dragMove} onEnd={dragEnd} onCancel={() => {setDragged(null);setOverTray(false);}} onAdd={add} />)}
+            {items.map(item => <MoneyPile key={item.id} item={item} label={money(item.cents, currency.code)} onStart={dragStart} onMove={dragMove} onEnd={dragEnd} onCancel={() => {setDragged(null);setOverTray(false);}} onAdd={add} />)}
           </View>)}
         </View>
       </ScrollView>

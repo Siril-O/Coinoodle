@@ -1,11 +1,13 @@
+import { useI18n } from '../i18n/I18n';
 import { StyleSheet, Text, View } from 'react-native';
-import { formatMoney, type CurrencyCode } from '../money/format';
+import { type CurrencyCode } from '../money/format';
 
 export function PriceTag({ cents, currency }: { cents: number; currency: CurrencyCode }) {
+  const { money } = useI18n();
   return <View style={s.tag}>
     <View accessible={false} pointerEvents="none" style={s.point} />
     <View accessible={false} pointerEvents="none" style={s.hole} />
-    <Text accessibilityLabel={formatMoney(cents, currency)} style={s.price}>{formatMoney(cents, currency, 'symbols')}</Text>
+    <Text accessibilityLabel={money(cents, currency)} style={s.price}>{money(cents, currency, 'symbols')}</Text>
   </View>;
 }
 const s = StyleSheet.create({

@@ -1,3 +1,4 @@
+import { useI18n } from '../i18n/I18n';
 import { MoneyPicture } from '../money/MoneyPicture';
 import { useRef } from 'react';
 import { PanResponder, StyleSheet, Text, View } from 'react-native';
@@ -14,6 +15,7 @@ type Props = {
 };
 
 export function MoneyPile(props: Props) {
+  const { t } = useI18n();
   const latest = useRef(props);
   latest.current = props;
   const pan = useRef(PanResponder.create({
@@ -26,7 +28,7 @@ export function MoneyPile(props: Props) {
     onShouldBlockNativeResponder: () => true,
   })).current;
   const coin = props.item.kind === 'coin';
-  return <View {...pan.panHandlers} accessibilityRole="button" accessibilityLabel={`Drag ${props.label} to the payment tray, or tap to add one`} accessibilityActions={[{name: 'activate', label: 'Add one to payment'}]} onAccessibilityAction={() => props.onAdd(props.item)} onAccessibilityTap={() => props.onAdd(props.item)} style={[s.pile, coin ? s.coinPile : s.billPile]}>
+  return <View {...pan.panHandlers} accessibilityRole="button" accessibilityLabel={t('Drag {amount} to the payment tray, or tap to add one', { amount: props.label })} accessibilityActions={[{name: 'activate', label: t("Add one to payment")}]} onAccessibilityAction={() => props.onAdd(props.item)} onAccessibilityTap={() => props.onAdd(props.item)} style={[s.pile, coin ? s.coinPile : s.billPile]}>
     <View pointerEvents="none" accessible={false} style={coin ? s.coinStack : s.billStack}>
       {[3, 2, 1, 0].map(layer => <MoneyPicture key={layer} item={props.item} style={coin ? [s.coin, { top: layer * 4 }] : [s.bill, { top: layer * 5, left: layer * 3 }]} />)}
     </View>

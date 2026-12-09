@@ -1,20 +1,22 @@
+import { useI18n } from './i18n/I18n';
 import { Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import type { Difficulty } from './counting/rounds';
 import { GoodsPicture } from './goods/GoodsPicture';
 import { GAME_LENGTH, gameScore, nextDifficulty, type Game } from './shopping/game';
 
 export function GameResults({ game, difficulty, customers = false, onPlay, onLeave }: { game: Game; difficulty: Difficulty; customers?: boolean; onPlay: (level: Difficulty) => void; onLeave: () => void }) {
+  const { t } = useI18n();
   const harder = nextDifficulty(game, difficulty);
   return <Modal visible={game.solved === GAME_LENGTH} transparent animationType="fade" onRequestClose={onLeave}>
     <View style={s.backdrop}><View accessibilityViewIsModal style={s.card}><ScrollView contentContainerStyle={s.content}>
       <GoodsPicture id="teddy" style={s.picture} />
-      <Text accessibilityRole="header" style={s.title}>Great job!</Text>
-      <Text style={s.subtitle}>{customers ? `You helped ${GAME_LENGTH} customers.` : `${GAME_LENGTH} questions solved!`}</Text>
+      <Text accessibilityRole="header" style={s.title}>{t("Great job!")}</Text>
+      <Text style={s.subtitle}>{customers ? t('You helped {count} customers.', { count: GAME_LENGTH }) : t('{count} questions solved!', { count: GAME_LENGTH })}</Text>
       <Text style={s.score}>{gameScore(game)}%</Text>
-      <View style={s.stats}><View style={s.stat}><Text style={s.value}>{game.firstTry}/{GAME_LENGTH}</Text><Text style={s.label}>First try</Text></View><View style={s.stat}><Text style={s.value}>{game.extraTries}</Text><Text style={s.label}>Extra tries</Text></View></View>
-      {harder && <Pressable accessibilityRole="button" onPress={() => onPlay(harder)} style={s.primary}><Text style={s.primaryText}>Try {harder === 'medium' ? 'Medium' : 'Hard'} →</Text></Pressable>}
-      <Pressable accessibilityRole="button" onPress={() => onPlay(difficulty)} style={harder ? s.secondary : s.primary}><Text style={harder ? s.link : s.primaryText}>Play again</Text></Pressable>
-      <Pressable accessibilityRole="button" onPress={onLeave} style={s.secondary}><Text style={s.link}>Choose an activity</Text></Pressable>
+      <View style={s.stats}><View style={s.stat}><Text style={s.value}>{game.firstTry}/{GAME_LENGTH}</Text><Text style={s.label}>{t("First try")}</Text></View><View style={s.stat}><Text style={s.value}>{game.extraTries}</Text><Text style={s.label}>{t("Extra tries")}</Text></View></View>
+      {harder && <Pressable accessibilityRole="button" onPress={() => onPlay(harder)} style={s.primary}><Text style={s.primaryText}>{t('Try {level} →', { level: harder === 'medium' ? t('Medium') : t('Hard') })}</Text></Pressable>}
+      <Pressable accessibilityRole="button" onPress={() => onPlay(difficulty)} style={harder ? s.secondary : s.primary}><Text style={harder ? s.link : s.primaryText}>{t("Play again")}</Text></Pressable>
+      <Pressable accessibilityRole="button" onPress={onLeave} style={s.secondary}><Text style={s.link}>{t("Choose an activity")}</Text></Pressable>
     </ScrollView></View></View>
   </Modal>;
 }

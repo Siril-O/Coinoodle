@@ -77,3 +77,10 @@ Compare money shows two groups of real money and large <, =, and > choices. It s
 Settings include both kinds of money, coins only, or bills only, plus sound effects and live Give change hints. Activity progress is separate for each currency and money selection. Bills-only beginners start with the smallest available notes; change questions stay solvable with the selected drawer.
 
 UAH includes 50 kopiikas and 1/2/5/10 hryvnia coins, plus 20/50/100/200/500/1000/2000 hryvnia notes listed in the NBU circulation catalog. Pronunciation uses bundled Ukrainian recordings. See assets/money/uah/SOURCES.json.
+
+
+Language is independent of currency. English, Polish, and Ukrainian include menus, game messages, item names, accessibility labels, money words, and offline denomination pronunciations for all four currencies. First launch selects the first supported browser language (`navigator.languages`) or device locale (`Intl`); unsupported preferences fall back to English. Saved language settings take precedence. No cookies, location lookup, API, or language download is used.
+
+Changing currency suggests a language immediately: PLN → Polish, UAH → Ukrainian, USD/EUR → English. The separate language control can override that suggestion before saving, and selecting the already-selected currency preserves a manual language choice. Currency, difficulty, and game progress do not change when choosing a language. Existing settings migrate without losing progress.
+
+Translations and locale selection are in src/i18n. The pronunciation map reuses the 52 original recordings and adds 104 bundled clips, covering all 156 denomination/language combinations. Build-time recording details and phrases are in assets/audio/localized/SOURCES.json.
