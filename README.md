@@ -52,3 +52,7 @@ The shop shelf includes all bundled notes, including €50, €100, and €200 (
 Both shopping activities share the same soft 3D goods pictures and golden price tag with red pricing. Generated PNG assets and prompt details are recorded in assets/goods/SOURCES.txt. The separate Count cents stage was removed because the counting activity already includes cent-only rounds. Existing starting-level presets continue to point to their intended activities.
 
 The project uses the Coinoodle app name and Expo slug. Legacy `little-shop.*` local-storage keys are intentionally retained so existing settings and progress survive the rename.
+
+## Web deployment
+
+The web app is published at https://siril-o.github.io/Coinoodle/ through GitHub Pages. Pushes to `main` run checks and publish a fresh static export. The workflow sets `GITHUB_PAGES=true` to prefix bundled asset URLs with `/Coinoodle`; local and native builds keep their normal paths. App settings and progress stay in the current browser on that device.
