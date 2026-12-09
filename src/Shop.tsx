@@ -91,7 +91,7 @@ export function Shop({ currency, mode = 'pay', initialDifficulty, onDifficultyCh
         const restored = validQuestion(savedQuestion, fallback, currency.money, isChange);
         const question = validQuestion(savedQuestion, fallback, currency.money, isChange) ? { ...fallback, ...savedQuestion, item: fallback.item } : fallback;
         if (!restored && savedGame.solved < GAME_LENGTH) savedGame = newGame();
-        if (active) { setGame(savedGame); setDifficulty(level); setCompleted(solved); setAttempted(played); setRound(question); }
+        if (active) { setGame(savedGame); setDifficulty(level); setCompleted(solved); setAttempted(played); setRound(question); save(level, solved, played, savedGame, question); }
       } catch { if (active) setError(teaching.roundError); }
     }
     void load();

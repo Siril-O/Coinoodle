@@ -74,7 +74,7 @@ export function CountDollars({ currency, initialDifficulty, onDifficultyChange, 
         const restored = validCountingQuestion(savedQuestion, fallback, catalog);
         const question = validCountingQuestion(savedQuestion, fallback, catalog) ? savedQuestion : fallback;
         if (!restored && progress.solved < GAME_LENGTH) progress = newGame();
-        if (active) { setGame(progress); setDifficulty(level); setCompleted(count); setAttempted(played); setRound(question); setGenerationError(false); }
+        if (active) { setGame(progress); setDifficulty(level); setCompleted(count); setAttempted(played); setRound(question); setGenerationError(false); save(level, count, played, progress, question); }
       } catch { if (active) setGenerationError(true); }
     }
     void load();
