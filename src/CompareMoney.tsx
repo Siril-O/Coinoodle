@@ -7,7 +7,6 @@ import { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, AppState, Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { GameResults } from './GameResults';
 import { TryAgainDialog } from './TryAgainDialog';
-import { PracticeStage } from './teaching/PracticeStage';
 import { MoneySpeaker } from './teaching/MoneySpeaker';
 import { ShowMe, teachingLabels } from './teaching/ShowMe';
 import { compareAmounts, createComparison, createRelationPlan, validComparison, type Comparison, type Relation } from './comparing/rounds';
@@ -116,7 +115,6 @@ export function CompareMoney({ currency, initialDifficulty, onDifficultyChange, 
     {question && <ShowMe visible={showHelp} onClose={() => setShowHelp(false)} groups={[{ label: 'A', items: question.left.pieces.map(id => byId[id]) }, { label: 'B', items: question.right.pieces.map(id => byId[id]) }]} currency={currency.code} />}
     <TryAgainDialog hint={hint} onClose={() => { setHint(''); locked.current = false; }} />
     <View style={s.navigation}><Pressable accessibilityRole="button" accessibilityLabel={t("Back to activities")} onPress={onBack} style={s.back}><Text style={s.backText}>←</Text></Pressable><Text accessibilityRole="header" style={s.title}>{t("Compare money")}</Text><Text accessibilityLabel={t('Round {number} of {total}', { number: Math.min(game.solved + 1, GAME_LENGTH), total: GAME_LENGTH })} style={s.progress}>{Math.min(game.solved + 1, GAME_LENGTH)}/{GAME_LENGTH}</Text></View>
-    <PracticeStage difficulty={difficulty} completed={completed} solved={game.solved} currency={currency} />
     <Text accessibilityRole="header" style={s.prompt}>{t("Less, equal, or more?")}</Text>
     {!question ? <View style={{ padding: 40 }}>{error ? <Pressable accessibilityRole="button" onPress={() => play(difficulty)} style={s.answer}><Text style={s.answerLabel}>{t('Try again →')}</Text></Pressable> : <ActivityIndicator color="#26715A" />}</View> : <>
       <View style={s.trays}>{([question.left, question.right] as const).map((group, side) => <View key={side} accessibilityLabel={t(side === 0 ? 'Left money: {amount}' : 'Right money: {amount}', { amount: group.pieces.map(id => money(byId[id].cents, currency.code)).join(', ') })} style={[s.tray, side === 1 && s.rightTray]}>

@@ -5,7 +5,6 @@ import { changeCue } from './shopping/changeCue';
 import { GameResults } from './GameResults';
 import { MoneySpeaker, moneySpeechPieces } from './teaching/MoneySpeaker';
 import { ShowMe, teachingLabels } from './teaching/ShowMe';
-import { PracticeStage } from './teaching/PracticeStage';
 import { TryAgainDialog } from './TryAgainDialog';
 import { GAME_LENGTH, newGame, recordTry, restoreGame, validQuestion, type Game } from './shopping/game';
 import { ActionIcon } from './shopping/ActionIcon';
@@ -174,9 +173,8 @@ export function Shop({ currency, mode = 'pay', initialDifficulty, onDifficultyCh
   return <View ref={board} onLayout={measure} style={s.board}>
     <View style={s.navigation}><Pressable accessibilityRole="button" accessibilityLabel={t("Back to activities")} onPress={onBack} style={s.back}><Text style={s.link}>←</Text></Pressable><Text accessibilityRole="header" style={s.title}>{isChange ? t("Give change") : t("Let’s go shopping")}</Text><Text accessibilityLabel={t('Round {number} of {total}', { number: Math.min(game.solved + 1, GAME_LENGTH), total: GAME_LENGTH })} style={s.gameProgress}>{Math.min(game.solved + 1, GAME_LENGTH)}/{GAME_LENGTH}</Text></View>
     {!round ? error ? <View style={s.loadError}><Text accessibilityRole="alert" style={s.error}>{error}</Text><Pressable accessibilityRole="button" onPress={onBack} style={s.clear}><Text style={s.link}>←</Text></Pressable></View> : <ActivityIndicator style={{padding: 40}} color="#26715A" /> : <>
-      <PracticeStage difficulty={difficulty} completed={attempted} solved={game.solved} currency={currency} />
       <View style={[s.counter, !isChange && wide && s.counterWide]}>
-      <View style={!isChange && wide && s.productWide}><View style={s.productRow}><View style={{ flex: 1 }}><ProductCard round={round} currency={currency.code} compact={isChange} showRound={false} /></View>{!showHelp && <MoneySpeaker amount={round.price} currency={currency} />}</View></View>
+      <View style={!isChange && wide && s.productWide}><View style={s.productRow}><View style={{ flex: 1 }}><ProductCard round={round} currency={currency.code} compact={isChange} showRound={false} priceAccessory={!showHelp && <MoneySpeaker amount={round.price} currency={currency} />} /></View></View></View>
       <View style={[!isChange && wide && s.paymentWide, isChange && s.trayPairRow]}>
       {isChange && <View testID="customer-tray" accessibilityLabel={t('Customer gives {amount}', { amount: money(round.paid ?? 0, currency.code) })} style={[s.tray, s.changeTray, !wide && s.changeTrayNarrow, s.customerTray]}>
         <View style={[s.trayHeader, !wide && s.changeHeaderNarrow]}><View style={s.trayLabel}><Image accessible={false} source={require('../assets/tray-cues/customer-hand.png')} style={[s.trayHand, !wide && s.trayHandNarrow]} /><Text style={[s.trayTitle, !wide && s.trayTitleNarrow]}>{t("Customer gives")}</Text></View><Text style={[s.total, s.customerTotal]}>{format(round.paid ?? 0)}</Text></View>

@@ -6,7 +6,6 @@ import { TryAgainDialog } from './TryAgainDialog';
 import { ProductCard } from './goods/ProductCard';
 import { PaymentChoices } from './counting/PaymentChoices';
 import { ShowMe, teachingLabels } from './teaching/ShowMe';
-import { PracticeStage } from './teaching/PracticeStage';
 import { MoneySpeaker } from './teaching/MoneySpeaker';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { setAudioModeAsync, useAudioPlayer, useAudioPlayerStatus } from 'expo-audio';
@@ -160,9 +159,8 @@ export function CountDollars({ currency, initialDifficulty, onDifficultyChange, 
       <Text accessibilityLabel={t('Round {number} of {total}', { number: Math.min(game.solved + 1, GAME_LENGTH), total: GAME_LENGTH })} style={s.progress}>{Math.min(game.solved + 1, GAME_LENGTH)}/{GAME_LENGTH}</Text>
     </View>
     {!round ? generationError ? <Pressable accessibilityRole="button" onPress={() => startGame(difficulty)} style={s.retry}><Text style={s.link}>{helpLabels.roundError} ↻</Text></Pressable> : <ActivityIndicator color="#26715A" style={{ padding: 40 }} /> : <>
-      <PracticeStage difficulty={difficulty} completed={completed} solved={game.solved} currency={currency} />
-      <ProductCard round={round} currency={currency.code} compact={narrow} showRound={false} />
-      <View style={s.helpRow}>{!showHelp && <MoneySpeaker amount={round.price} currency={currency} />}<Pressable accessibilityRole="button" onPress={() => setShowHelp(true)} style={s.help}><Text style={s.link}>☞ {helpLabels.showMe}</Text></Pressable></View>
+      <ProductCard round={round} currency={currency.code} compact={narrow} showRound={false} priceAccessory={!showHelp && <MoneySpeaker amount={round.price} currency={currency} />} />
+      <View style={s.helpRow}><Pressable accessibilityRole="button" onPress={() => setShowHelp(true)} style={s.help}><Text style={s.link}>☞ {helpLabels.showMe}</Text></Pressable></View>
       <PaymentChoices options={round.options} catalog={catalog} currency={currency.code} onChoose={choose} disabled={finished || !!wrongHint || showHelp} />
       {generationError && <Text accessibilityRole="alert" style={s.feedbackBody}>{helpLabels.roundError}</Text>}
       {!!saveError && <View style={s.saveWarning}><Text accessibilityRole="alert" style={s.feedbackBody}>{saveError}</Text><Pressable accessibilityRole="button" disabled={saving} onPress={() => void save(difficulty, completed, attempted)} style={s.retry}><Text style={s.link}>{t("Try saving again")}</Text></Pressable></View>}

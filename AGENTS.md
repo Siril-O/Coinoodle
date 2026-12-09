@@ -58,4 +58,4 @@
 - Support independent English, Polish, and Ukrainian language selection with every currency. Detect browser/device preferences on first launch and retain saved choices locally. Currency changes select PLN→Polish, UAH→Ukrainian, USD/EUR→English; language can then be overridden. Never reset learning progress for a language change. Localize UI, accessibility labels, goods names, money words, and bundled offline pronunciations.
 
 - Web screens use unique hash URLs so refresh, bookmarks, and browser Back/Forward work on static GitHub Pages hosting. Keep native navigation independent of browser globals.
-- Beginner topics change between ten-question games: whole units, minor coins, then mixed amounts; sparse catalogs use a viable visible-money fallback. Introduce each topic with pictures and postpone the suggested difficulty increase until both first blocks are complete.
+- Beginner topics change between ten-question games: whole units, minor coins, then mixed amounts; sparse catalogs use a viable visible-money fallback. Keep progression in the background without stage banners; postpone the suggested difficulty increase until both first blocks are complete.
