@@ -5,7 +5,7 @@
 - Store settings and future learning progress only on the local device.
 - Support US dollars and euros with separate bundled denomination catalogs, pictures, and pronunciation. Keep currency definitions separate from activity logic.
 - Support guided progression and chosen difficulty. Do not equate selecting a starting level with completing lessons.
-- Current scope: welcome/setup, home, learning journey, and Meet the money with real bundled USD coin/bill pictures and offline audio. Count dollars is a four-option exact-payment game with item pictures, real money pictures, three difficulty levels, and local solved-round progress. Later activities remain previews.
+- Current scope: welcome/setup, home, learning journey, and Meet the money with real bundled USD coin/bill pictures and offline audio. Count dollars is a four-option exact-payment game with item pictures, real money pictures, three difficulty levels, and local solved-round progress. Give change is playable with the shared shopping scene.
 - Show child-facing money values as words (e.g. "1 dollar 5 cents") or separated symbols, never decimal dollar notation. Use integer cents internally.
 - Money pronunciation uses bundled recordings, never a remote speech service or a device voice download.
 
@@ -24,7 +24,7 @@
 - Clip white photo margins from euro coins at render time across all activities, including the 5-cent coin. Keep original photographs. The shop shelf includes every bundled denomination, including €50/€100/€200 and $50/$100; shop Medium/Hard allow larger prices so those notes can be used.
 
 - Use a shared product card in counting and drag-and-pay: bundled soft 3D goods, matching picture sizing, and a golden price tag with red text.
-- Do not show a separate Count cents stage: counting already includes coin-only, whole-unit, and mixed rounds. Journey order: Meet the money, Count dollars/euros, Let’s go shopping, Find another way, Give change.
+- Do not show a separate Count cents stage: counting already includes coin-only, whole-unit, and mixed rounds. Activity grid: Meet the money, Count dollars/euros, Let’s go shopping, Give change.
 
 - Style the shopping money shelf as a green cashier drawer with recessed denomination compartments, note clips, and label plates. Keep coins large and retain drag, tap, and scrolling behavior.
 
@@ -34,3 +34,23 @@
 - In the shopping drawer, show notes in two left columns (three rows for EUR), with coins grouped on the right on wide screens. Stack the two groups on narrow screens.
 
 - Use plain commit messages without automated co-author trailers. Keep employer-specific references, accounts, and tools out of the project and published Git metadata.
+
+- Show a picture-led activity grid instead of the numbered learning journey. Omit Find another way. Give change is playable through the shared Shop component: show the item price and customer payment, validate returned money against paid minus price, and persist change progress separately per currency.
+
+- Launch directly into the activity grid, including first use with USD defaults. Remove the intermediate greeting/home screen. Keep currency and learning settings accessible from the grid; completing or cancelling settings returns to activities.
+
+- Default all counting, shopping, and change activities to Easy when no valid difficulty is saved. Retain explicitly saved difficulty and existing progress.
+
+- Easy starts with 12 rounds of small whole-unit prices (1–3 dollars/euros), followed by 12 coin-only rounds up to 50 cents, then small mixed amounts. Easy change uses the nearest customer payment; show only relevant small denominations in its shop drawer. Keep piece counts variable.
+- Keep the activity grid free of the local-progress footer. Use a large Settings button with a sliders picture and a clear currency description.
+
+- In Give change, put the compact item/price row above two equally sized side-by-side trays: warm yellow read-only Customer gives and green interactive You give back. Match money picture sizes between both trays and the drawer. Keep both totals equally prominent.
+
+- Give change tray headers use bundled soft 3D offering/receiving hand illustrations. Highlight only the interactive change tray during dragging, with a stronger drop cue over its measured drop zone; clear the cue on drop, cancel, or app background.
+
+- Shopping and Give change are 10-customer games. Put 1/10 progress in the header and omit round text from their product cards. Results show first-try percentage and extra tries. Offer the next difficulty only above 80% (9/10 or 10/10); Hard remains the maximum. Persist session/question locally, and keep corrections in the same round.
+
+- Every wrong submitted answer in counting, shopping, or change opens a friendly Try again popup. Retain the current question and placed money for correction. Count only successful rounds toward beginner progression; count extra attempts separately.
+
+- One global Easy/Medium/Hard choice in Settings applies to counting, shopping, and change. All three are 10-question games using shared results and progression rules. No per-game difficulty selectors or redundant instruction/round/footer text. Meet the money is a uniform tappable coin and note catalog with the same back/header pattern.
+- PLN is supported with nine circulation coins and six banknotes, bundled pictures and Polish Zosia recordings. Show values as 1 zł + 5 gr; keep independent per-currency progress. USD notes use clean Commons photos without added specimen overlays.

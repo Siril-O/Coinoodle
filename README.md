@@ -25,13 +25,13 @@ The development server serves the JavaScript bundle. Release builds bundle the a
 - Starting-level changes saved with AsyncStorage and restored after restart.
 - Android back-button navigation and scrollable layouts for phones and tablets.
 
-Meet the money is a look-and-listen activity. Count dollars is a shopping quiz with generated payment choices. Later stage previews are examples, not playable lessons. Lesson completion, adaptive progression, free play, parent controls, and purchases are not implemented yet.
+Meet the money is a look-and-listen activity. Count dollars is a shopping quiz with generated payment choices. Give change reuses the shop drawer to practise returning the difference between the customer payment and the item price. Lesson completion, adaptive progression, free play, parent controls, and purchases are not implemented yet.
 
 ## Local data only
 
 There is no backend, account, API client, analytics, or cloud sync. Photographs and spoken value recordings are bundled with the app, and playback needs no network or device voice download. Microphone and background audio capabilities are disabled. Only versioned settings and Count dollars difficulty/solved-round progress are currently stored on the device. Invalid saved settings return to setup, and storage failures show a retry message. Uninstalling or clearing app storage removes settings. Expo updates and Android backups are disabled; the AsyncStorage iOS backup exclusion is enabled.
 
-USD and EUR are enabled. Choose either currency in setup or open Level & currency from Home. The choice is saved locally; quiz progress is stored separately for each currency. Euro assets include all eight coins and six Europa-series notes (€5–€200). All money amounts in future activity logic should use integer minor units with currency-specific definitions.
+USD, EUR, PLN, and UAH are enabled. Choose a currency in Settings from the activity grid. The choice is saved locally; quiz progress is stored separately for each currency. Euro assets include all eight coins and six Europa-series notes (€5–€200). All money amounts in future activity logic should use integer minor units with currency-specific definitions.
 
 ## Verify
 
@@ -56,3 +56,24 @@ The project uses the Coinoodle app name and Expo slug. Legacy `little-shop.*` lo
 ## Web deployment
 
 The web app is published at https://siril-o.github.io/Coinoodle/ through GitHub Pages. Pushes to `main` run checks and publish a fresh static export. The workflow sets `GITHUB_PAGES=true` to prefix bundled asset URLs with `/Coinoodle`; local and native builds keep their normal paths. App settings and progress stay in the current browser on that device.
+
+## Activity selection and change
+
+The activity screen shows five illustrated cards: Meet the money, Count money, Let’s go shopping, Give change, and Compare money. Give change shows a customer payment made from bundled denominations and asks the player to return the difference using the same cash drawer. Wrong answers retain the money for correction; correct change celebrates and advances. Change progress is saved separately per currency on the device.
+
+Coinoodle opens directly to the activity grid. First use defaults to USD; currency and learning settings remain available from the activity screen. Saving or cancelling settings returns to the grid.
+
+Easy is the default activity difficulty. It starts with whole-unit prices of 1–3 dollars/euros, then introduces coin-only amounts up to 50 cents before small mixed prices. The Easy drawer limits denominations to the current learning phase. Existing saved difficulty is retained.
+
+Shopping and Give change run as 10-round games with a results popup. The score is the percentage of customers solved on the first try; retries keep the same customer in play. A score above 80% offers the next difficulty, up to Hard. Current sessions and questions are stored locally per activity/currency.
+
+All three games use 10-question sessions and shared results. Settings controls one difficulty for every game; choosing a harder level in results updates that shared preference. Meet the money is a simple list of uniform tap-to-hear cards.
+
+PLN includes 1/2/5/10/20/50 groszy and 1/2/5 zł coins, plus 10/20/50/100/200/500 zł banknotes. Coin pictures are bundled from Mennica Polska and clean banknote photographs from Metal Market Europe; pronunciation uses bundled Polish recordings. See assets/money/pln/SOURCES.json.
+
+
+Compare money shows two groups of real money and large <, =, and > choices. It shares 10-question sessions, the five-second wrong-answer popup, results, sounds, confetti, and difficulty upgrades with the other games. Easy starts with small whole amounts. Sessions save locally.
+
+Settings include both kinds of money, coins only, or bills only, plus sound effects and live Give change hints. Activity progress is separate for each currency and money selection. Bills-only beginners start with the smallest available notes; change questions stay solvable with the selected drawer.
+
+UAH includes 50 kopiikas and 1/2/5/10 hryvnia coins, plus 20/50/100/200/500/1000/2000 hryvnia notes listed in the NBU circulation catalog. Pronunciation uses bundled Ukrainian recordings. See assets/money/uah/SOURCES.json.

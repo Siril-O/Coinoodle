@@ -2,7 +2,7 @@
 
 ## Coins
 
-Penny, nickel, dime, and quarter: front photographs extracted without visual changes from embedded images Im0, Im2, Im4, and Im6 in the Consumer Financial Protection Bureau’s educational poster. The PNG files retain the original transparency.
+Penny, nickel, and dime: reverse photographs showing ONE CENT, FIVE CENTS, and ONE DIME, extracted without visual changes from embedded images Im1, Im3, and Im5 in the Consumer Financial Protection Bureau’s educational poster. The quarter uses the front photograph Im6, which shows QUARTER DOLLAR; the poster's quarter reverse has no denomination inscription. The quarter PNG retains its original transparency. Reverse coin images have white backgrounds, clipped to their circular edges at display time.
 
 Source: https://files.consumerfinance.gov/f/documents/cfpb_building_blocks_activities_learn-coins-dollar-bills_poster.pdf
 
@@ -10,22 +10,36 @@ The poster credits the US Mint for coin information. These are familiar circulat
 
 ## Bills
 
-Front photographs from the US Currency Education Program, downloaded December 8, 2026. Images are bundled locally; the app never fetches these URLs.
+Clean front-side photographs/scans from Wikimedia Commons, downloaded 9 December 2026. All seven files were visually checked without overlaid SPECIMEN lettering. Bundled locally; no runtime network requests.
 
-- dollar-1.jpg: https://www.uscurrency.gov/denominations/1
-  Image: https://www.uscurrency.gov/sites/default/files/styles/bill_version/public/denominations/1_1963-present-front-1_0.jpg.jpg?itok=4Y3M6xCA
-- dollar-2.jpg: https://www.uscurrency.gov/denominations/2
-  Image: https://www.uscurrency.gov/sites/default/files/styles/bill_version/public/denominations/2_1976-present-front%20%281%29.jpg.jpg?itok=V0CwcpFo
-- dollar-5.jpg: https://www.uscurrency.gov/denominations/5
-  Image: https://www.uscurrency.gov/sites/default/files/styles/bill_version/public/denominations/%245-FRN-2021-face.png.jpg?itok=RcxNac5p
-- dollar-10.jpg: https://www.uscurrency.gov/denominations/10
-  Image: https://www.uscurrency.gov/sites/default/files/styles/bill_version/public/denominations/10_2006-present-front-v2.1-jpg.jpg.jpg?itok=V3yT8Jl8
-- dollar-20.jpg: https://www.uscurrency.gov/denominations/20
-  Image: https://www.uscurrency.gov/sites/default/files/styles/bill_version/public/denominations/20_2003-present-front.jpg.jpg?itok=GcGWp1CN
-- dollar-50.jpg: https://www.uscurrency.gov/denominations/50
-  Image: https://www.uscurrency.gov/sites/default/files/styles/bill_version/public/denominations/50-front-2004-present.jpg.jpg?itok=Uwr4DWQf
-- dollar-100.jpg: https://www.uscurrency.gov/denominations/100
-  Image: https://www.uscurrency.gov/sites/default/files/styles/bill_version/public/denominations/100-front-2013-present.jpg.jpg?itok=tVYD2VJT
+- File:50 USD Series 2004 Note Front.jpg
+  Source: https://commons.wikimedia.org/wiki/File:50_USD_Series_2004_Note_Front.jpg
+  Image: https://upload.wikimedia.org/wikipedia/commons/0/09/50_USD_Series_2004_Note_Front.jpg
+  License: Public domain; credit: Parhamr
+- File:Obverse of the series 2009 $100 Federal Reserve Note.jpg
+  Source: https://commons.wikimedia.org/wiki/File:Obverse_of_the_series_2009_$100_Federal_Reserve_Note.jpg
+  Image: https://upload.wikimedia.org/wikipedia/commons/7/7b/Obverse_of_the_series_2009_%24100_Federal_Reserve_Note.jpg
+  License: Public domain; credit: Bureau of Engraving and Printing
+- File:US $10 Series 2004 face.jpg
+  Source: https://commons.wikimedia.org/wiki/File:US_$10_Series_2004_face.jpg
+  Image: https://upload.wikimedia.org/wikipedia/commons/b/bc/US_%2410_Series_2004_face.jpg
+  License: Public domain; credit: See source page
+- File:US $20 Series 2017A Obverse.jpg
+  Source: https://commons.wikimedia.org/wiki/File:US_$20_Series_2017A_Obverse.jpg
+  Image: https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/US_%2420_Series_2017A_Obverse.jpg/1280px-US_%2420_Series_2017A_Obverse.jpg
+  License: CC0; credit: Brandontreadaway28
+- File:US $2 bill obverse series 2003 A.jpg
+  Source: https://commons.wikimedia.org/wiki/File:US_$2_bill_obverse_series_2003_A.jpg
+  Image: https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/US_%242_bill_obverse_series_2003_A.jpg/1280px-US_%242_bill_obverse_series_2003_A.jpg
+  License: Public domain; credit: Bureau of Engraving and Printing: U.S. Department of the Treasury
+- File:US $5 Series 2006 obverse.jpg
+  Source: https://commons.wikimedia.org/wiki/File:US_$5_Series_2006_obverse.jpg
+  Image: https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/US_%245_Series_2006_obverse.jpg/1280px-US_%245_Series_2006_obverse.jpg
+  License: Public domain; credit: MikeSwanson
+- File:US one dollar bill, obverse, series 2009.jpg
+  Source: https://commons.wikimedia.org/wiki/File:US_one_dollar_bill,_obverse,_series_2009.jpg
+  Image: https://upload.wikimedia.org/wikipedia/commons/2/23/US_one_dollar_bill%2C_obverse%2C_series_2009.jpg
+  License: Public domain; credit: ESEMES
 
 ## Audio
 
@@ -44,3 +58,9 @@ Reference pages:
 - https://www.suomenpankki.fi/en/money-and-payments/euro-banknotes-and-coins/euro-banknotes-and-coins-in-pictures/
 
 Euro pronunciation WAV clips were generated locally with the installed Samantha voice and are bundled for offline use.
+
+## Polish złoty and Ukrainian hryvnia
+
+PLN banknotes use clean, unmarked photographs from Metal Market Europe, replacing NBP specimen pictures. Photo padding is hidden at display time; the downloaded photographs are unchanged. Source pages and image URLs: `pln/SOURCES.json`. No open reuse license is claimed for these photographs.
+
+UAH uses current circulation images from the National Bank of Ukraine, with denomination-facing coins and front-side banknotes. All pictures and Ukrainian pronunciations are bundled locally. Exact source URLs and design details: `uah/SOURCES.json`.

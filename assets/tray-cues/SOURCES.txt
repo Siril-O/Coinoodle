@@ -1,0 +1,14 @@
+TRAY HAND ILLUSTRATIONS
+Built-in image generation; transparent PNGs bundled for offline use.
+
+assets/tray-cues/customer-hand.png
+assets/tray-cues/change-hand.png
+
+FINAL PROMPTS
+
+[customer-hand]
+Use case: stylized-concept. Asset type: a small transparent illustration for a preschool money-learning app. Style: premium soft 3D toy illustration, friendly rounded anatomically coherent hand with five digits, warm medium-tan matte clay skin, soft studio lighting, clean bold silhouette, gentle handcrafted charm. Composition: exactly one isolated hand and a short wrist with rounded sweater cuff, centered, fully visible in square canvas, filling 85% of frame. Genuine transparent alpha background. No text, numbers, currency, objects, symbols, backdrop, hard shadows, other hands or body parts. Not photorealistic. Subject: a relaxed hand OFFERING something forward: wrist entering from upper left, coral-red knitted cuff, hand reaching diagonally toward lower right, palm slightly down and fingers gently extending together toward the viewer, thumb clearly visible, welcoming giving gesture. Empty hand; no coin or bill.
+
+[change-hand]
+Use case: stylized-concept. Asset type: a small transparent illustration for a preschool money-learning app. Style: premium soft 3D toy illustration, friendly rounded anatomically coherent hand with five digits, warm medium-tan matte clay skin, soft studio lighting, clean bold silhouette, gentle handcrafted charm. Composition: exactly one isolated hand and a short wrist with rounded sweater cuff, centered, fully visible in square canvas, filling 85% of frame. Genuine transparent alpha background. No text, numbers, currency, objects, symbols, backdrop, hard shadows, other hands or body parts. Not photorealistic. Subject: a friendly OPEN hand WAITING TO RECEIVE change: wrist entering from lower right, dark teal knitted cuff, palm clearly facing UP toward the viewer, four softly curved fingers pointing toward upper left and a visible thumb, like a small cupped bowl. Empty open palm, no coin or bill.
+

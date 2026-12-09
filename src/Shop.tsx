@@ -1,11 +1,17 @@
+import { useGamePreferences } from './GamePreferences';
+import { currencyStorageCode } from './money/currencies';
+import { changeCue } from './shopping/changeCue';
+import { GameResults } from './GameResults';
+import { TryAgainDialog } from './TryAgainDialog';
+import { GAME_LENGTH, newGame, recordTry, restoreGame, validQuestion, type Game } from './shopping/game';
 import { ActionIcon } from './shopping/ActionIcon';
 import { ProductCard } from './goods/ProductCard';
 import { MoneyPicture } from './money/MoneyPicture';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { setAudioModeAsync, useAudioPlayer, useAudioPlayerStatus } from 'expo-audio';
 import { useEffect, useRef, useState, type ComponentRef } from 'react';
-import { ActivityIndicator, Animated, AppState, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
-import { difficulties, type Difficulty, type Round } from './counting/rounds';
+import { ActivityIndicator, Animated, AppState, Image, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { createChangeRound, difficulties, practiceMoney, type ChangeRound, type Difficulty, type Round } from './counting/rounds';
 import type { Currency } from './money/currencies';
 import { formatMoney } from './money/format';
 import type { MoneyItem } from './money/usd';
@@ -16,7 +22,12 @@ import { isInsideTray, paymentTotal, type DropZone, type PlacedMoney } from './s
 const emptyZone: DropZone = { x: 0, y: 0, width: 0, height: 0 };
 const sounds = { correct: require('../assets/audio/success-tune.wav'), wrong: require('../assets/audio/wrong.wav') };
 
-export function Shop({ currency, onBack, onSuccess }: { currency: Currency; onBack: () => void; onSuccess: () => void }) {
+export function Shop({ currency, mode = 'pay', initialDifficulty, onDifficultyChange, onBack, onSuccess }: { currency: Currency; initialDifficulty: Difficulty; onDifficultyChange: (level: Difficulty) => void; mode?: 'pay' | 'change'; onBack: () => void; onSuccess: () => void }) {
+  const { soundEffects, visualHints } = useGamePreferences();
+  const selectedLevel = useRef(initialDifficulty).current;
+  const isChange = mode === 'change';
+  const actionLabel = isChange ? 'Give change' : 'Pay';
+  const createActivityRound = isChange ? createChangeRound : createShopRound;
   const wide = useWindowDimensions().width >= 700;
   const board = useRef<ComponentRef<typeof View>>(null);
   const tray = useRef<ComponentRef<typeof View>>(null);
@@ -30,21 +41,27 @@ export function Shop({ currency, onBack, onSuccess }: { currency: Currency; onBa
   const [dragged, setDragged] = useState<MoneyItem | null>(null);
   const [overTray, setOverTray] = useState(false);
   const [basket, setBasket] = useState<PlacedMoney[]>([]);
-  const [difficulty, setDifficulty] = useState<Difficulty>('medium');
+  const [difficulty, setDifficulty] = useState<Difficulty>(selectedLevel);
+  const [game, setGame] = useState<Game>(newGame);
+  const finished = game.solved === GAME_LENGTH;
   const [completed, setCompleted] = useState(0);
   const [attempted, setAttempted] = useState(0);
-  const [round, setRound] = useState<Round | null>(null);
-  const [feedback, setFeedback] = useState('Drag money into the tray. Tap money in the tray to take it back.');
+  const [round, setRound] = useState<(Round & Partial<Pick<ChangeRound, 'paid' | 'tender'>>) | null>(null);
+  const [feedback, setFeedback] = useState(isChange ? '' : 'Drag money into the tray. Tap money in the tray to take it back.');
+  const [wrongHint, setWrongHint] = useState('');
   const [error, setError] = useState('');
   const player = useAudioPlayer(null);
   const audioStatus = useAudioPlayerStatus(player);
   const queue = useRef(Promise.resolve());
-  const key = `little-shop.shopping.${currency.code}.v1`;
+  const key = `little-shop.${isChange ? 'change' : 'shopping'}.${currencyStorageCode(currency)}.v1`;
   const money = Object.fromEntries(currency.money.map(item => [item.id, item]));
+  const target = round ? isChange ? (round.paid ?? 0) - round.price : round.price : 0;
   const total = paymentTotal(basket, money);
+  const cue = changeCue(total, target);
   const format = (cents: number) => formatMoney(cents, currency.code, 'symbols');
-  const notes = currency.money.filter(item => item.kind === 'bill');
-  const coins = currency.money.filter(item => item.kind === 'coin');
+  const available = practiceMoney(difficulty, attempted, currency.money);
+  const notes = available.filter(item => item.kind === 'bill');
+  const coins = available.filter(item => item.kind === 'coin');
 
   function measure() {
     board.current?.measureInWindow((x, y) => { boardOrigin.current = { x, y }; });
@@ -53,31 +70,36 @@ export function Shop({ currency, onBack, onSuccess }: { currency: Currency; onBa
   useEffect(() => {
     let active = true;
     async function load() {
-      let level: Difficulty = 'medium'; let solved = 0; let played = 0;
+      let level: Difficulty = selectedLevel; let solved = 0; let played = 0; let savedGame = newGame(); let savedQuestion: unknown;
       try {
         const raw = await AsyncStorage.getItem(key);
         if (raw) {
           const value = JSON.parse(raw);
           if (value?.version !== 1 || !difficulties.some(d => d.id === value.difficulty) || !Number.isSafeInteger(value.completed) || value.completed < 0 || !Number.isSafeInteger(value.attempted) || value.attempted < value.completed) throw new Error('Invalid progress');
-          level = value.difficulty; solved = value.completed; played = value.attempted;
+          solved = value.completed; played = value.attempted;
+          if (value.difficulty === selectedLevel) { savedGame = restoreGame(value.game); savedQuestion = value.question; }
         }
       } catch { if (active) setError('Saved progress couldn’t be loaded. You can still play.'); }
-      if (active) { setDifficulty(level); setCompleted(solved); setAttempted(played); setRound(createShopRound(level, played, currency.money)); }
+      const fallback = createActivityRound(level, played, currency.money);
+      const restored = validQuestion(savedQuestion, fallback, currency.money, isChange);
+      const question = validQuestion(savedQuestion, fallback, currency.money, isChange) ? { ...fallback, ...savedQuestion, item: fallback.item } : fallback;
+      if (!restored && savedGame.solved < GAME_LENGTH) savedGame = newGame();
+      if (active) { setGame(savedGame); setDifficulty(level); setCompleted(solved); setAttempted(played); setRound(question); }
     }
     void load();
     void setAudioModeAsync({ playsInSilentMode: true, shouldPlayInBackground: false }).catch(() => {});
-    const sub = AppState.addEventListener('change', state => { if (state !== 'active') { player.pause(); setDragged(null); } });
+    const sub = AppState.addEventListener('change', state => { if (state !== 'active') { player.pause(); setDragged(null); setOverTray(false); } });
     return () => { active = false; sub.remove(); };
-  }, [currency, key, player]);
+  }, [currency, key, player, isChange, createActivityRound, selectedLevel]);
 
-  function save(level: Difficulty, solved: number, played: number) {
-    queue.current = queue.current.then(() => AsyncStorage.setItem(key, JSON.stringify({ version: 1, difficulty: level, completed: solved, attempted: played })))
+  function save(level: Difficulty, solved: number, played: number, progress: Game, question = round) {
+    queue.current = queue.current.then(() => AsyncStorage.setItem(key, JSON.stringify({ version: 1, difficulty: level, completed: solved, attempted: played, game: progress, question })))
       .catch(() => setError('Progress couldn’t be saved on this device. You can keep playing.'));
   }
   function add(item: MoneyItem) {
-    if (!round) return;
+    if (!round || finished) return;
     setBasket(previous => [...previous, { id: nextId.current++, moneyId: item.id }]);
-    setFeedback('Tap Pay when your money matches the price.');
+    setFeedback(isChange ? '' : 'Tap Pay when your money matches the price.');
   }
   function dragStart(item: MoneyItem, point: DragPoint) {
     measure();
@@ -93,49 +115,80 @@ export function Shop({ currency, onBack, onSuccess }: { currency: Currency; onBa
     setDragged(null); setOverTray(false);
   }
   function play(correct: boolean) {
-    try { player.pause(); player.replace(correct ? sounds.correct : sounds.wrong); player.play(); }
+    try { player.pause(); player.replace(correct ? sounds.correct : sounds.wrong); if (soundEffects) player.play(); }
     catch { setError('Sound is unavailable. You can still play.'); }
   }
   function pay() {
-    if (!round || !basket.length || paying.current) return;
-    if (total !== round.price) {
+    if (!round || !basket.length || paying.current || finished || wrongHint) return;
+    const progress = recordTry(game, total === target);
+    setGame(progress);
+    if (total !== target) {
+      paying.current = true;
       play(false);
-      setFeedback(total < round.price ? `Add ${format(round.price - total)} more.` : `Take back ${format(total - round.price)}. You have too much.`);
+      save(difficulty, completed, attempted, progress);
+      setWrongHint(total < target ? `Add ${format(target - total)} more.` : `Take back ${format(total - target)}. You have too much.`);
+      setFeedback('');
       return;
     }
     paying.current = true;
     play(true); onSuccess();
     const solved = completed + 1; const played = attempted + 1;
     setCompleted(solved); setAttempted(played); setBasket([]);
-    setRound(createShopRound(difficulty, played, currency.money));
-    setFeedback(`✓ Paid exactly ${format(total)}! Here’s your next item.`);
-    save(difficulty, solved, played);
+    const question = progress.solved < GAME_LENGTH ? createActivityRound(difficulty, played, currency.money) : round;
+    setRound(question);
+    setFeedback(isChange ? `✓ Correct! ${format(total)} change. Next customer!` : `✓ Paid exactly ${format(total)}! Here’s your next item.`);
+    save(difficulty, solved, played, progress, question);
     shelf.current?.scrollTo({ y: 0, animated: false });
   }
   useEffect(() => { paying.current = false; }, [round]);
 
+  function startGame(level: Difficulty) {
+    if (level !== difficulty) onDifficultyChange(level);
+    const progress = newGame();
+    paying.current = false;
+    setGame(progress); setDifficulty(level); setBasket([]); setDragged(null); setOverTray(false); setFeedback(''); setWrongHint('');
+    const question = createActivityRound(level, attempted, currency.money);
+    setRound(question);
+    save(level, completed, attempted, progress, question);
+    shelf.current?.scrollTo({ y: 0, animated: false });
+  }
+
+  function leaveResults() {
+    save(difficulty, completed, attempted, newGame());
+    onBack();
+  }
+
   return <View ref={board} onLayout={measure} style={s.board}>
-    <View style={s.navigation}><Pressable accessibilityRole="button" accessibilityLabel="Back to my journey" onPress={onBack} style={s.back}><Text style={s.link}>←</Text></Pressable><Text accessibilityRole="header" style={s.title}>Let’s go shopping</Text><Text style={s.meta}>{currency.symbol} · {completed} solved</Text></View>
+    <View style={s.navigation}><Pressable accessibilityRole="button" accessibilityLabel="Back to activities" onPress={onBack} style={s.back}><Text style={s.link}>←</Text></Pressable><Text accessibilityRole="header" style={s.title}>{isChange ? 'Give change' : 'Let’s go shopping'}</Text><Text accessibilityLabel={`Round ${Math.min(game.solved + 1, GAME_LENGTH)} of ${GAME_LENGTH}`} style={s.gameProgress}>{Math.min(game.solved + 1, GAME_LENGTH)}/{GAME_LENGTH}</Text></View>
     {!round ? <ActivityIndicator style={{padding: 40}} color="#26715A" /> : <>
-      <View style={[s.counter, wide && s.counterWide]}>
-      <View style={wide && s.productWide}><ProductCard round={round} currency={currency.code} /></View>
-      <View ref={tray} collapsable={false} onLayout={measure} testID="payment-tray" style={[s.tray, wide && s.paymentWide, overTray && s.trayActive]}>
-        <View style={s.trayHeader}><Text style={s.trayTitle}>{overTray ? 'Let go to add it!' : 'Your payment'}</Text><Text style={s.total}>{format(total)}</Text></View>
+      <View style={[s.counter, !isChange && wide && s.counterWide]}>
+      <View style={!isChange && wide && s.productWide}><ProductCard round={round} currency={currency.code} compact={isChange} showRound={false} /></View>
+      <View style={[!isChange && wide && s.paymentWide, isChange && s.trayPairRow]}>
+      {isChange && <View testID="customer-tray" accessibilityLabel={`Customer gives ${formatMoney(round.paid ?? 0, currency.code)}`} style={[s.tray, s.changeTray, !wide && s.changeTrayNarrow, s.customerTray]}>
+        <View style={[s.trayHeader, !wide && s.changeHeaderNarrow]}><View style={s.trayLabel}><Image accessible={false} source={require('../assets/tray-cues/customer-hand.png')} style={[s.trayHand, !wide && s.trayHandNarrow]} /><Text style={[s.trayTitle, !wide && s.trayTitleNarrow]}>Customer gives</Text></View><Text style={[s.total, s.customerTotal]}>{format(round.paid ?? 0)}</Text></View>
+        <ScrollView horizontal contentContainerStyle={s.payment}>
+          {round.tender?.map((id, index) => <View key={index} pointerEvents="none" style={s.placed}><MoneyPicture item={money[id]} style={money[id].kind === 'coin' ? s.changeCoin : s.changeBill} /></View>)}
+        </ScrollView>
+      </View>}
+      <View ref={tray} collapsable={false} onLayout={measure} testID="payment-tray" style={[s.tray, isChange && s.changeTray, isChange && !wide && s.changeTrayNarrow, isChange && !!dragged && s.changeTrayInviting, !!dragged && overTray && s.trayActive]}>
+        <View style={[s.trayHeader, isChange && !wide && s.changeHeaderNarrow]}><View style={s.trayLabel}>{isChange && <Image accessible={false} source={require('../assets/tray-cues/change-hand.png')} style={[s.trayHand, !wide && s.trayHandNarrow]} />}<Text style={[s.trayTitle, isChange && !wide && s.trayTitleNarrow]}>{overTray ? 'Let go to add it!' : isChange ? dragged ? 'Drop here!' : 'You give back' : 'Your payment'}</Text></View><Text style={s.total}>{format(total)}</Text></View>
         {basket.length ? <ScrollView ref={paymentScroll} horizontal contentContainerStyle={s.payment} onContentSizeChange={() => paymentScroll.current?.scrollToEnd({animated: false})}>
-          {basket.map(piece => <Pressable key={piece.id} accessibilityRole="button" accessibilityLabel={`Remove ${formatMoney(money[piece.moneyId].cents, currency.code)} from payment`} onPress={() => { setBasket(previous => previous.filter(x => x.id !== piece.id)); setFeedback('Tap Pay when you’re ready.'); }} style={s.placed}>
-            <MoneyPicture item={money[piece.moneyId]} style={money[piece.moneyId].kind === 'coin' ? s.placedCoin : s.placedBill} />
+          {basket.map(piece => <Pressable key={piece.id} accessibilityRole="button" accessibilityLabel={`Remove ${formatMoney(money[piece.moneyId].cents, currency.code)} from payment`} onPress={() => { setBasket(previous => previous.filter(x => x.id !== piece.id)); setFeedback(isChange ? '' : `Tap ${actionLabel} when you’re ready.`); }} style={s.placed}>
+            <MoneyPicture item={money[piece.moneyId]} style={money[piece.moneyId].kind === 'coin' ? isChange ? s.changeCoin : s.placedCoin : isChange ? s.changeBill : s.placedBill} />
             <Text style={s.remove}>×</Text>
           </Pressable>)}
-        </ScrollView> : <View style={s.emptyTray}><Text style={s.emptyText}>Drop coins and bills here</Text><Text style={s.meta}>Use as many as you need</Text></View>}
+        </ScrollView> : <View style={s.emptyTray}><Text style={s.emptyText}>{isChange ? 'Drop change here' : 'Drop coins and bills here'}</Text>{!isChange && <Text style={s.meta}>Use as many as you need</Text>}</View>}
       </View>
       </View>
-      <Text accessibilityLiveRegion="polite" style={s.feedback}>{feedback}</Text>
-      <View style={s.actions}><Pressable accessibilityRole="button" accessibilityLabel="Clear tray" accessibilityHint="Remove all money from your payment" disabled={!basket.length || !!dragged} onPress={() => { setBasket([]); setFeedback('The tray is empty. Try a different combination.'); }} style={[s.clear, !basket.length && s.disabled]}><ActionIcon name="clear" color="#26715A" /></Pressable><Pressable accessibilityRole="button" disabled={!basket.length || !!dragged} accessibilityLabel="Pay" onPress={pay} style={[s.pay, (!basket.length || !!dragged) && s.disabled]}><ActionIcon name="pay" color="#FFFFFF" /><Text style={s.payText}>Pay</Text></Pressable></View>
+      </View>
+      {isChange && visualHints && <View accessibilityLiveRegion="polite" style={[s.changeCue, cue === 'less' && s.changeCueLess, cue === 'ready' && s.changeCueReady]}><Text accessible={false} style={s.cueArrow}>{cue === 'more' ? '↑' : cue === 'less' ? '↓' : '✓'}</Text><Text style={s.cueText}>{cue === 'more' ? 'Add more' : cue === 'less' ? 'Take some back' : 'Ready to give back!'}</Text></View>}
+      {!!feedback && <Text accessibilityLiveRegion="polite" style={s.feedback}>{feedback}</Text>}
+      <View style={s.actions}><Pressable accessibilityRole="button" accessibilityLabel="Clear tray" accessibilityHint="Remove all money from the tray" disabled={!basket.length || !!dragged} onPress={() => { setBasket([]); setFeedback(isChange ? '' : 'The tray is empty. Try a different combination.'); }} style={[s.clear, !basket.length && s.disabled]}><ActionIcon name="clear" color="#26715A" /></Pressable><Pressable accessibilityRole="button" disabled={!basket.length || !!dragged} accessibilityLabel={actionLabel} onPress={pay} style={[s.pay, (!basket.length || !!dragged) && s.disabled]}><ActionIcon name="pay" color="#FFFFFF" /><Text style={s.payText}>{actionLabel}</Text></Pressable></View>
       {!!(error || audioStatus.error) && <Text accessibilityRole="alert" style={s.error}>{error || 'Sound couldn’t play. You can still keep going.'}</Text>}
       <View style={s.cashDrawer}>
       <ScrollView ref={shelf} scrollEnabled={!dragged} contentContainerStyle={s.shelf}>
         <View style={[s.drawerGroups, wide && s.drawerGroupsWide]}>
-          {[notes, coins].map((items, index) => <View key={index} style={[s.piles, index === 0 ? s.noteColumns : wide && s.coinColumns]}>
+          {[notes, coins].map((items, index) => items.length > 0 && <View key={index} style={[s.piles, index === 0 ? s.noteColumns : wide && s.coinColumns]}>
             {items.map(item => <MoneyPile key={item.id} item={item} label={formatMoney(item.cents, currency.code)} onStart={dragStart} onMove={dragMove} onEnd={dragEnd} onCancel={() => {setDragged(null);setOverTray(false);}} onAdd={add} />)}
           </View>)}
         </View>
@@ -143,15 +196,22 @@ export function Shop({ currency, onBack, onSuccess }: { currency: Currency; onBa
       <View pointerEvents="none" style={s.drawerLip}><View style={s.drawerHandle} /></View>
       </View>
     </>}
+    <TryAgainDialog hint={wrongHint} onClose={() => { setWrongHint(''); paying.current = false; }} />
+    <GameResults game={game} difficulty={difficulty} customers onPlay={startGame} onLeave={leaveResults} />
     {!!dragged && <View pointerEvents="none" accessible={false} style={s.ghostLayer}><Animated.View style={[s.ghost, {transform: ghostPosition.getTranslateTransform()}]}><MoneyPicture item={dragged} style={dragged.kind === 'coin' ? s.ghostCoin : s.ghostBill} /></Animated.View></View>}
   </View>;
 }
 
 const s = StyleSheet.create({
+  changeCue: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10, paddingVertical: 6, borderRadius: 14, backgroundColor: '#E8EEE4' }, changeCueLess: { backgroundColor: '#F9E4D9' }, changeCueReady: { backgroundColor: '#D5EDC7' }, cueArrow: { fontSize: 30, fontWeight: '800', color: '#26715A' }, cueText: { fontSize: 18, fontWeight: '800', color: '#223D35' },
   board: { flex: 1, paddingHorizontal: 16, width: '100%', maxWidth: 1100, alignSelf: 'center' }, navigation: { flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 50 }, back: { minWidth: 44, minHeight: 44, alignItems: 'center', justifyContent: 'center' }, link: { fontSize: 15, fontWeight: '700', color: '#26715A' }, title: { flex: 1, fontSize: 20, fontWeight: '800', color: '#223D35' }, meta: { fontSize: 11, color: '#65736C' },
 
-  counter: { gap: 8 }, counterWide: { flexDirection: 'row', alignItems: 'center' }, productWide: { width: 300 }, paymentWide: { flex: 1 },
+  trayLabel: { flexDirection: 'row', alignItems: 'center', gap: 6, flexShrink: 1 }, trayHand: { width: 44, height: 44 }, trayHandNarrow: { width: 32, height: 32 }, trayTitleNarrow: { fontSize: 13, flexShrink: 1 }, changeTrayInviting: { backgroundColor: '#E1F4D6', borderColor: '#4EAA60', shadowColor: '#52B964', shadowOpacity: 0.3, shadowRadius: 10, shadowOffset: { width: 0, height: 0 }, elevation: 3 },
+  paymentWide: { flex: 1 }, trayPairRow: { flexDirection: 'row', gap: 8 }, changeTray: { flex: 1, minWidth: 0, height: 194 }, changeTrayNarrow: { height: 210, padding: 8 }, changeHeaderNarrow: { flexDirection: 'column', alignItems: 'flex-start', gap: 2 }, customerTray: { backgroundColor: '#FFF1C9', borderColor: '#D5B65D', borderStyle: 'solid' }, customerTotal: { color: '#8C5D16' }, changeCoin: { width: 116, height: 116 }, changeBill: { width: 130, height: 90 },
+  counter: { gap: 8 }, counterWide: { flexDirection: 'row', alignItems: 'center' }, productWide: { width: 300 },
   tray: { borderWidth: 2, borderStyle: 'dashed', borderColor: '#83A38F', borderRadius: 20, backgroundColor: '#F0F5E9', height: 146, padding: 10 }, trayActive: { backgroundColor: '#D5EDC7', borderColor: '#26715A' }, trayHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 }, trayTitle: { fontSize: 16, fontWeight: '800', color: '#223D35' }, total: { fontSize: 21, fontWeight: '800', color: '#26715A' }, emptyTray: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 8 }, emptyText: { fontSize: 18, fontWeight: '600', color: '#6A8171' }, payment: { alignItems: 'center', gap: 10 }, placed: { alignItems: 'center', justifyContent: 'center', paddingTop: 8 }, placedCoin: { width: 100, height: 100 }, placedBill: { width: 140, height: 90 }, remove: { position: 'absolute', top: 4, right: 0, fontSize: 18, fontWeight: '800', color: '#65736C', backgroundColor: '#fff', borderRadius: 12, paddingHorizontal: 5 },
-  feedback: { minHeight: 28, fontSize: 12, lineHeight: 18, color: '#52685A', paddingTop: 6 }, actions: { flexDirection: 'row', gap: 10, paddingBottom: 6 }, clear: { width: 48, minHeight: 44, borderRadius: 14, backgroundColor: '#EAF1E5', justifyContent: 'center', alignItems: 'center' }, pay: { flex: 1, flexDirection: 'row', gap: 8, minHeight: 44, borderRadius: 14, backgroundColor: '#26715A', justifyContent: 'center', alignItems: 'center' }, payText: { fontSize: 17, fontWeight: '800', color: '#fff' }, disabled: { opacity: 0.45 }, cashDrawer: { flex: 1, minHeight: 0, backgroundColor: '#304A43', borderRadius: 20, borderWidth: 3, borderTopColor: '#698279', borderLeftColor: '#536E64', borderRightColor: '#233B34', borderBottomColor: '#1C322C', overflow: 'hidden', marginBottom: 8 }, shelf: { padding: 8, paddingBottom: 16, gap: 14 }, drawerGroups: { gap: 12 }, drawerGroupsWide: { flexDirection: 'row', alignItems: 'flex-start' }, noteColumns: { width: 316, maxWidth: '100%' }, coinColumns: { flex: 1 }, piles: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, alignItems: 'stretch' }, drawerLip: { height: 18, backgroundColor: '#3D5A50', borderTopWidth: 2, borderTopColor: '#698279', alignItems: 'center', justifyContent: 'center' }, drawerHandle: { width: 66, height: 6, backgroundColor: '#21382F', borderRadius: 4, borderBottomWidth: 1, borderBottomColor: '#7A9184' }, error: { color: '#A33424', fontSize: 12 },
+  feedback: { minHeight: 28, fontSize: 12, lineHeight: 18, color: '#52685A', paddingTop: 6 }, actions: { flexDirection: 'row', gap: 10, paddingTop: 6, paddingBottom: 6 }, clear: { width: 48, minHeight: 44, borderRadius: 14, backgroundColor: '#EAF1E5', justifyContent: 'center', alignItems: 'center' }, pay: { flex: 1, flexDirection: 'row', gap: 8, minHeight: 44, borderRadius: 14, backgroundColor: '#26715A', justifyContent: 'center', alignItems: 'center' }, payText: { fontSize: 17, fontWeight: '800', color: '#fff' }, disabled: { opacity: 0.45 }, cashDrawer: { flex: 1, minHeight: 0, backgroundColor: '#304A43', borderRadius: 20, borderWidth: 3, borderTopColor: '#698279', borderLeftColor: '#536E64', borderRightColor: '#233B34', borderBottomColor: '#1C322C', overflow: 'hidden', marginBottom: 8 }, shelf: { padding: 8, paddingBottom: 16, gap: 14 }, drawerGroups: { gap: 12 }, drawerGroupsWide: { flexDirection: 'row', alignItems: 'flex-start' }, noteColumns: { width: 316, maxWidth: '100%' }, coinColumns: { flex: 1 }, piles: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, alignItems: 'stretch' }, drawerLip: { height: 18, backgroundColor: '#3D5A50', borderTopWidth: 2, borderTopColor: '#698279', alignItems: 'center', justifyContent: 'center' }, drawerHandle: { width: 66, height: 6, backgroundColor: '#21382F', borderRadius: 4, borderBottomWidth: 1, borderBottomColor: '#7A9184' }, error: { color: '#A33424', fontSize: 12 },
+  gameProgress: { color: '#26715A', backgroundColor: '#EAF1E5', borderRadius: 12, paddingHorizontal: 12, paddingVertical: 6, fontSize: 17, fontWeight: '800' },
+
   ghostLayer: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, zIndex: 110 }, ghost: { position: 'absolute', top: 0, left: 0 }, ghostCoin: { width: 116, height: 116, marginLeft: -58, marginTop: -58 }, ghostBill: { width: 154, height: 90, marginLeft: -77, marginTop: -45 },
 });

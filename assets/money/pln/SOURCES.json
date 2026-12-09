@@ -1,0 +1,86 @@
+{
+  "coinsPage": "https://www.mennica.com.pl/monety-i-numizmaty/monety-obiegowe",
+  "banknotesPage": "https://www.metalmarket.eu/pl/menu/banknoty-2687",
+  "assets": [
+    {
+      "file": "grosz-1.jpg",
+      "url": "https://www.mennica.com.pl/_fileserver/item/1502568"
+    },
+    {
+      "file": "grosz-2.jpg",
+      "url": "https://www.mennica.com.pl/_fileserver/item/1502569"
+    },
+    {
+      "file": "grosz-5.jpg",
+      "url": "https://www.mennica.com.pl/_fileserver/item/1502570"
+    },
+    {
+      "file": "grosz-10.png",
+      "url": "https://www.mennica.com.pl/_fileserver/item/1501194"
+    },
+    {
+      "file": "grosz-20.png",
+      "url": "https://www.mennica.com.pl/_fileserver/item/1501195"
+    },
+    {
+      "file": "grosz-50.png",
+      "url": "https://www.mennica.com.pl/_fileserver/item/1501196"
+    },
+    {
+      "file": "coin-1.png",
+      "url": "https://www.mennica.com.pl/_fileserver/item/1501188"
+    },
+    {
+      "file": "coin-2.png",
+      "url": "https://www.mennica.com.pl/_fileserver/item/1501190"
+    },
+    {
+      "file": "coin-5.png",
+      "url": "https://www.mennica.com.pl/_fileserver/item/1501192"
+    },
+    {
+      "file": "note-10.jpg",
+      "url": "https://www.metalmarket.eu/hpeciai/7073aacff6162b3ea610a2d25e63f84b/pol_pl_Banknot-Polska-10-Zlotych-10-PLN-UNC-11134_4.jpg",
+      "page": "https://www.metalmarket.eu/pl/products/banknot-polska-10-zlotych-10-pln-unc-11134",
+      "credit": "Metal Market Europe; banknote design: Narodowy Bank Polski",
+      "changes": "Original unmarked photograph. White photo padding is hidden at display time."
+    },
+    {
+      "file": "note-20.jpg",
+      "url": "https://www.metalmarket.eu/hpeciai/c1eb15ae5edf5ff50d0bee156927efcd/fre_pl_Billets-de-banque-Pologne-20-zlotys-20-PLN-UNC-11133_1.jpg",
+      "page": "https://www.metalmarket.eu/fr/products/billets-de-banque-pologne-20-zlotys-20-pln-unc-11133",
+      "credit": "Metal Market Europe; banknote design: Narodowy Bank Polski",
+      "changes": "Original unmarked photograph. White photo padding is hidden at display time."
+    },
+    {
+      "file": "note-50.jpg",
+      "url": "https://www.metalmarket.eu/hpeciai/698b21be7b7026927a1fae5ea5b79da6/cze_pl_Banknote-Poland-50-Zloty-50-PLN-UNC-11132_2.jpg",
+      "page": "https://www.metalmarket.eu/cs/products/banknote-poland-50-zloty-50-pln-unc-11132",
+      "credit": "Metal Market Europe; banknote design: Narodowy Bank Polski",
+      "changes": "Original unmarked photograph. White photo padding is hidden at display time."
+    },
+    {
+      "file": "note-100.jpg",
+      "url": "https://www.metalmarket.eu/hpeciai/893efd03e7aa3d8963ea1ba2bef6523f/pol_pl_Banknot-Polska-100-Zlotych-100-PLN-UNC-11089_1.jpg",
+      "page": "https://www.metalmarket.eu/pl/products/banknot-polska-100-zlotych-100-pln-unc-11089",
+      "credit": "Metal Market Europe; banknote design: Narodowy Bank Polski",
+      "changes": "Original unmarked photograph. White photo padding is hidden at display time."
+    },
+    {
+      "file": "note-200.jpg",
+      "url": "https://www.metalmarket.eu/hpeciai/8df574bd9b44862d4a174e0c8e15a84e/ger_pl_Banknote-Poland-200-Zloty-200-PLN-UNC-11090_2.jpg",
+      "page": "https://www.metalmarket.eu/de/products/banknote-poland-200-zloty-200-pln-unc-11090",
+      "credit": "Metal Market Europe; banknote design: Narodowy Bank Polski",
+      "changes": "Original unmarked photograph. White photo padding is hidden at display time."
+    },
+    {
+      "file": "note-500.jpg",
+      "url": "https://www.metalmarket.eu/hpeciai/4f6f4f6d381ee90e539b8694558d9f0b/pol_pl_Banknot-Polska-500-Zlotych-500-PLN-Obiegowy-11230_2.jpg",
+      "page": "https://www.metalmarket.eu/pl/products/banknot-polska-500-zlotych-500-pln-obiegowy-11230",
+      "credit": "Metal Market Europe; banknote design: Narodowy Bank Polski",
+      "changes": "Original unmarked photograph. White photo padding is hidden at display time."
+    }
+  ],
+  "audio": "Bundled offline recordings made with the installed Polish Zosia voice.",
+  "issuerMarks": "Banknotes use unmarked photographs of circulating notes, replacing the earlier WZÓR specimens."
+}

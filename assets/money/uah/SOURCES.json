@@ -1,0 +1,82 @@
+{
+  "pages": [
+    "https://bank.gov.ua/en/uah/obig-banknote",
+    "https://bank.gov.ua/en/uah/obig-coin"
+  ],
+  "assets": [
+    {
+      "file": "note-2000.jpeg",
+      "url": "https://bank.gov.ua/admin_uploads/banknote/eb93f9f8cd83cabedf0fdfaada7d078c.jpeg",
+      "description": "2,000-hryvnia banknote designed in 2026 (front side)",
+      "credit": "National Bank of Ukraine"
+    },
+    {
+      "file": "note-1000.jpeg",
+      "url": "https://bank.gov.ua/admin_uploads/banknote/80fa5505775d09204888b7542ffaba3c.jpeg",
+      "description": "1,000 hryvnia banknote of 2019 design (front side)",
+      "credit": "National Bank of Ukraine"
+    },
+    {
+      "file": "note-500.jpeg",
+      "url": "https://bank.gov.ua/admin_uploads/banknote/00bded1ca8c6d781a0f58d9a44874fc7.jpeg",
+      "description": "500 Hryvnia Banknote Designed in 2015 (front side)",
+      "credit": "National Bank of Ukraine"
+    },
+    {
+      "file": "note-200.jpeg",
+      "url": "https://bank.gov.ua/admin_uploads/banknote/97bb906b3e327e90de243321010245db.jpeg",
+      "description": "200 Hryvnia Banknote Designed in 2019 (front side)",
+      "credit": "National Bank of Ukraine"
+    },
+    {
+      "file": "note-100.png",
+      "url": "https://bank.gov.ua/admin_uploads/banknote/ee85a8dfafcfdf0aa9f889f5683e5441.png",
+      "description": "100 Hryvnia Banknote Designed in 2014 (front side)",
+      "credit": "National Bank of Ukraine"
+    },
+    {
+      "file": "note-50.jpeg",
+      "url": "https://bank.gov.ua/admin_uploads/banknote/8680aced1aa585b07a03449a7f60b5b8.jpeg",
+      "description": "50 Hryvnia Banknote Designed in 2019 (front side)",
+      "credit": "National Bank of Ukraine"
+    },
+    {
+      "file": "note-20.jpeg",
+      "url": "https://bank.gov.ua/admin_uploads/banknote/c00bf88d78e3111c8f48c767750e5b43.jpeg",
+      "description": "20 Hryvnia Banknote Designed in 2018 (front side)",
+      "credit": "National Bank of Ukraine"
+    },
+    {
+      "file": "coin-10.png",
+      "url": "https://bank.gov.ua/admin_uploads/coin/8ae42bc2ededb34878253a9bd372ee4b.png",
+      "description": "10 hryvnias designed in 2018 (obverse)",
+      "credit": "National Bank of Ukraine"
+    },
+    {
+      "file": "coin-5.png",
+      "url": "https://bank.gov.ua/admin_uploads/coin/f40c13ca8e84656bf5d45d5035cdd716.png",
+      "description": "5 hryvnias designed in 2018 (obverse)",
+      "credit": "National Bank of Ukraine"
+    },
+    {
+      "file": "coin-2.png",
+      "url": "https://bank.gov.ua/admin_uploads/coin/16c665e8f9007c12a4ff368de9f833a5.png",
+      "description": "2 hryvnias designed in 2018 (obverse)",
+      "credit": "National Bank of Ukraine"
+    },
+    {
+      "file": "coin-1.png",
+      "url": "https://bank.gov.ua/admin_uploads/coin/05e88148cdf38027b48a3dc65a9a7dd3.png",
+      "description": "1 hryvnia circulating coin designed in 2018 (obverse)",
+      "credit": "National Bank of Ukraine"
+    },
+    {
+      "file": "kopiika-50.png",
+      "url": "https://bank.gov.ua/admin_uploads/coin/99b45b7e2a51708cf5907b8fa76fcace.png",
+      "description": "50 kopiikas (obverse)",
+      "credit": "National Bank of Ukraine"
+    }
+  ],
+  "audio": "Bundled offline Ukrainian recordings made with the installed Lesya voice.",
+  "selection": "Current circulation designs listed by the National Bank of Ukraine; includes the 2026 2,000-hryvnia note. The gradually withdrawn 10-kopiika coin is omitted."
+}
