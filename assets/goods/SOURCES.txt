@@ -1,0 +1,71 @@
+SOFT 3D GOODS
+Generated with the built-in image_gen tool, transparent_background=true.
+All final PNGs are bundled locally. No image API is used by the app.
+
+BUNDLED ASSETS
+assets/goods/teddy.png
+assets/goods/car.png
+assets/goods/cupcake.png
+assets/goods/crayons.png
+assets/goods/book.png
+assets/goods/ball.png
+assets/goods/dinosaur.png
+assets/goods/kite.png
+
+FINAL PROMPTS
+
+[teddy]
+Use case: stylized-concept.
+Asset type: a single item illustration for a children's money-learning toy shop app.
+Subject: One adorable caramel-brown plush teddy bear, sitting upright, with cream muzzle and paw pads, tiny dark bead eyes, friendly stitched smile.
+Style: premium soft 3D toy illustration, rounded chunky proportions, tactile matte materials, gentle handcrafted charm, clean easy-to-recognize silhouette. Cohesive warm toy-shop palette. Three-quarter view from slightly above. Soft studio light from upper left, gentle ambient occlusion, crisp well-defined edges. Charming and polished, readable at a small size.
+Composition: exactly one isolated item, centered and fully visible, filling about 82 percent of a square canvas with comfortable clear margins. Transparent background with genuine alpha. No floor, no pedestal, no surrounding scene, no hard cast shadow. No text, numbers, price tags, logos or watermarks. Not an emoji, not a flat vector icon.
+
+[car]
+Use case: stylized-concept.
+Asset type: a single item illustration for a children's money-learning toy shop app.
+Subject: One cheerful coral-red chunky wooden toy car, with rounded body, pale blue windows and four thick dark teal wheels. No face.
+Style: premium soft 3D toy illustration, rounded chunky proportions, tactile matte materials, gentle handcrafted charm, clean easy-to-recognize silhouette. Cohesive warm toy-shop palette. Three-quarter view from slightly above. Soft studio light from upper left, gentle ambient occlusion, crisp well-defined edges. Charming and polished, readable at a small size.
+Composition: exactly one isolated item, centered and fully visible, filling about 82 percent of a square canvas with comfortable clear margins. Transparent background with genuine alpha. No floor, no pedestal, no surrounding scene, no hard cast shadow. No text, numbers, price tags, logos or watermarks. Not an emoji, not a flat vector icon.
+
+[cupcake]
+Use case: stylized-concept.
+Asset type: a single item illustration for a children's money-learning toy shop app.
+Subject: One delightful little cupcake with a golden cake base in a pastel teal fluted paper case, a generous swirl of pale strawberry-pink frosting and one red cherry on top. Looks like a beautifully made toy food prop.
+Style: premium soft 3D toy illustration, rounded chunky proportions, tactile matte materials, gentle handcrafted charm, clean easy-to-recognize silhouette. Cohesive warm toy-shop palette. Three-quarter view from slightly above. Soft studio light from upper left, gentle ambient occlusion, crisp well-defined edges. Charming and polished, readable at a small size.
+Composition: exactly one isolated item, centered and fully visible, filling about 82 percent of a square canvas with comfortable clear margins. Transparent background with genuine alpha. No floor, no pedestal, no surrounding scene, no hard cast shadow. No text, numbers, price tags, logos or watermarks. Not an emoji, not a flat vector icon.
+
+[crayons]
+Use case: stylized-concept.
+Asset type: a single item illustration for a children's money-learning toy shop app.
+Subject: One open small ochre-yellow cardboard box holding six chunky colourful wax crayons, crayon tips visible at different heights, no writing or branding on the box.
+Style: premium soft 3D toy illustration, rounded chunky proportions, tactile matte materials, gentle handcrafted charm, clean easy-to-recognize silhouette. Cohesive warm toy-shop palette. Three-quarter view from slightly above. Soft studio light from upper left, gentle ambient occlusion, crisp well-defined edges. Charming and polished, readable at a small size.
+Composition: exactly one isolated item, centered and fully visible, filling about 82 percent of a square canvas with comfortable clear margins. Transparent background with genuine alpha. No floor, no pedestal, no surrounding scene, no hard cast shadow. No text, numbers, price tags, logos or watermarks. Not an emoji, not a flat vector icon.
+
+[book]
+Use case: stylized-concept.
+Asset type: a single item illustration for a children's money-learning toy shop app.
+Subject: One inviting chunky closed children's storybook, teal cover with a simple raised golden star ornament on the cover, warm ivory page edges, rounded corners. No lettering or words anywhere.
+Style: premium soft 3D toy illustration, rounded chunky proportions, tactile matte materials, gentle handcrafted charm, clean easy-to-recognize silhouette. Cohesive warm toy-shop palette. Three-quarter view from slightly above. Soft studio light from upper left, gentle ambient occlusion, crisp well-defined edges. Charming and polished, readable at a small size.
+Composition: exactly one isolated item, centered and fully visible, filling about 82 percent of a square canvas with comfortable clear margins. Transparent background with genuine alpha. No floor, no pedestal, no surrounding scene, no hard cast shadow. No text, numbers, price tags, logos or watermarks. Not an emoji, not a flat vector icon.
+
+[ball]
+Use case: stylized-concept.
+Asset type: a single item illustration for a children's money-learning toy shop app.
+Subject: One cheerful inflatable beach ball, with alternating pastel teal, coral-red, butter-yellow and cream panels and a tiny round cream valve cap.
+Style: premium soft 3D toy illustration, rounded chunky proportions, tactile matte materials, gentle handcrafted charm, clean easy-to-recognize silhouette. Cohesive warm toy-shop palette. Three-quarter view from slightly above. Soft studio light from upper left, gentle ambient occlusion, crisp well-defined edges. Charming and polished, readable at a small size.
+Composition: exactly one isolated item, centered and fully visible, filling about 82 percent of a square canvas with comfortable clear margins. Transparent background with genuine alpha. No floor, no pedestal, no surrounding scene, no hard cast shadow. No text, numbers, price tags, logos or watermarks. Not an emoji, not a flat vector icon.
+
+[dinosaur]
+Use case: stylized-concept.
+Asset type: a single item illustration for a children's money-learning toy shop app.
+Subject: One adorable mint-green toy brontosaurus dinosaur, long curved neck and tail, four chunky rounded feet, small friendly bead eyes, butter-yellow belly and subtle small coral back bumps. A single figurine, not a living realistic dinosaur.
+Style: premium soft 3D toy illustration, rounded chunky proportions, tactile matte materials, gentle handcrafted charm, clean easy-to-recognize silhouette. Cohesive warm toy-shop palette. Three-quarter view from slightly above. Soft studio light from upper left, gentle ambient occlusion, crisp well-defined edges. Charming and polished, readable at a small size.
+Composition: exactly one isolated item, centered and fully visible, filling about 82 percent of a square canvas with comfortable clear margins. Transparent background with genuine alpha. No floor, no pedestal, no surrounding scene, no hard cast shadow. No text, numbers, price tags, logos or watermarks. Not an emoji, not a flat vector icon.
+
+[kite]
+Use case: stylized-concept.
+Asset type: a single item illustration for a children's money-learning toy shop app.
+Subject: One charming diamond-shaped toy kite, with four puffy fabric panels in teal, coral, golden yellow and sky blue, plus a short gently curved tail with three small matching fabric bows. No spool and no person. Fully visible tail, balanced composition.
+Style: premium soft 3D toy illustration, rounded chunky proportions, tactile matte materials, gentle handcrafted charm, clean easy-to-recognize silhouette. Cohesive warm toy-shop palette. Three-quarter view from slightly above. Soft studio light from upper left, gentle ambient occlusion, crisp well-defined edges. Charming and polished, readable at a small size.
+Composition: exactly one isolated item, centered and fully visible, filling about 82 percent of a square canvas with comfortable clear margins. Transparent background with genuine alpha. No floor, no pedestal, no surrounding scene, no hard cast shadow. No text, numbers, price tags, logos or watermarks. Not an emoji, not a flat vector icon.

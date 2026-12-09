@@ -1,0 +1,89 @@
+const { test } = require('node:test');
+const assert = require('node:assert/strict');
+const { createRound } = require('./rounds.ts');
+const catalog = [
+  { id: 'penny', kind: 'coin', cents: 1 }, { id: 'nickel', kind: 'coin', cents: 5 },
+  { id: 'dime', kind: 'coin', cents: 10 }, { id: 'quarter', kind: 'coin', cents: 25 },
+  ...[1, 2, 5, 10, 20, 50, 100].map(n => ({ id: `dollar-${n}`, kind: 'bill', cents: n * 100 })),
+];
+const byId = Object.fromEntries(catalog.map(x => [x.id, x]));
+function seeded(seed) { return () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }; }
+for (const difficulty of ['easy', 'medium', 'hard']) {
+  test(`${difficulty}: 200 rounds have four unique choices and exactly one correct payment`, () => {
+    const random = seeded(91);
+    const correctPositions = new Set();
+    let includesPenny = false;
+    const sizes = new Set();
+    const kinds = new Set();
+    for (let n = 0; n < 200; n++) {
+      const round = createRound(difficulty, n, catalog, random);
+      assert.equal(round.number, n + 1);
+      assert.equal(round.options.length, 4);
+      assert.equal(new Set(round.options.map(x => x.total)).size, 4);
+      assert.equal(round.options.filter(x => x.total === round.price).length, 1);
+      correctPositions.add(round.options.findIndex(x => x.total === round.price));
+      for (const option of round.options) {
+        const pieces = option.pieces.map(id => byId[id]);
+        assert.ok(pieces.every(Boolean));
+        assert.equal(option.total, pieces.reduce((sum, p) => sum + p.cents, 0));
+        sizes.add(pieces.length);
+        const bills = pieces.filter(p => p.kind === 'bill').length;
+        const coins = pieces.filter(p => p.kind === 'coin').length;
+        kinds.add(bills && coins ? 'mixed' : bills ? 'bills' : 'coins');
+        assert.ok(pieces.length >= 1 && pieces.length <= 5);
+        assert.ok(option.total <= (difficulty === 'easy' ? 500 : difficulty === 'medium' ? 1000 : 2500));
+        if (difficulty !== 'hard') assert.ok(!option.pieces.includes('penny'));
+        includesPenny ||= option.pieces.includes('penny');
+      }
+
+    }
+    assert.ok(sizes.size >= 3, 'piece counts vary within the same level');
+    assert.deepEqual([...kinds].sort(), ['bills', 'coins', 'mixed']);
+    assert.equal(correctPositions.size, 4, 'correct answers should appear in every position');
+    if (difficulty === 'hard') assert.ok(includesPenny);
+  });
+}
+test('item sequence changes and repeats without running out of goods', () => {
+  assert.notEqual(createRound('medium', 0, catalog).item.name, createRound('medium', 1, catalog).item.name);
+  assert.ok(createRound('medium', 1000, catalog).item.name);
+});
+test('rejects a catalog too small to make four choices', () => {
+  assert.throws(() => createRound('easy', 0, []), /four different payment totals/);
+});
+
+const euros = [
+  ...[1, 2, 5, 10, 20, 50, 100, 200].map(cents => ({id: `eur-coin-${cents}`, kind: 'coin', cents})),
+  ...[5, 10, 20, 50, 100, 200].map(n => ({id: `eur-note-${n}`, kind: 'bill', cents: n * 100})),
+];
+for (const difficulty of ['easy', 'medium', 'hard']) {
+  test(`euros ${difficulty}: whole-unit coins work alongside notes at every level`, () => {
+    const random = seeded(32);
+    const euroById = Object.fromEntries(euros.map(x => [x.id, x]));
+    const sizes = new Set();
+    for (let n = 0; n < 120; n++) {
+      const round = createRound(difficulty, n, euros, random);
+      assert.equal(round.options.length, 4);
+      assert.equal(new Set(round.options.map(x => x.total)).size, 4);
+      assert.equal(round.options.filter(x => x.total === round.price).length, 1);
+      for (const option of round.options) {
+        assert.equal(option.total, option.pieces.reduce((sum,id) => sum + euroById[id].cents, 0));
+        assert.ok(option.pieces.every(id => id.startsWith('eur-')));
+        sizes.add(option.pieces.length);
+      }
+    }
+    assert.ok(sizes.size >= 3);
+  });
+}
+
+test('expanded shop prices include large notes without changing normal quiz limits', () => {
+  const random = seeded(71);
+  let includesTwoHundred = false;
+  for (let n = 0; n < 180; n++) {
+    const round = createRound('hard', n, euros, random, 50000);
+    assert.ok(round.price <= 50000);
+    assert.equal(round.options.filter(x => x.total === round.price).length, 1);
+    includesTwoHundred ||= round.options.some(option => option.pieces.includes('eur-note-200'));
+  }
+  assert.ok(includesTwoHundred, 'large euro notes should be usable payment pieces');
+  for (let n = 0; n < 30; n++) assert.ok(createRound('hard', n, euros, random).price <= 2500);
+});

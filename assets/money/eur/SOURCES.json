@@ -1,0 +1,16 @@
+{
+  "cent-1.jpg": "https://www.ecb.europa.eu/euro/coins/common/shared/img/common_1cent_800.jpg",
+  "cent-2.jpg": "https://www.ecb.europa.eu/euro/coins/common/shared/img/common_2cent_800.jpg",
+  "cent-5.jpg": "https://www.ecb.europa.eu/euro/coins/common/shared/img/common_5cent_800.jpg",
+  "cent-10.png": "https://www.ecb.europa.eu/euro/coins/common/shared/img/new10common.png",
+  "cent-20.jpg": "https://www.ecb.europa.eu/euro/coins/common/shared/img/newcommon_20cent_800.jpg",
+  "cent-50.jpg": "https://www.ecb.europa.eu/euro/coins/common/shared/img/newcommon_50cent_800.jpg",
+  "coin-1.jpg": "https://www.ecb.europa.eu/euro/coins/common/shared/img/newcommon_1euro_800.jpg",
+  "coin-2.jpg": "https://www.ecb.europa.eu/euro/coins/common/shared/img/newcommon_2euro_800.jpg",
+  "note-5.jpg": "https://www.suomenpankki.fi/globalassets/bof/kuvat/raha-ja-maksaminen/setelit-ja-kolikot/toinen-setelisarja/ecb_5_euro_banknote_specimen_front_rgb_72dpi.jpg",
+  "note-10.jpg": "https://www.suomenpankki.fi/globalassets/bof/kuvat/raha-ja-maksaminen/setelit-ja-kolikot/toinen-setelisarja/ecb_10euro_banknote_front_specimen_rgb_72dpi.jpg",
+  "note-20.gif": "https://www.suomenpankki.fi/globalassets/bof/kuvat/raha-ja-maksaminen/setelit-ja-kolikot/toinen-setelisarja/ecb_20_euro_banknote_specimen_front_rgb_72dpi.gif",
+  "note-50.jpg": "https://www.suomenpankki.fi/globalassets/bof/kuvat/raha-ja-maksaminen/setelit-ja-kolikot/toinen-setelisarja/ecb_50_euro_banknote_specimen_front_rgb_72dpi.jpg",
+  "note-100.jpg": "https://www.suomenpankki.fi/globalassets/bof/kuvat/raha-ja-maksaminen/setelit-ja-kolikot/toinen-setelisarja/c-1-01_04-ecb_100euro_full-banknote_front_scan-from-ecb_specimen.jpg",
+  "note-200.jpg": "https://www.suomenpankki.fi/globalassets/bof/kuvat/raha-ja-maksaminen/setelit-ja-kolikot/toinen-setelisarja/c-2-01_05-ecb_200euro_full-banknote_front_scan-from-ecb_special-light_specimen.jpg"
+}
