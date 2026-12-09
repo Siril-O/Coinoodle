@@ -37,8 +37,11 @@ export function MoneySpeaker({ amount, currency, secondaryAmount }: { amount: nu
   const active = useRef(false);
   const [playing, setPlaying] = useState(false);
   const [unavailable, setUnavailable] = useState(false);
-  const first = moneySpeechPieces(amount, currency.money);
-  const second = secondaryAmount === undefined ? [] : moneySpeechPieces(secondaryAmount, currency.money);
+  // A price must name its total, never enumerate a possible payment.
+  const exact = currency.money.find(item => item.cents === amount);
+  const secondary = secondaryAmount === undefined ? undefined : currency.money.find(item => item.cents === secondaryAmount);
+  const first = exact ? [exact] : [];
+  const second = secondary ? [secondary] : [];
   const clips = [...first, ...second].map(item => pronunciations[language][item.id] ?? item.audio);
   const label = `${{ en: 'Listen', pl: 'Posłuchaj', uk: 'Послухай' }[language]}: ${money(amount, currency.code)}${secondaryAmount === undefined ? '' : `; ${money(secondaryAmount, currency.code)}`}`;
 
@@ -77,6 +80,7 @@ export function MoneySpeaker({ amount, currency, secondaryAmount }: { amount: nu
     try { player.replace(clips[0]); player.play(); } catch { stop(); setUnavailable(true); }
   }
 
+  if (!exact || (secondaryAmount !== undefined && !secondary)) return null;
   return <Pressable accessibilityRole="button" accessibilityLabel={label} accessibilityState={{ disabled: !clips.length, selected: playing }} disabled={!clips.length} onPress={listen} style={[s.button, playing && s.active, !clips.length && s.disabled]}>
     <Text accessible={false} style={s.icon}>{playing ? '■' : '🔊'}</Text>
     {unavailable && <Text accessibilityRole="alert" style={s.error}>{t('Sound is unavailable. You can still play.')}</Text>}
