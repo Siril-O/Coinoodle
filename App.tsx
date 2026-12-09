@@ -1,3 +1,5 @@
+import { Brand } from './src/Brand';
+import { useScreen } from './src/navigation/useScreen';
 import { LanguageContext, useTranslations, currencyName, countTitle, levelName, levelDetail } from './src/i18n/I18n';
 import { languages, resolveLanguage, languageForCurrency, type Language } from './src/i18n/language';
 import { detectDeviceLanguage } from './src/i18n/device';
@@ -27,7 +29,6 @@ const baseStages = [
   { title: 'Compare money', detail: 'Which amount is less, more, or the same?', example: '', symbol: '=' },
 ] as const;
 type Settings = GamePreferences & { language: Language; version: 1; currency: CurrencyCode; startingLevel: number; difficulty: Difficulty };
-type Screen = 'compare' | 'welcome' | 'activities' | 'meet' | 'count' | 'shop' | 'change';
 
 function Button({ label, onPress, secondary = false, disabled = false }: { label: string; onPress: () => void; secondary?: boolean; disabled?: boolean }) {
   return <Pressable accessibilityRole="button" disabled={disabled} onPress={onPress} style={({ pressed }) => [s.button, secondary && s.secondary, pressed && s.pressed, disabled && { opacity: 0.6 }]}>
@@ -43,7 +44,7 @@ export default function App() {
   const [selectedLanguage, setSelectedLanguage] = useState<Language>(detectedLanguage);
   const settingsQueue = useRef(Promise.resolve());
   const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
-  const [screen, setScreen] = useState<Screen>('activities');
+  const [screen, setScreen] = useScreen();
   const [settings, setSettings] = useState<Settings | null>(null);
   const [preferences, setPreferences] = useState<GamePreferences>(defaultPreferences);
   const [selectedCurrency, setSelectedCurrency] = useState<CurrencyCode>('USD');
@@ -70,7 +71,6 @@ export default function App() {
           setSettings(stored); setPreferences(stored); setSelectedLanguage(stored.language);
           setSelected(levels.findIndex(level => level.id === stored.difficulty));
           setSelectedCurrency(stored.currency);
-          setScreen('activities');
         }
       } catch { setError(t("Saved settings couldn’t be loaded. You can play with dollars or choose your currency in settings.")); }
       finally { setLoading(false); }
@@ -89,6 +89,13 @@ export default function App() {
     });
     return () => sub.remove();
   }, [screen, settings]);
+
+  useEffect(() => {
+    if (screen === 'welcome' && settings) {
+      setSelected(levels.findIndex(level => level.id === settings.difficulty));
+      setSelectedCurrency(settings.currency); setPreferences(settings); setSelectedLanguage(settings.language);
+    }
+  }, [screen]);
 
   function persistSettings(next: Settings) {
     const pending = settingsQueue.current.then(() => AsyncStorage.setItem(KEY, JSON.stringify(next)));
@@ -118,7 +125,7 @@ export default function App() {
     {loading ? <View style={s.loading}><ActivityIndicator size="large" color={c.green} /><Text style={s.body}>{t("Opening Coinoodle…")}</Text></View> : (screen === 'shop' || screen === 'change') ? <Shop key={`${currency.code}.${screen}`} mode={screen === 'change' ? 'change' : 'pay'} initialDifficulty={settings?.difficulty ?? 'easy'} onDifficultyChange={updateDifficulty} currency={currency} onBack={() => setScreen('activities')} onSuccess={() => setCelebration(value => value + 1)} /> :
       <ScrollView ref={scroll} contentContainerStyle={s.scroll} key={screen}>
         <View style={[s.container, (screen === 'count' || screen === 'compare') ? { maxWidth: 960 } : (screen === 'activities' || screen === 'meet') && { maxWidth: 760 }]}>
-          {screen !== 'compare' && screen !== 'count' && screen !== 'meet' && <View style={s.header}><Text style={s.brand}>Coinoodle<Text style={{ color: c.green }}>.</Text></Text><Pressable accessibilityRole="button" accessibilityLabel={t("Change currency")} onPress={() => setScreen('welcome')} style={s.badge}><Text style={s.badgeText}>{shownCurrency.code} · {shownCurrency.symbol}</Text></Pressable></View>}
+          {screen !== 'compare' && screen !== 'count' && screen !== 'meet' && <View style={s.header}><Brand /><Pressable accessibilityRole="button" accessibilityLabel={t("Change currency")} onPress={() => setScreen('welcome')} style={s.badge}><Text style={s.badgeText}>{shownCurrency.code} · {shownCurrency.symbol}</Text></Pressable></View>}
           {screen === 'welcome' && <>
             <Text accessibilityRole="header" style={s.sectionTitle}>{t("Settings")}</Text>
             <Text style={s.sectionTitle}>{t("Choose your money")}</Text>
@@ -140,8 +147,6 @@ export default function App() {
           {screen === 'meet' && <MeetMoney key={currency.code} currency={currency} onBack={() => setScreen('activities')} />}
           {screen === 'activities' && <>
             {!!error && <Text accessibilityRole="alert" style={s.error}>{error}</Text>}
-            <Text accessibilityRole="header" style={s.tasksTitle}>{t("What shall we play?")}</Text>
-            <Text style={s.helper}>{t("Pick an activity and explore your money.")}</Text>
             <View style={s.taskGrid}>{stages.map((stage, index) => <Pressable key={stage.title} accessibilityRole="button" accessibilityLabel={stage.title} onPress={() => setScreen((['meet', 'count', 'shop', 'change', 'compare'] as const)[index])} style={({ pressed }) => [s.taskCard, pressed && s.pressed]}>
               <ActivityPicture activity={index} currency={baseCurrency} />
               <View style={s.taskInfo}><Text style={s.cardTitle}>{stage.title}</Text><Text style={s.helper}>{stage.detail}</Text><Text style={s.previewLink}>{[t("Look & listen →"), t("Pick & pay →"), t("Drag & pay →"), t("Give change →"), t("Compare →")][index]}</Text></View>

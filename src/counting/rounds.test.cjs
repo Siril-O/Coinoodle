@@ -116,7 +116,7 @@ for (const [currency, money] of [['USD', catalog], ['EUR', euros]]) {
 for (const [currency, money] of [['USD', catalog], ['EUR', euros]]) {
   test(`${currency}: beginners start with whole units and change from small payments`, () => {
     const random = seeded(834);
-    for (let played = 0; played < 12; played++) {
+    for (let played = 0; played < 10; played++) {
       const round = createRound('easy', played, money, random);
       assert.ok(round.price >= 100 && round.price <= 300);
       assert.equal(round.price % 100, 0);
@@ -126,7 +126,7 @@ for (const [currency, money] of [['USD', catalog], ['EUR', euros]]) {
       assert.ok(change.paid <= 500);
       assert.equal((change.paid - change.price) % 100, 0);
     }
-    for (let played = 12; played < 24; played++) {
+    for (let played = 10; played < 20; played++) {
       const round = createRound('easy', played, money, random);
       assert.ok(round.price <= 50);
       assert.ok(practiceMoney('easy', played, money).every(item => item.cents >= 5 && item.cents <= 50));
@@ -151,7 +151,7 @@ for (const difficulty of ['easy', 'medium', 'hard']) {
       const change = createChangeRound(difficulty, played, pln, random);
       assert.ok(change.paid > change.price);
       assert.equal(change.paid, change.tender.reduce((sum,id) => sum + values[id], 0));
-      if (difficulty === 'easy' && played < 12) { assert.ok(round.price <= 300); assert.equal(round.price % 100, 0); assert.ok(change.paid <= 500); }
+      if (difficulty === 'easy' && played < 10) { assert.ok(round.price <= 300); assert.equal(round.price % 100, 0); assert.ok(change.paid <= 500); }
     }
   });
 }
@@ -160,8 +160,10 @@ const uah = [50,100,200,500,1000,2000,5000,10000,20000,50000,100000,200000].map(
 const {canMakeAmount} = require('./rounds.ts');
 for(const [name,full] of [['USD',catalog],['EUR',euros],['PLN',pln],['UAH',uah]]) for(const kind of ['all','coin','bill']) {
   test(`${name}, ${kind}: every quiz and change question works with the restricted drawer`,()=>{
-    const money=full.filter(item=>kind==='all'||item.kind===kind), ids=new Set(money.map(item=>item.id)), random=seeded(88);
-    for(const difficulty of ['easy','medium','hard']) for(const n of [0,5,12,17,24,29]) {
+    const money=full.filter(item=>kind==='all'||item.kind===kind), ids=new Set(money.map(item=>item.id));
+    for (const seed of [88, 91, 457]) {
+    const random=seeded(seed);
+    for(const difficulty of ['easy','medium','hard']) for(let n = 0; n <= 40; n++) {
       const round=createRound(difficulty,n,money,random);
       assert.equal(round.options.length,4);assert.equal(new Set(round.options.map(o=>o.total)).size,4);
       assert.ok(round.options.every(option=>option.pieces.every(id=>ids.has(id))));
@@ -170,5 +172,17 @@ for(const [name,full] of [['USD',catalog],['EUR',euros],['PLN',pln],['UAH',uah]]
       assert.ok(change.tender.every(id=>ids.has(id)));
       assert.ok(canMakeAmount(change.paid-change.price,practiceMoney(difficulty,n,money)),'change must be possible with the visible drawer');
     }
+    }
   });
 }
+
+
+test('Easy enters mixed amounts after two complete games, including sparse UAH',()=>{
+ for(const money of [catalog,euros,pln,uah]) {
+  const values=Object.fromEntries(money.map(item=>[item.id,item.cents]));
+  for(const played of [20,21,24,25,28,31,34,37,40]) {
+   const round=createRound('easy',played,money,seeded(played));
+   assert.ok(round.options.every(option=>option.pieces.some(id=>values[id]<100)&&option.pieces.some(id=>values[id]>=100)));
+  }
+ }
+});

@@ -41,7 +41,7 @@
 
 - Default all counting, shopping, and change activities to Easy when no valid difficulty is saved. Retain explicitly saved difficulty and existing progress.
 
-- Easy starts with 12 rounds of small whole-unit prices (1–3 dollars/euros), followed by 12 coin-only rounds up to 50 cents, then small mixed amounts. Easy change uses the nearest customer payment; show only relevant small denominations in its shop drawer. Keep piece counts variable.
+- Easy starts with 10 rounds of small whole-unit prices (1–3 dollars/euros), followed by 10 coin-only rounds up to 50 cents, then small mixed amounts. Easy change uses the nearest customer payment; show only relevant small denominations in its shop drawer. Keep piece counts variable.
 - Keep the activity grid free of the local-progress footer. Use a large Settings button with a sliders picture and a clear currency description.
 
 - In Give change, put the compact item/price row above two equally sized side-by-side trays: warm yellow read-only Customer gives and green interactive You give back. Match money picture sizes between both trays and the drawer. Keep both totals equally prominent.
@@ -56,3 +56,6 @@
 - PLN is supported with nine circulation coins and six banknotes, bundled pictures and Polish Zosia recordings. Show values as 1 zł + 5 gr; keep independent per-currency progress. USD notes use clean Commons photos without added specimen overlays.
 
 - Support independent English, Polish, and Ukrainian language selection with every currency. Detect browser/device preferences on first launch and retain saved choices locally. Currency changes select PLN→Polish, UAH→Ukrainian, USD/EUR→English; language can then be overridden. Never reset learning progress for a language change. Localize UI, accessibility labels, goods names, money words, and bundled offline pronunciations.
+
+- Web screens use unique hash URLs so refresh, bookmarks, and browser Back/Forward work on static GitHub Pages hosting. Keep native navigation independent of browser globals.
+- Beginner topics change between ten-question games: whole units, minor coins, then mixed amounts; sparse catalogs use a viable visible-money fallback. Introduce each topic with pictures and postpone the suggested difficulty increase until both first blocks are complete.

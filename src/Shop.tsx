@@ -3,6 +3,9 @@ import { useGamePreferences } from './GamePreferences';
 import { currencyStorageCode } from './money/currencies';
 import { changeCue } from './shopping/changeCue';
 import { GameResults } from './GameResults';
+import { MoneySpeaker, moneySpeechPieces } from './teaching/MoneySpeaker';
+import { ShowMe, teachingLabels } from './teaching/ShowMe';
+import { PracticeStage } from './teaching/PracticeStage';
 import { TryAgainDialog } from './TryAgainDialog';
 import { GAME_LENGTH, newGame, recordTry, restoreGame, validQuestion, type Game } from './shopping/game';
 import { ActionIcon } from './shopping/ActionIcon';
@@ -23,7 +26,8 @@ const emptyZone: DropZone = { x: 0, y: 0, width: 0, height: 0 };
 const sounds = { correct: require('../assets/audio/success-tune.wav'), wrong: require('../assets/audio/wrong.wav') };
 
 export function Shop({ currency, mode = 'pay', initialDifficulty, onDifficultyChange, onBack, onSuccess }: { currency: Currency; initialDifficulty: Difficulty; onDifficultyChange: (level: Difficulty) => void; mode?: 'pay' | 'change'; onBack: () => void; onSuccess: () => void }) {
-  const { t, money } = useI18n();
+  const { t, money, language } = useI18n();
+  const teaching = teachingLabels[language];
   const { soundEffects, visualHints } = useGamePreferences();
   const selectedLevel = useRef(initialDifficulty).current;
   const isChange = mode === 'change';
@@ -51,6 +55,7 @@ export function Shop({ currency, mode = 'pay', initialDifficulty, onDifficultyCh
   const [feedback, setFeedback] = useState(isChange ? '' : t("Drag money into the tray. Tap money in the tray to take it back."));
   const [wrongHint, setWrongHint] = useState('');
   const [error, setError] = useState('');
+  const [showHelp, setShowHelp] = useState(false);
   const player = useAudioPlayer(null);
   const audioStatus = useAudioPlayerStatus(player);
   const queue = useRef(Promise.resolve());
@@ -81,11 +86,13 @@ export function Shop({ currency, mode = 'pay', initialDifficulty, onDifficultyCh
           if (value.difficulty === selectedLevel) { savedGame = restoreGame(value.game); savedQuestion = value.question; }
         }
       } catch { if (active) setError(t("Saved progress couldn’t be loaded. You can still play.")); }
-      const fallback = createActivityRound(level, played, currency.money);
-      const restored = validQuestion(savedQuestion, fallback, currency.money, isChange);
-      const question = validQuestion(savedQuestion, fallback, currency.money, isChange) ? { ...fallback, ...savedQuestion, item: fallback.item } : fallback;
-      if (!restored && savedGame.solved < GAME_LENGTH) savedGame = newGame();
-      if (active) { setGame(savedGame); setDifficulty(level); setCompleted(solved); setAttempted(played); setRound(question); }
+      try {
+        const fallback = createActivityRound(level, played, currency.money);
+        const restored = validQuestion(savedQuestion, fallback, currency.money, isChange);
+        const question = validQuestion(savedQuestion, fallback, currency.money, isChange) ? { ...fallback, ...savedQuestion, item: fallback.item } : fallback;
+        if (!restored && savedGame.solved < GAME_LENGTH) savedGame = newGame();
+        if (active) { setGame(savedGame); setDifficulty(level); setCompleted(solved); setAttempted(played); setRound(question); }
+      } catch { if (active) setError(teaching.roundError); }
     }
     void load();
     void setAudioModeAsync({ playsInSilentMode: true, shouldPlayInBackground: false }).catch(() => {});
@@ -122,8 +129,8 @@ export function Shop({ currency, mode = 'pay', initialDifficulty, onDifficultyCh
   function pay() {
     if (!round || !basket.length || paying.current || finished || wrongHint) return;
     const progress = recordTry(game, total === target);
-    setGame(progress);
     if (total !== target) {
+      setGame(progress);
       paying.current = true;
       play(false);
       save(difficulty, completed, attempted, progress);
@@ -131,11 +138,14 @@ export function Shop({ currency, mode = 'pay', initialDifficulty, onDifficultyCh
       setFeedback('');
       return;
     }
-    paying.current = true;
-    play(true); onSuccess();
     const solved = completed + 1; const played = attempted + 1;
+    let question: typeof round;
+    try { question = progress.solved < GAME_LENGTH ? createActivityRound(difficulty, played, currency.money) : round; }
+    catch { setError(teaching.roundError); return; }
+    paying.current = true;
+    setGame(progress); setShowHelp(false); setError('');
+    play(true); onSuccess();
     setCompleted(solved); setAttempted(played); setBasket([]);
-    const question = progress.solved < GAME_LENGTH ? createActivityRound(difficulty, played, currency.money) : round;
     setRound(question);
     setFeedback(isChange ? t('✓ Correct! {amount} change. Next customer!', { amount: format(total) }) : t('✓ Paid exactly {amount}! Here’s your next item.', { amount: format(total) }));
     save(difficulty, solved, played, progress, question);
@@ -144,11 +154,13 @@ export function Shop({ currency, mode = 'pay', initialDifficulty, onDifficultyCh
   useEffect(() => { paying.current = false; }, [round]);
 
   function startGame(level: Difficulty) {
+    let question: NonNullable<typeof round>;
+    try { question = createActivityRound(level, attempted, currency.money); }
+    catch { setError(teaching.roundError); return; }
     if (level !== difficulty) onDifficultyChange(level);
     const progress = newGame();
     paying.current = false;
-    setGame(progress); setDifficulty(level); setBasket([]); setDragged(null); setOverTray(false); setFeedback(''); setWrongHint('');
-    const question = createActivityRound(level, attempted, currency.money);
+    setGame(progress); setDifficulty(level); setBasket([]); setDragged(null); setOverTray(false); setFeedback(''); setWrongHint(''); setShowHelp(false); setError('');
     setRound(question);
     save(level, completed, attempted, progress, question);
     shelf.current?.scrollTo({ y: 0, animated: false });
@@ -161,9 +173,10 @@ export function Shop({ currency, mode = 'pay', initialDifficulty, onDifficultyCh
 
   return <View ref={board} onLayout={measure} style={s.board}>
     <View style={s.navigation}><Pressable accessibilityRole="button" accessibilityLabel={t("Back to activities")} onPress={onBack} style={s.back}><Text style={s.link}>←</Text></Pressable><Text accessibilityRole="header" style={s.title}>{isChange ? t("Give change") : t("Let’s go shopping")}</Text><Text accessibilityLabel={t('Round {number} of {total}', { number: Math.min(game.solved + 1, GAME_LENGTH), total: GAME_LENGTH })} style={s.gameProgress}>{Math.min(game.solved + 1, GAME_LENGTH)}/{GAME_LENGTH}</Text></View>
-    {!round ? <ActivityIndicator style={{padding: 40}} color="#26715A" /> : <>
+    {!round ? error ? <View style={s.loadError}><Text accessibilityRole="alert" style={s.error}>{error}</Text><Pressable accessibilityRole="button" onPress={onBack} style={s.clear}><Text style={s.link}>←</Text></Pressable></View> : <ActivityIndicator style={{padding: 40}} color="#26715A" /> : <>
+      <PracticeStage difficulty={difficulty} completed={attempted} solved={game.solved} currency={currency} />
       <View style={[s.counter, !isChange && wide && s.counterWide]}>
-      <View style={!isChange && wide && s.productWide}><ProductCard round={round} currency={currency.code} compact={isChange} showRound={false} /></View>
+      <View style={!isChange && wide && s.productWide}><View style={s.productRow}><View style={{ flex: 1 }}><ProductCard round={round} currency={currency.code} compact={isChange} showRound={false} /></View>{!showHelp && <MoneySpeaker amount={round.price} currency={currency} />}</View></View>
       <View style={[!isChange && wide && s.paymentWide, isChange && s.trayPairRow]}>
       {isChange && <View testID="customer-tray" accessibilityLabel={t('Customer gives {amount}', { amount: money(round.paid ?? 0, currency.code) })} style={[s.tray, s.changeTray, !wide && s.changeTrayNarrow, s.customerTray]}>
         <View style={[s.trayHeader, !wide && s.changeHeaderNarrow]}><View style={s.trayLabel}><Image accessible={false} source={require('../assets/tray-cues/customer-hand.png')} style={[s.trayHand, !wide && s.trayHandNarrow]} /><Text style={[s.trayTitle, !wide && s.trayTitleNarrow]}>{t("Customer gives")}</Text></View><Text style={[s.total, s.customerTotal]}>{format(round.paid ?? 0)}</Text></View>
@@ -184,7 +197,7 @@ export function Shop({ currency, mode = 'pay', initialDifficulty, onDifficultyCh
       </View>
       {isChange && visualHints && <View accessibilityLiveRegion="polite" style={[s.changeCue, cue === 'less' && s.changeCueLess, cue === 'ready' && s.changeCueReady]}><Text accessible={false} style={s.cueArrow}>{cue === 'more' ? '↑' : cue === 'less' ? '↓' : '✓'}</Text><Text style={s.cueText}>{cue === 'more' ? t("Add more") : cue === 'less' ? t("Take some back") : t("Ready to give back!")}</Text></View>}
       {!!feedback && <Text accessibilityLiveRegion="polite" style={s.feedback}>{feedback}</Text>}
-      <View style={s.actions}><Pressable accessibilityRole="button" accessibilityLabel={t("Clear tray")} accessibilityHint={t("Remove all money from the tray")} disabled={!basket.length || !!dragged} onPress={() => { setBasket([]); setFeedback(isChange ? '' : t("The tray is empty. Try a different combination.")); }} style={[s.clear, !basket.length && s.disabled]}><ActionIcon name="clear" color="#26715A" /></Pressable><Pressable accessibilityRole="button" disabled={!basket.length || !!dragged} accessibilityLabel={actionLabel} onPress={pay} style={[s.pay, (!basket.length || !!dragged) && s.disabled]}><ActionIcon name="pay" color="#FFFFFF" /><Text style={s.payText}>{actionLabel}</Text></Pressable></View>
+      <View style={s.actions}><Pressable accessibilityRole="button" accessibilityLabel={t("Clear tray")} accessibilityHint={t("Remove all money from the tray")} disabled={!basket.length || !!dragged} onPress={() => { setBasket([]); setFeedback(isChange ? '' : t("The tray is empty. Try a different combination.")); }} style={[s.clear, !basket.length && s.disabled]}><ActionIcon name="clear" color="#26715A" /></Pressable><Pressable accessibilityRole="button" accessibilityLabel={teaching.showMe} disabled={!!dragged || finished} onPress={() => { setWrongHint(''); paying.current = false; setShowHelp(true); }} style={s.help}><Text accessible={false} style={s.helpIcon}>?</Text><Text style={s.helpText}>{teaching.showMe}</Text></Pressable><Pressable accessibilityRole="button" disabled={!basket.length || !!dragged} accessibilityLabel={actionLabel} onPress={pay} style={[s.pay, (!basket.length || !!dragged) && s.disabled]}><ActionIcon name="pay" color="#FFFFFF" /><Text style={s.payText}>{actionLabel}</Text></Pressable></View>
       {!!(error || audioStatus.error) && <Text accessibilityRole="alert" style={s.error}>{error || t("Sound couldn’t play. You can still keep going.")}</Text>}
       <View style={s.cashDrawer}>
       <ScrollView ref={shelf} scrollEnabled={!dragged} contentContainerStyle={s.shelf}>
@@ -198,12 +211,14 @@ export function Shop({ currency, mode = 'pay', initialDifficulty, onDifficultyCh
       </View>
     </>}
     <TryAgainDialog hint={wrongHint} onClose={() => { setWrongHint(''); paying.current = false; }} />
-    <GameResults game={game} difficulty={difficulty} customers onPlay={startGame} onLeave={leaveResults} />
+    <ShowMe visible={showHelp} onClose={() => setShowHelp(false)} groups={[{ label: basket.length ? teaching.yourChoice : isChange ? t('You give back') : teaching.payThisPrice, items: basket.length ? basket.map(piece => moneyById[piece.moneyId]) : moneySpeechPieces(target, available) }]} currency={currency.code} />
+    <GameResults game={game} difficulty={difficulty} canIncrease={difficulty !== 'easy' || attempted >= 20} customers onPlay={startGame} onLeave={leaveResults} />
     {!!dragged && <View pointerEvents="none" accessible={false} style={s.ghostLayer}><Animated.View style={[s.ghost, {transform: ghostPosition.getTranslateTransform()}]}><MoneyPicture item={dragged} style={dragged.kind === 'coin' ? s.ghostCoin : s.ghostBill} /></Animated.View></View>}
   </View>;
 }
 
 const s = StyleSheet.create({
+  productRow: { flexDirection: 'row', alignItems: 'center', gap: 6 }, help: { minHeight: 44, paddingHorizontal: 10, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, backgroundColor: '#FFF0C8', borderRadius: 14 }, helpIcon: { color: '#765517', fontSize: 22, fontWeight: '800' }, helpText: { color: '#765517', fontSize: 14, fontWeight: '800' }, loadError: { padding: 24, gap: 16, alignItems: 'center' },
   changeCue: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10, paddingVertical: 6, borderRadius: 14, backgroundColor: '#E8EEE4' }, changeCueLess: { backgroundColor: '#F9E4D9' }, changeCueReady: { backgroundColor: '#D5EDC7' }, cueArrow: { fontSize: 30, fontWeight: '800', color: '#26715A' }, cueText: { fontSize: 18, fontWeight: '800', color: '#223D35' },
   board: { flex: 1, paddingHorizontal: 16, width: '100%', maxWidth: 1100, alignSelf: 'center' }, navigation: { flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 50 }, back: { minWidth: 44, minHeight: 44, alignItems: 'center', justifyContent: 'center' }, link: { fontSize: 15, fontWeight: '700', color: '#26715A' }, title: { flex: 1, fontSize: 20, fontWeight: '800', color: '#223D35' }, meta: { fontSize: 11, color: '#65736C' },
 

@@ -4,9 +4,9 @@ import type { Difficulty } from './counting/rounds';
 import { GoodsPicture } from './goods/GoodsPicture';
 import { GAME_LENGTH, gameScore, nextDifficulty, type Game } from './shopping/game';
 
-export function GameResults({ game, difficulty, customers = false, onPlay, onLeave }: { game: Game; difficulty: Difficulty; customers?: boolean; onPlay: (level: Difficulty) => void; onLeave: () => void }) {
+export function GameResults({ game, difficulty, customers = false, canIncrease = true, onPlay, onLeave }: { game: Game; difficulty: Difficulty; customers?: boolean; canIncrease?: boolean; onPlay: (level: Difficulty) => void; onLeave: () => void }) {
   const { t } = useI18n();
-  const harder = nextDifficulty(game, difficulty);
+  const harder = canIncrease ? nextDifficulty(game, difficulty) : null;
   return <Modal visible={game.solved === GAME_LENGTH} transparent animationType="fade" onRequestClose={onLeave}>
     <View style={s.backdrop}><View accessibilityViewIsModal style={s.card}><ScrollView contentContainerStyle={s.content}>
       <GoodsPicture id="teddy" style={s.picture} />

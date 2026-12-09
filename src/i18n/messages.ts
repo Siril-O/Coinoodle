@@ -1,6 +1,10 @@
 import type { Language } from './language';
 
 export const en = {
+  "A has less": "A has less",
+  "A has the same": "A has the same",
+  "A has more": "A has more",
+  "This question couldn’t load. Try again.": "This question couldn’t load. Try again.",
   "Settings": "Settings",
   "Language": "Language",
   "Choose your money": "Choose your money",
@@ -133,6 +137,10 @@ export const en = {
   "Try saving again": "Try saving again"
 } as const;
 export const pl = {
+  "A has less": "W A jest mniej",
+  "A has the same": "W A jest tyle samo",
+  "A has more": "W A jest więcej",
+  "This question couldn’t load. Try again.": "Nie udało się wczytać pytania. Spróbuj ponownie.",
   "Settings": "Ustawienia",
   "Language": "Język",
   "Choose your money": "Wybierz walutę",
@@ -265,6 +273,10 @@ export const pl = {
   "Try saving again": "Spróbuj zapisać ponownie"
 };
 export const uk = {
+  "A has less": "В A менше",
+  "A has the same": "В A стільки ж",
+  "A has more": "В A більше",
+  "This question couldn’t load. Try again.": "Не вдалося завантажити запитання. Спробуй ще раз.",
   "Settings": "Налаштування",
   "Language": "Мова",
   "Choose your money": "Вибери валюту",
