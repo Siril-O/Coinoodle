@@ -66,3 +66,7 @@
 - In Give change at viewport widths of 820px and above, place the product display beside the customer and change trays in three columns, preserving more height for money. At smaller widths, keep the product above the two trays.
 
 - Shopping and Give change have a fixed bottom action bar below the scrollable cash drawer: Reset, Show me, and Pay/Give change. Direction hints appear inside the change tray only after a wrong answer, never as an always-visible full-width bar. Coin compartments shrink with their 25% smaller photos, allocating spare width to bills.
+
+- CAD uses five everyday Canadian coins (5¢, 10¢, 25¢, $1, $2) and five polymer notes ($5–$100). Keep its saved progress separate from USD. Default to English while retaining independent language choice. All prices must be payable with the selected catalog; do not introduce penny amounts. Preserve official banknote SPECIMEN markings.
+
+- Fit counting choices and comparison money groups to the available viewport height on tablets, including landscape. Keep shopping controls fixed and drawers scrollable. Only money pictures, not their compartment backgrounds or labels, start a drawer tap or drag.

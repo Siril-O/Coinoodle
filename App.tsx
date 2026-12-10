@@ -65,7 +65,7 @@ export default function App() {
         const raw = await AsyncStorage.getItem(KEY);
         if (raw) {
           const value: unknown = JSON.parse(raw);
-          if (typeof value !== 'object' || value === null || !('version' in value) || value.version !== 1 || !('currency' in value) || (value.currency !== 'USD' && value.currency !== 'EUR' && value.currency !== 'PLN' && value.currency !== 'UAH') || !('startingLevel' in value) || typeof value.startingLevel !== 'number' || !Number.isInteger(value.startingLevel) || value.startingLevel < 0 || value.startingLevel >= levels.length) throw new Error('Invalid settings');
+          if (typeof value !== 'object' || value === null || !('version' in value) || value.version !== 1 || !('currency' in value) || (value.currency !== 'USD' && value.currency !== 'CAD' && value.currency !== 'EUR' && value.currency !== 'PLN' && value.currency !== 'UAH') || !('startingLevel' in value) || typeof value.startingLevel !== 'number' || !Number.isInteger(value.startingLevel) || value.startingLevel < 0 || value.startingLevel >= levels.length) throw new Error('Invalid settings');
           const legacy = value as Settings;
           const stored = { ...legacy, language: resolveLanguage(legacy.language, [detectedLanguage]), moneyKind: (['all', 'coins', 'bills'] as const).includes(legacy.moneyKind) ? legacy.moneyKind : 'all' as const, soundEffects: typeof legacy.soundEffects === 'boolean' ? legacy.soundEffects : true, visualHints: typeof legacy.visualHints === 'boolean' ? legacy.visualHints : true, difficulty: difficulties.some(level => level.id === legacy.difficulty) ? legacy.difficulty : 'easy' as Difficulty };
           setSettings(stored); setPreferences(stored); setSelectedLanguage(stored.language);

@@ -11,12 +11,12 @@ test('browser/device preferences match regional locales in priority order',()=>{
  assert.equal(resolveLanguage(undefined,[]),'en');
 });
 test('an explicit saved language wins, independently of currency and browser locale',()=>{
- for(const language of ['en','pl','uk']) for(const currency of ['USD','EUR','PLN','UAH']){
+ for(const language of ['en','pl','uk']) for(const currency of ['USD','EUR','PLN','UAH','CAD']){
   assert.equal(resolveLanguage(language,['fr-FR','en-US']),language);
   assert.ok(formatMoney(150,currency,'words',language));
  }
  assert.equal(resolveLanguage('invalid',['uk-UA']),'uk');
- assert.deepEqual(['USD','EUR','PLN','UAH'].map(languageForCurrency),['en','en','pl','uk']);
+ assert.deepEqual(['USD','EUR','PLN','UAH','CAD'].map(languageForCurrency),['en','en','pl','uk','en']);
 });
 test('all translations are complete and preserve interpolation parameters',()=>{
  const placeholders=text=>[...text.matchAll(/\{(\w+)\}/g)].map(m=>m[1]).sort();
@@ -44,10 +44,10 @@ test('money words follow language rather than the currency',()=>{
  assert.equal(spokenMoney(100,'UAH','uk'),'одна гривня');
  assert.equal(spokenMoney(2000,'USD','uk'),'двадцять доларів');
 });
-test('all 12 language/currency combinations have bundled audible denomination recordings',()=>{
+test('all 15 language/currency combinations have bundled audible denomination recordings',()=>{
  const fs=require('node:fs'),path=require('node:path');
  const source=fs.readFileSync(path.join(__dirname,'audio.ts'),'utf8');
- const rows=[...source.matchAll(/'([^']+)': require\('([^']+)'\)/g)];assert.equal(rows.length,52*3);
+ const rows=[...source.matchAll(/'([^']+)': require\('([^']+)'\)/g)];assert.equal(rows.length,62*3);
  for(const [,id,asset] of rows){
   const data=fs.readFileSync(path.resolve(__dirname,asset));
   assert.equal(data.toString('ascii',0,4),'RIFF',id);assert.equal(data.toString('ascii',8,12),'WAVE',id);

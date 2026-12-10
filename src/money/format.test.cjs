@@ -47,3 +47,12 @@ test('hryvnia labels use separate units and Ukrainian noun forms', () => {
   assert.equal(formatMoney(200000, 'UAH', 'symbols'), '2000 ₴');
   assert.throws(() => formatMoney(-1, 'UAH'), RangeError);
 });
+
+test('Canadian dollars use dollar signs and cents in every supported language', () => {
+  assert.equal(formatMoney(225, 'CAD', 'symbols'), '$2 + 25¢');
+  assert.equal(formatMoney(0, 'CAD', 'symbols'), '0¢');
+  assert.equal(formatMoney(10000, 'CAD', 'symbols'), '$100');
+  assert.equal(formatMoney(225, 'CAD'), '2 dollars 25 cents');
+  assert.equal(formatMoney(225, 'CAD', 'words', 'pl'), '2 dolary 25 centów');
+  assert.equal(formatMoney(225, 'CAD', 'words', 'uk'), '2 долари 25 центів');
+});

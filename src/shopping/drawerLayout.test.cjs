@@ -24,7 +24,7 @@ test('Small mixed sets do not reserve empty note or coin banks', () => {
   }
 });
 test('Every actual currency and practice subset fits horizontally and keeps its photos inside compartments', () => {
-  const expected = { usd: [7,4], eur: [6,8], pln: [6,9], uah: [7,5] };
+  const expected = { usd: [7,4], cad: [5,5], eur: [6,8], pln: [6,9], uah: [7,5] };
   for (const code of Object.keys(expected)) {
     const all = catalog(code);
     assert.deepEqual(['bill','coin'].map(kind => all.filter(item => item.kind === kind).length),expected[code]);
@@ -50,7 +50,7 @@ test('Every actual currency and practice subset fits horizontally and keeps its 
   }
 });
 test('Full mixed catalogs retain bills on the left and coins on the right on wide screens', () => {
-  for (const [notes,coins] of [[7,4],[6,8],[6,9],[7,5]]) {
+  for (const [notes,coins] of [[7,4],[5,5],[6,8],[6,9],[7,5]]) {
     const layout = drawerLayout(notes,coins,832,480);
     assert.deepEqual(layout.map(group => group.kind), ['bill','coin']);
     assert.equal(layout[0].columns,2);

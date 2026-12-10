@@ -1,3 +1,6 @@
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { paymentPictureLayout } from './counting/layout';
+import type { MoneyItem } from './money/usd';
 import { useI18n } from './i18n/I18n';
 import { useGamePreferences } from './GamePreferences';
 import { currencyStorageCode } from './money/currencies';
@@ -23,6 +26,10 @@ function validRelationPlan(value: unknown): value is Relation[] {
 const sounds = { correct: require('../assets/audio/success-tune.wav'), wrong: require('../assets/audio/wrong.wav') };
 export function CompareMoney({ currency, initialDifficulty, onDifficultyChange, onBack, onSuccess, onRoundChange }: { currency: Currency; initialDifficulty: Difficulty; onDifficultyChange: (level: Difficulty) => void; onBack: () => void; onSuccess: () => void; onRoundChange: () => void }) {
   const { t, money, language } = useI18n();
+  const screen = useWindowDimensions();
+  const insets = useSafeAreaInsets();
+  const shortLandscape = screen.width > screen.height && screen.height < 700;
+  const trayHeight = Math.max(170, Math.min(340, screen.height - insets.top - insets.bottom - (shortLandscape ? 280 : 300)));
   const { soundEffects } = useGamePreferences();
   const selectedLevel = useRef(initialDifficulty).current;
   const [difficulty, setDifficulty] = useState(selectedLevel);
@@ -37,7 +44,6 @@ export function CompareMoney({ currency, initialDifficulty, onDifficultyChange, 
   const queue = useRef(Promise.resolve());
   const player = useAudioPlayer(null);
   const key = `coinoodle.compare.${currencyStorageCode(currency)}.v1`;
-  const narrow = useWindowDimensions().width < 600;
   const byId = Object.fromEntries(currency.money.map(item => [item.id, item]));
   useEffect(() => {
     let active = true;
@@ -115,18 +121,30 @@ export function CompareMoney({ currency, initialDifficulty, onDifficultyChange, 
     {question && <ShowMe visible={showHelp} onClose={() => setShowHelp(false)} groups={[{ label: 'A', items: question.left.pieces.map(id => byId[id]) }, { label: 'B', items: question.right.pieces.map(id => byId[id]) }]} currency={currency.code} />}
     <TryAgainDialog hint={hint} onClose={() => { setHint(''); locked.current = false; }} />
     <View style={s.navigation}><Pressable accessibilityRole="button" accessibilityLabel={t("Back to activities")} onPress={onBack} style={s.back}><Text style={s.backText}>←</Text></Pressable><Text accessibilityRole="header" style={s.title}>{t("Compare money")}</Text><Text accessibilityLabel={t('Round {number} of {total}', { number: Math.min(game.solved + 1, GAME_LENGTH), total: GAME_LENGTH })} style={s.progress}>{Math.min(game.solved + 1, GAME_LENGTH)}/{GAME_LENGTH}</Text></View>
-    <Text accessibilityRole="header" style={s.prompt}>{t("Less, equal, or more?")}</Text>
+    <Text accessibilityRole="header" style={[s.prompt, shortLandscape && { marginVertical: 8 }]}>{t("Less, equal, or more?")}</Text>
     {!question ? <View style={{ padding: 40 }}>{error ? <Pressable accessibilityRole="button" onPress={() => play(difficulty)} style={s.answer}><Text style={s.answerLabel}>{t('Try again →')}</Text></Pressable> : <ActivityIndicator color="#26715A" />}</View> : <>
-      <View style={s.trays}>{([question.left, question.right] as const).map((group, side) => <View key={side} accessibilityLabel={t(side === 0 ? 'Left money: {amount}' : 'Right money: {amount}', { amount: group.pieces.map(id => money(byId[id].cents, currency.code)).join(', ') })} style={[s.tray, side === 1 && s.rightTray]}>
+      <View style={s.trays}>{([question.left, question.right] as const).map((group, side) => <View key={side} accessibilityLabel={t(side === 0 ? 'Left money: {amount}' : 'Right money: {amount}', { amount: group.pieces.map(id => money(byId[id].cents, currency.code)).join(', ') })} style={[s.tray, { height: trayHeight, minHeight: 0 }, side === 1 && s.rightTray]}>
         <View style={s.trayHeading}><View style={s.badge}><Text style={s.badgeText}>{side === 0 ? 'A' : 'B'}</Text></View>{!showHelp && <MoneySpeaker key={`${completed}-${side}`} amount={group.total} currency={currency} />}</View>
-        <View style={s.money}>{group.pieces.map((id, i) => <MoneyPicture key={i} item={byId[id]} style={byId[id].kind === 'coin' ? narrow ? s.phoneCoin : s.coin : narrow ? s.phoneBill : s.bill} />)}</View>
+        <ComparisonPictures items={group.pieces.map(id => byId[id])} height={trayHeight - 94} />
       </View>)}</View>
       <Pressable accessibilityRole="button" onPress={() => setShowHelp(true)} style={s.help}><Text style={s.helpText}>☝ {teachingLabels[language].showMe}</Text></Pressable>
-      <View style={s.answers}>{([{ symbol: '<', label: t("A has less") }, { symbol: '=', label: t("A has the same") }, { symbol: '>', label: t("A has more") }] as const).map(answer => <Pressable key={answer.symbol} accessibilityRole="button" accessibilityLabel={t(answer.symbol === '<' ? 'Left amount is less than right amount' : answer.symbol === '=' ? 'Left amount is equal to right amount' : 'Left amount is more than right amount')} onPress={() => choose(answer.symbol)} style={({ pressed }) => [s.answer, pressed && { opacity: 0.75 }]}><Text accessible={false} style={s.symbol}>{answer.symbol}</Text><Text style={s.answerLabel}>{answer.label}</Text></Pressable>)}</View>
+      <View style={[s.answers, shortLandscape && { marginTop: 8 }]}>{([{ symbol: '<', label: t("A has less") }, { symbol: '=', label: t("A has the same") }, { symbol: '>', label: t("A has more") }] as const).map(answer => <Pressable key={answer.symbol} accessibilityRole="button" accessibilityLabel={t(answer.symbol === '<' ? 'Left amount is less than right amount' : answer.symbol === '=' ? 'Left amount is equal to right amount' : 'Left amount is more than right amount')} onPress={() => choose(answer.symbol)} style={({ pressed }) => [s.answer, shortLandscape && { minHeight: 82 }, pressed && { opacity: 0.75 }]}><Text accessible={false} style={s.symbol}>{answer.symbol}</Text><Text style={s.answerLabel}>{answer.label}</Text></Pressable>)}</View>
     </>}
     {!!error && <Text accessibilityRole="alert" style={s.error}>{error}</Text>}
   </>;
 }
+/** Give every piece room without growing the comparison beyond the screen. */
+function ComparisonPictures({ items, height }: { items: MoneyItem[]; height: number }) {
+  const [width, setWidth] = useState(1);
+  const layout = paymentPictureLayout(items.map(item => item.kind), width, height);
+  const rows = Array.from({ length: Math.ceil(items.length / layout.columns) }, (_, row) => items.slice(row * layout.columns, (row + 1) * layout.columns));
+  return <View onLayout={({ nativeEvent: { layout } }) => setWidth(previous => previous === layout.width ? previous : layout.width)} style={{ flex: 1, justifyContent: 'center', gap: 6 }}>
+    {rows.map((row, rowIndex) => <View key={rowIndex} style={{ flexDirection: 'row', justifyContent: 'center', alignItems: 'center', height: layout.rowHeights[rowIndex], gap: 6 }}>
+      {row.map((item, index) => <MoneyPicture key={index} item={item} style={{ width: layout.pictureWidth, height: layout.pictureWidth / (item.kind === 'coin' ? 1 : 2.15) }} />)}
+    </View>)}
+  </View>;
+}
+
 const s = StyleSheet.create({
   trayHeading: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }, help: { alignSelf: 'center', minHeight: 44, justifyContent: 'center', paddingHorizontal: 18, borderRadius: 16, backgroundColor: '#EAF1E5', marginTop: 12 }, helpText: { fontSize: 18, fontWeight: '700', color: '#26715A' },
   navigation: { flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 50 }, back: { minWidth: 44, minHeight: 44, alignItems: 'center', justifyContent: 'center' }, backText: { fontSize: 22, fontWeight: '700', color: '#26715A' }, title: { flex: 1, fontSize: 22, fontWeight: '800', color: '#223D35' }, progress: { fontSize: 17, fontWeight: '800', paddingVertical: 6, paddingHorizontal: 12, borderRadius: 12, backgroundColor: '#EAF1E5', color: '#26715A' }, prompt: { fontSize: 23, fontWeight: '800', color: '#223D35', textAlign: 'center', marginVertical: 22 }, trays: { flexDirection: 'row', gap: 12 }, tray: { flex: 1, minWidth: 0, borderRadius: 24, borderWidth: 2, borderColor: '#D5B65D', backgroundColor: '#FFF1C9', padding: 12, minHeight: 270 }, rightTray: { borderColor: '#83A38F', backgroundColor: '#EAF1E5' }, badge: { width: 34, height: 34, borderRadius: 17, backgroundColor: '#FFFDF6', alignItems: 'center', justifyContent: 'center', marginBottom: 12 }, badgeText: { fontSize: 18, fontWeight: '800', color: '#26715A' }, money: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', alignItems: 'center', gap: 8 }, coin: { width: 104, height: 104 }, phoneCoin: { width: 72, height: 72 }, bill: { width: '100%', height: 96 }, phoneBill: { width: '100%', height: 74 }, answers: { flexDirection: 'row', gap: 10, marginTop: 20 }, answer: { flex: 1, minHeight: 112, borderRadius: 20, backgroundColor: '#26715A', alignItems: 'center', justifyContent: 'center', padding: 8 }, symbol: { fontSize: 48, lineHeight: 56, fontWeight: '800', color: '#fff' }, answerLabel: { textAlign: 'center', fontSize: 18, fontWeight: '700', color: '#fff' }, error: { marginTop: 12, color: '#A33424', fontSize: 14 },

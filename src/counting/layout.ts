@@ -14,3 +14,9 @@ export function paymentPictureLayout(kinds: readonly ('coin' | 'bill')[], width:
   }
   return best;
 }
+
+/** Reserve the measured product/header area, two choice rows and bottom breathing room.
+ * Very short viewports retain usable targets and can scroll instead of clipping money. */
+export function paymentCardHeight(viewportHeight: number, choicesTop: number, gap: number): number {
+  return Math.max(140, Math.min(244, Math.floor((viewportHeight - choicesTop - 36 - gap) / 2)));
+}

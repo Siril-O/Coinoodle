@@ -64,3 +64,7 @@ Euro pronunciation WAV clips were generated locally with the installed Samantha 
 PLN banknotes use clean, unmarked photographs from Metal Market Europe, replacing NBP specimen pictures. Photo padding is hidden at display time; the downloaded photographs are unchanged. Source pages and image URLs: `pln/SOURCES.json`. No open reuse license is claimed for these photographs.
 
 UAH uses current circulation images from the National Bank of Ukraine, with denomination-facing coins and front-side banknotes. All pictures and Ukrainian pronunciations are bundled locally. Exact source URLs and design details: `uah/SOURCES.json`.
+
+## Canadian dollars
+
+Five everyday coins (5¢, 10¢, 25¢, $1 loonie, $2 toonie) use Royal Canadian Mint denomination-side images. Five Frontiers polymer banknotes ($5, $10, $20, $50, $100) use Bank of Canada images with the original SPECIMEN markings retained. The withdrawn penny and uncommon 50¢ coin are omitted from everyday practice. Source URLs and reproduction details: `cad/SOURCES.json`. Existing bundled dollar/cent pronunciation clips are reused for CAD in all three languages. No runtime downloads.

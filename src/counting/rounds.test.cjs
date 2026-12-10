@@ -186,3 +186,35 @@ test('Easy enters mixed amounts after two complete games, including sparse UAH',
   }
  }
 });
+
+test('CAD: real catalog supports every game, difficulty and coins/bills setting without pennies', () => {
+  const { readFileSync } = require('node:fs');
+  const { canMakeAmount } = require('./rounds.ts');
+  const { createComparison, validComparison, compareAmounts } = require('../comparing/rounds.ts');
+  const source = readFileSync(`${__dirname}/../money/cad.ts`, 'utf8');
+  const cad = [...source.matchAll(/id: '([^']+)', kind: '(coin|bill)', name: '[^']+', cents: (\d+)/g)]
+    .map(([, id, kind, cents]) => ({ id, kind, cents: Number(cents) }));
+  assert.deepEqual(cad.map(item => item.cents), [5,10,25,100,200,500,1000,2000,5000,10000]);
+  const random = seeded(604);
+  for (const kind of ['all', 'coin', 'bill']) for (const difficulty of ['easy','medium','hard']) for (let n=0;n<30;n++) {
+    const money = cad.filter(item => kind === 'all' || item.kind === kind);
+    const drawer = practiceMoney(difficulty,n,money);
+    const values = Object.fromEntries(drawer.map(item => [item.id,item.cents]));
+    for (const ceiling of [undefined,50000]) {
+      const round = createRound(difficulty,n,money,random,ceiling);
+      assert.equal(round.options.length,4);
+      assert.equal(new Set(round.options.map(option => option.total)).size,4);
+      assert.equal(round.options.filter(option => option.total === round.price).length,1);
+      for (const option of round.options) assert.equal(option.total,option.pieces.reduce((sum,id) => sum+values[id],0));
+      assert.equal(round.price % 5,0);
+    }
+    const change = createChangeRound(difficulty,n,money,random);
+    assert.ok(change.paid > change.price);
+    assert.ok(canMakeAmount(change.paid-change.price,drawer));
+    assert.equal(change.paid,money.filter(item=>change.tender.includes(item.id)).reduce((sum,item)=>sum+item.cents*change.tender.filter(id=>id===item.id).length,0));
+    const relation = ['<','=','>'][n%3];
+    const comparison = createComparison(difficulty,n,money,random,relation);
+    assert.ok(validComparison(comparison,drawer,difficulty));
+    assert.equal(compareAmounts(comparison.left.total,comparison.right.total),relation);
+  }
+});

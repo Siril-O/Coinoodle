@@ -33,10 +33,12 @@ export function MoneyPile(props: Props) {
   const availablePicture = size ? coin ? Math.min(260, size.width - 16, size.height - 57.6) : pilePictureSize('bill', size.width, size.height) : coin ? 116 : 130;
   const picture = Math.min(availablePicture, size?.pictureWidth ?? availablePicture * (coin ? .675 : 1));
   const pictureHeight = coin ? picture : picture / 2.15;
-  return <View {...pan.panHandlers} accessibilityRole="button" accessibilityLabel={t('Drag {amount} to the payment tray, or tap to add one', { amount: props.label })} accessibilityActions={[{name: 'activate', label: t("Add one to payment")}]} onAccessibilityAction={() => props.onAdd(props.item)} onAccessibilityTap={() => props.onAdd(props.item)} style={[s.pile, coin ? s.coinPile : s.billPile, size && { width: size.width, height: size.height, minHeight: size.height }]}>
+  return <View style={[s.pile, coin ? s.coinPile : s.billPile, size && { width: size.width, height: size.height, minHeight: size.height }]}>
+    <View {...pan.panHandlers} accessibilityRole="button" accessibilityLabel={t('Drag {amount} to the payment tray, or tap to add one', { amount: props.label })} accessibilityActions={[{name: 'activate', label: t("Add one to payment")}]} onAccessibilityAction={() => props.onAdd(props.item)} onAccessibilityTap={() => props.onAdd(props.item)} style={{ width: picture + (coin ? 0 : 9), height: pictureHeight + (coin ? 8.1 : 15) }}>
     <View pointerEvents="none" accessible={false} style={{ width: picture + (coin ? 0 : 9), height: pictureHeight + (coin ? 8.1 : 15) }}>
       {[3, 2, 1, 0].map(layer => <MoneyPicture key={layer} item={props.item} style={[coin ? s.coin : s.bill, { width: picture, height: pictureHeight, top: layer * (coin ? 2.7 : 5), left: coin ? 0 : layer * 3 }]} />)}
       {!coin && <View pointerEvents="none" style={[s.noteClip, { height: Math.min(68, Math.max(36, picture * .25)) }]}><View style={s.clipTip} /></View>}
+    </View>
     </View>
     <View pointerEvents="none" style={[s.labelPlate, coin && { marginTop: 5, marginBottom: 2 }]}><Text style={[s.hint, availablePicture > 200 && { fontSize: 12 }]}>{props.label}</Text></View>
   </View>;

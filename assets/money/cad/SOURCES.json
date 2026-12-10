@@ -1,0 +1,71 @@
+{
+  "currency": "CAD",
+  "scope": "Everyday circulation coins: 5, 10, 25 cents, 1 and 2 dollars; Frontiers polymer bills: 5, 10, 20, 50 and 100 dollars. Penny and uncommon 50-cent coin excluded. The horizontal 10-dollar note remains a circulation design alongside the vertical Viola Desmond note.",
+  "coinsPage": "https://www.mint.ca/en/discover/canadian-circulation",
+  "notesPage": "https://www.bankofcanada.ca/banknotes/",
+  "reproductionPolicy": "https://www.bankofcanada.ca/banknotes/using-bank-note-images/",
+  "usage": "Bundled for this free, non-commercial educational app. Official note SPECIMEN markings are preserved. No open license or commercial-use permission is claimed.",
+  "images": [
+    {
+      "id": "cad-cent-5",
+      "file": "cent-5.png",
+      "source": "https://www.mint.ca/globalassets/learn/discover/canadian-circulation/blurb_canadian-circ_5-cents.png?quality=90&width=600",
+      "credit": "Royal Canadian Mint"
+    },
+    {
+      "id": "cad-cent-10",
+      "file": "cent-10.png",
+      "source": "https://www.mint.ca/globalassets/learn/discover/canadian-circulation/blurb_canadian-circ_10-cents.png?quality=90&width=600",
+      "credit": "Royal Canadian Mint"
+    },
+    {
+      "id": "cad-cent-25",
+      "file": "cent-25.png",
+      "source": "https://www.mint.ca/globalassets/learn/discover/canadian-circulation/blurb_canadian-circ_25-cents.png?quality=90&width=600",
+      "credit": "Royal Canadian Mint"
+    },
+    {
+      "id": "cad-coin-1",
+      "file": "coin-1.png",
+      "source": "https://www.mint.ca/globalassets/learn/discover/canadian-circulation/blurb_canadian-circ_1-dollar.png?quality=90&width=600",
+      "credit": "Royal Canadian Mint"
+    },
+    {
+      "id": "cad-coin-2",
+      "file": "coin-2.png",
+      "source": "https://www.mint.ca/globalassets/learn/discover/canadian-circulation/blurb_canadian-circ_2-dollars.png?quality=90&width=600",
+      "credit": "Royal Canadian Mint"
+    },
+    {
+      "id": "cad-note-5",
+      "file": "note-5.png",
+      "source": "https://www.bankofcanada.ca/wp-content/uploads/2015/09/5_front.png",
+      "credit": "Bank of Canada"
+    },
+    {
+      "id": "cad-note-10",
+      "file": "note-10.png",
+      "source": "https://www.bankofcanada.ca/wp-content/uploads/2015/09/10_front.png",
+      "credit": "Bank of Canada"
+    },
+    {
+      "id": "cad-note-20",
+      "file": "note-20.png",
+      "source": "https://www.bankofcanada.ca/wp-content/uploads/2015/09/20_front.png",
+      "credit": "Bank of Canada"
+    },
+    {
+      "id": "cad-note-50",
+      "file": "note-50.png",
+      "source": "https://www.bankofcanada.ca/wp-content/uploads/2015/09/50_front.png",
+      "credit": "Bank of Canada"
+    },
+    {
+      "id": "cad-note-100",
+      "file": "note-100.png",
+      "source": "https://www.bankofcanada.ca/wp-content/uploads/2015/09/100_front.png",
+      "credit": "Bank of Canada"
+    }
+  ],
+  "audio": "Reuses existing bundled USD dollar/cent denomination values in English, Polish and Ukrainian; currency context is selected separately."
+}

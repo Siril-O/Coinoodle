@@ -1,4 +1,3 @@
-import type { ReactNode } from 'react';
 import { useI18n } from '../i18n/I18n';
 import { StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import type { Round } from '../counting/rounds';
@@ -7,15 +6,15 @@ import { GoodsPicture } from './GoodsPicture';
 import { PriceTag } from './PriceTag';
 
 /** The product and its price share one shop-window frame. */
-export function ProductCard({ round, currency, compact = false, showRound = true, priceAccessory }: { round: Round; currency: CurrencyCode; compact?: boolean; showRound?: boolean; priceAccessory?: ReactNode }) {
+export function ProductCard({ round, currency, compact = false, showRound = true, pictureSize: suppliedPictureSize }: { round: Round; currency: CurrencyCode; compact?: boolean; showRound?: boolean; pictureSize?: number }) {
   const { t } = useI18n();
   const { width } = useWindowDimensions();
-  const pictureSize = width < 600 ? 76 : compact ? 96 : 116;
+  const pictureSize = suppliedPictureSize ?? (width < 600 ? 76 : compact ? 96 : 116);
   return <View style={[s.window, { maxWidth: compact ? 173 : 189 }]}>
     <View accessible={false} style={s.awning}>{[0, 1, 2, 3, 4, 5].map(stripe => <View key={stripe} style={[s.stripe, stripe % 2 === 0 && s.greenStripe]} />)}</View>
     <GoodsPicture id={round.item.picture} style={{ width: pictureSize, height: pictureSize }} />
     {showRound && <Text style={s.round}>{t('Round {number}', { number: round.number })}</Text>}
-    <View style={s.priceShelf}><PriceTag cents={round.price} currency={currency} accessory={priceAccessory} /></View>
+    <View style={s.priceShelf}><PriceTag cents={round.price} currency={currency} /></View>
   </View>;
 }
 const s = StyleSheet.create({

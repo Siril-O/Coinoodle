@@ -1,21 +1,24 @@
 import type { Language } from '../i18n/language';
-export type CurrencyCode = 'USD' | 'EUR' | 'PLN' | 'UAH';
+export type CurrencyCode = 'USD' | 'CAD' | 'EUR' | 'PLN' | 'UAH';
 type Forms = readonly [string, string, string];
 const units: Record<Language, Record<CurrencyCode, readonly [Forms, Forms]>> = {
   en: {
     USD: [['dollar','dollars','dollars'], ['cent','cents','cents']],
+    CAD: [['dollar','dollars','dollars'], ['cent','cents','cents']],
     EUR: [['euro','euros','euros'], ['cent','cents','cents']],
     PLN: [['zloty','zlotys','zlotys'], ['grosz','groszy','groszy']],
     UAH: [['hryvnia','hryvnias','hryvnias'], ['kopiika','kopiikas','kopiikas']],
   },
   pl: {
     USD: [['dolar','dolary','dolarów'], ['cent','centy','centów']],
+    CAD: [['dolar','dolary','dolarów'], ['cent','centy','centów']],
     EUR: [['euro','euro','euro'], ['cent','centy','centów']],
     PLN: [['złoty','złote','złotych'], ['grosz','grosze','groszy']],
     UAH: [['hrywna','hrywny','hrywien'], ['kopiejka','kopiejki','kopiejek']],
   },
   uk: {
     USD: [['долар','долари','доларів'], ['цент','центи','центів']],
+    CAD: [['долар','долари','доларів'], ['цент','центи','центів']],
     EUR: [['євро','євро','євро'], ['цент','центи','центів']],
     PLN: [['злотий','злотих','злотих'], ['грош','гроші','грошів']],
     UAH: [['гривня','гривні','гривень'], ['копійка','копійки','копійок']],
@@ -38,8 +41,8 @@ export function formatMoney(cents: number, currency: CurrencyCode = 'USD', style
   const major = Math.floor(cents / 100), minor = cents % 100;
   const parts: string[] = [];
   if (style === 'symbols') {
-    const minorSymbol = currency === 'USD' ? '¢' : currency === 'EUR' ? 'c' : currency === 'PLN' ? ' gr' : language === 'uk' ? ' коп' : ' kop';
-    if (major) parts.push(currency === 'USD' ? `$${major}` : currency === 'EUR' ? `€${major}` : currency === 'PLN' ? `${major} zł` : `${major} ₴`);
+    const minorSymbol = (currency === 'USD' || currency === 'CAD') ? '¢' : currency === 'EUR' ? 'c' : currency === 'PLN' ? ' gr' : language === 'uk' ? ' коп' : ' kop';
+    if (major) parts.push((currency === 'USD' || currency === 'CAD') ? `$${major}` : currency === 'EUR' ? `€${major}` : currency === 'PLN' ? `${major} zł` : `${major} ₴`);
     if (minor || !major) parts.push(`${minor}${minorSymbol}`);
     return parts.join(' + ');
   }

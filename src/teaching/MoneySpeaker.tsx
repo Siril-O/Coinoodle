@@ -81,6 +81,7 @@ export function MoneySpeaker({ amount, currency, secondaryAmount, compact = fals
   }
 
   const available = !!exact && (secondaryAmount === undefined || !!secondary);
+  if (!available) return null;
   return <Pressable accessibilityRole="button" accessibilityLabel={label} accessibilityState={{ disabled: !available, selected: playing }} disabled={!available} hitSlop={compact ? 8 : undefined} onPress={listen} style={[s.button, compact && s.compact, playing && s.active, !available && s.disabled]}>
     <Text accessible={false} style={[s.icon, compact && { fontSize: 17 }]}>{playing ? '■' : '🔊'}</Text>
     {unavailable && <Text accessibilityRole="alert" style={s.error}>{t('Sound is unavailable. You can still play.')}</Text>}
